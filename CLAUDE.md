@@ -32,7 +32,8 @@ M/KE (pronounced "Mike") is an independent, English-language esports media brand
 
 ## Editorial conventions on the site
 
-- Story labels: None / Confirmed / Report / Opinion / Rumour. Keep fact and opinion clearly separate.
+- News statuses (news only): None / Official / Confirmed / Report / Rumour, shown in neutral colours with an icon, never brand gold. Interviews, features, analysis and opinion carry no status; they're labelled by kind. Definitions live on /standards/#statuses.
+- Search is Pagefind, built after Astro (`npm run build` runs both); only article pages are indexed.
 - Byline: **Damilosk** (author page `/authors/damilosk/`).
 - Riot's 2027 overhaul is "League Next", not "League 2".
 - "Featured" = the editor's Featured tick; the newest featured article leads the homepage.
