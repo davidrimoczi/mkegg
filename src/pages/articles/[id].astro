@@ -165,10 +165,8 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
       paint();
       btn.addEventListener('click', function () {
         var next = root.dataset.theme === 'light' ? 'dark' : 'light';
-        root.classList.add('fading');
         root.dataset.theme = next;
         try { localStorage.setItem('mke-theme', next); } catch (e) {}
-        setTimeout(function () { root.classList.remove('fading'); }, 800);
       });
       new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     })();

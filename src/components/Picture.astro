@@ -11,10 +11,10 @@ const fallback = src && !opt ? (/^https?:/.test(src) ? src : url(src)) : undefin
 ---
 <div class={`ph ${cls}`} style={`aspect-ratio:${ratio}`}>
   {opt ? (
-    <img style={pos} src={opt.src} srcset={opt.srcSet.attribute} sizes={sizes} alt={alt} width={opt.attributes.width} height={opt.attributes.height}
+    <img onload="this.parentNode.classList.add('is-loaded')" style={pos} src={opt.src} srcset={opt.srcSet.attribute} sizes={sizes} alt={alt} width={opt.attributes.width} height={opt.attributes.height}
       loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   ) : fallback ? (
-    <img style={pos} src={fallback} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img onload="this.parentNode.classList.add('is-loaded')" style={pos} src={fallback} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   ) : (
     <span class="ph-note" aria-hidden="true" data-pagefind-ignore>{note}</span>
   )}

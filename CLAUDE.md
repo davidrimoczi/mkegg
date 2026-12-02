@@ -28,6 +28,7 @@ M/KE (pronounced "Mike") is an independent, English-language esports media brand
 - **Never redraw, approximate or restyle the logo.** Use the supplied artwork only. The slash is always the gold-to-bronze gradient `#D4AF37 → #AD8D35 → #8A6F34`. Keep the wordmark's transparent background.
 - Palette: Obsidian `#0B0B0B`, Bone `#F5F1E6`, Gold `#D4AF37`, Bronze `#8A6F34`, Graphite `#2A2A2A`. Live Red `#E5484D` only for things that are live. Never put gold text on Bone; use `#6B5524` instead.
 - Font: Inter Tight for everything.
+- Gradients: only the six tokens at the top of `global.css` (`--grad-gold-metal` for the one primary button, `--grad-scrim` behind text on photos, `--grad-league-glow` on league heroes, `--grad-edge-gold` on the Next up card, `--grad-shimmer` while photos load, `--grad-scroll-fade` on horizontal scrollers). No gradients on text, tags, cards or backgrounds. The logo's gold slash keeps its gradient (brand rule above). Theme switches instantly, no fade.
 - Full wordmark in headers and footers; the standalone M/ for favicons and app icons.
 
 ## Editorial conventions on the site
