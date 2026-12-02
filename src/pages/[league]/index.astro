@@ -16,7 +16,7 @@ const stories = everything.filter((a) => a.data.league === league.name);
 // Small leagues: with fewer than 3 stories, show other leagues' latest below so the page isn't empty.
 const others = stories.length < 3 ? everything.filter((a) => a.data.league !== league.name).slice(0, 4) : [];
 // League glow tone (approximate brand colours; check against official league assets).
-const GLOW: Record<string, string> = { lec: '200, 215, 255', lck: '120, 190, 255', lpl: '230, 40, 40', lcs: '80, 140, 255', 'first-stand': '255, 120, 30', msi: '212, 175, 55', worlds: '190, 200, 215' };
+const GLOW: Record<string, string> = { lec: '0, 228, 191', lck: '120, 190, 255', lpl: '230, 40, 40', lcs: '80, 140, 255', 'first-stand': '255, 120, 30', msi: '212, 175, 55', worlds: '190, 200, 215' };
 const noData = league.schedule.length === 0 && league.standings.length === 0;
 const isInternational = league.badge === 'INT';
 ---
