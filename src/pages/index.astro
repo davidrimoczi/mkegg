@@ -36,7 +36,7 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
           <span class="lead-text">
             <span class="lead-tags">
               {lead.data.featured && <span class="feat-tag">Featured</span>}
-              <StoryLabel label={lead.data.label} />
+              <StoryLabel label={lead.data.label} kind={lead.data.kind} />
             </span>
             <h1><span class="uline">{lead.data.title}</span></h1>
             <span class="standfirst">{lead.data.standfirst}</span>
@@ -55,7 +55,7 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
         {latest.length ? latest.map((a) => (
           <a href={articleUrl(a)}>
             <span class="t">{a.data.title}</span>
-            <span class="when"><StoryLabel label={a.data.label ?? (a.data.kind === 'Opinion' ? 'Opinion' : undefined)} /> {a.data.kind} · {ago(a.data.date)}</span>
+            <span class="when"><StoryLabel label={a.data.label} kind={a.data.kind} /> {a.data.kind} · {ago(a.data.date)}</span>
           </a>
         )) : <p class="when">More stories soon.</p>}
       </aside>

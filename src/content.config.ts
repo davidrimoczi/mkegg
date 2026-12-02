@@ -12,8 +12,9 @@ const articles = defineCollection({
     // What kind of story it is
     kind: z.enum(['News', 'Feature', 'Interview', 'Analysis', 'Opinion']),
     // How solid the reporting is (M/KE editorial standards)
-    // 'None' (or empty) means no label: the story shows just its kind and date.
-    label: z.enum(['None', 'Confirmed', 'Report', 'Opinion', 'Rumour']).optional().nullable()
+    // News status: how solid the reporting is. Shown on News only; 'None' (or empty) = no status.
+    // Old 'Opinion' labels are read as None (Opinion is a kind of story, not a status).
+    label: z.preprocess((v) => (v === 'Opinion' ? 'None' : v), z.enum(['None', 'Official', 'Confirmed', 'Report', 'Rumour']).optional().nullable())
       .transform((v) => (v && v !== 'None' ? v : undefined)),
     league: z.enum(['LEC', 'LCK', 'LPL', 'LCS', 'First Stand', 'MSI', 'Worlds', 'Other']).default('LEC'),
     author: z.string().default('Damilosk'),

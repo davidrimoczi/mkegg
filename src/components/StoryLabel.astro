@@ -1,6 +1,27 @@
 ---
-// The four M/KE story labels: how solid the reporting is.
-interface Props { label?: 'Confirmed' | 'Report' | 'Opinion' | 'Rumour' | 'Live' }
-const { label } = Astro.props;
+// News status: how solid the reporting is. Only news stories carry one;
+// interviews, features, analysis and opinion are labelled by their kind instead.
+// Neutral colours with an icon, never brand gold, so gold stays for brand and actions.
+import { url } from '../lib/site';
+interface Props { label?: string | null; kind?: string; link?: boolean }
+const { label, kind, link = false } = Astro.props;
+const INFO: Record<string, string> = {
+  Official: 'Official: announced by the team, league or player.',
+  Confirmed: 'Confirmed: verified on the record by M/KE.',
+  Report: 'Report: our own sourcing, not yet official.',
+  Rumour: 'Rumour: circulating, not verified by M/KE.',
+  Live: 'Live now',
+};
+const show = label && label !== 'None' && INFO[label] && (label === 'Live' || !kind || kind === 'News');
+const cls = show ? `lbl lbl-${label!.toLowerCase()}` : '';
+const icons: Record<string, string> = {
+  Official: '<path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="var(--lbl-ink)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  Confirmed: '<path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  Report: '<path d="M4 12a8 8 0 0 1 8-8M7.5 12A4.5 4.5 0 0 1 12 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>',
+  Rumour: '<path d="M9.2 9a2.9 2.9 0 1 1 4.3 2.5c-.9.5-1.5 1.1-1.5 2.1v.6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.4" fill="currentColor"/>',
+  Live: '<circle cx="12" cy="12" r="5" fill="currentColor"/>',
+};
 ---
-{label && <span class={`lbl lbl-${label.toLowerCase()}`}>{label}</span>}
+{show && (link
+  ? <a class={cls} href={url('/standards/#statuses')} title={INFO[label!]}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[label!]} />{label}</a>
+  : <span class={cls} title={INFO[label!]}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[label!]} />{label}</span>)}

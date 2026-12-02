@@ -19,7 +19,7 @@ const { name, items } = Astro.props as { name: string; items: Article[] };
         {items.map((a) => (
           <a class="card" href={articleUrl(a)}>
             <Picture src={a.data.image} alt={a.data.imageAlt} ratio="3 / 2" sizes="(max-width: 900px) 100vw, 400px" />
-            <div style="display:flex;gap:10px;align-items:center"><StoryLabel label={a.data.label} /><span class="meta">{a.data.league} · {a.data.kind}</span></div>
+            <div style="display:flex;gap:10px;align-items:center"><StoryLabel label={a.data.label} kind={a.data.kind} /><span class="meta">{a.data.league} · {a.data.kind}</span></div>
             <span class="t">{a.data.title}</span>
             <span class="d">{a.data.standfirst}</span>
             <span class="when">{ago(a.data.date)}</span>

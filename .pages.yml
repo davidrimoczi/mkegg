@@ -35,11 +35,11 @@ content:
         options:
           values: [News, Feature, Interview, Analysis, Opinion]
       - name: label
-        label: Story label (how solid the reporting is; None = no label)
+        label: Status (News only; how solid the reporting is. Ignored on interviews, features, analysis and opinion)
         type: select
         default: None
         options:
-          values: [None, Confirmed, Report, Opinion, Rumour]
+          values: [None, Official, Confirmed, Report, Rumour]
       - name: league
         label: League
         type: select
