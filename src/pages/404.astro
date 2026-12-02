@@ -1,12 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url } from '../lib/site';
+import Kicker from '../components/Kicker.astro';
+import { articles, articleUrl, url } from '../lib/site';
+const latest = (await articles()).slice(0, 3);
 ---
 <Base title="Page not found">
   <div class="page">
     <span class="eyebrow">404</span>
     <h1>This page doesn't exist.</h1>
-    <p class="standfirst">It may have moved, or the link is wrong.</p>
-    <p style="margin-top:28px"><a class="btn btn-primary" href={url('/')}>Back to M/KE</a></p>
+    <p class="standfirst">It may have moved, or the link is wrong. Try searching, or start with the latest stories.</p>
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-primary" type="button" data-search-open>Search M/KE</button>
+      <a class="btn btn-ghost" href={url('/')}>Back to the homepage</a>
+    </p>
+    {latest.length > 0 && (
+      <div class="nf-latest">
+        <h2 class="eyebrow">Latest</h2>
+        {latest.map((a) => <a href={articleUrl(a)}><Kicker a={a} /><span class="t">{a.data.title}</span></a>)}
+      </div>
+    )}
   </div>
 </Base>

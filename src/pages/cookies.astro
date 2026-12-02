@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Cookie policy" description="M/KE doesn't use cookies. Here's what we store instead.">
+  <article class="page prose" style="max-width:760px">
+    <span class="eyebrow">Legal</span>
+    <h1>Cookie policy</h1>
+    <p class="when">Last updated 2 December 2026</p>
+    <p><strong>M/KE doesn't set any cookies.</strong> That's why there's no cookie banner.</p>
+    <h2>What we store instead</h2>
+    <ul>
+      <li><strong>Light or dark mode.</strong> Your choice is saved in your browser's local storage under the name <code>mke-theme</code>, so the site remembers it next time. It stays on your device, isn't sent to us and doesn't track you. You can clear it in your browser settings at any time.</li>
+    </ul>
+    <h2>Links to other sites</h2>
+    <p>Links to X, Reddit or other sites take you to those sites, which have their own cookie policies.</p>
+    <h2>Changes</h2>
+    <p>If we ever add cookies, for example for a newsletter signup, we'll update this page and ask for your consent where the law requires it. See also our <a href={url("/privacy/")}>privacy policy</a>.</p>
+  </article>
+</Base>
