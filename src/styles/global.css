@@ -448,3 +448,8 @@ body:has(.article-main) .site-footer { margin-top: 0; }
   .site-header .wrap { grid-template-columns: 1fr auto; grid-template-areas: "logo tools" "nav nav"; row-gap: 12px; }
   .site-header .logo { justify-self: start; }
 }
+/* League row: no outlines; the current league keeps the gold pill */
+.league-bar ul { gap: 6px; }
+.league-bar a { border-color: transparent; background: none; padding: 0 14px 0 10px; color: var(--ink); }
+.league-bar a:hover { border-color: transparent; color: var(--accent-text); }
+.league-bar a[aria-current='page'], .league-bar a[aria-current='page']:hover { border-color: var(--gold); background: var(--gold); color: var(--obsidian); }
