@@ -1,0 +1,53 @@
+# M/KE website (mkegg.com)
+
+M/KE (pronounced "Mike") is an independent, English-language esports media brand, starting with League of Legends. Positioning: premium editorial media (think The Athletic, The Verge), not a gaming team. Tagline: "Beyond the game." Owner: David. He calls Claude "Mike" on this project.
+
+## Repositories
+
+| Repo / branch | What it is |
+|---|---|
+| `davidrimoczi/mkegg` `main` | The **live** Coming Soon page on mkegg.com (plain `index.html`, GitHub Pages, `CNAME`). Don't change it unless asked. |
+| `davidrimoczi/mkegg` `site-v2` | **Source of the new site** (Astro + Pages CMS). Code changes go here first. |
+| `davidrimoczi/mkegg-preview` `main` | Pre-production copy → https://davidrimoczi.github.io/mkegg-preview (drafts visible, noindex, red "Preview · not live" tag). Deploys automatically on push via `.github/workflows/deploy.yml`. |
+
+- Sync code changes from `site-v2` into the preview **without touching** `src/content/articles/` or `src/assets/media/`. Those are written by David in the Pages CMS editor on the preview.
+- One workflow file serves both repos; `SITE_URL`, `BASE_PATH` and `PUBLIC_PREVIEW` switch on the repo name.
+- Run locally: `npm install`, `npm run dev`. Build: `npm run build`.
+
+## Where things live
+
+- Articles: `src/content/articles/*.md` (schema in `src/content.config.ts`, editor fields in `.pages.yml`).
+- Photos: `src/assets/media` (served as `/media/...`, auto-converted to WebP). Every photo needs a photo credit.
+- Logo: `src/components/Wordmark.astro`. Colours and type: `src/styles/global.css`.
+- League data (hubs, schedules, countdowns): `src/data/leagues.ts`. Authors: `src/data/authors.ts`.
+- `legacy-coming-soon/`: the original Coming Soon page, for reference.
+
+## Brand rules (don't change without asking David)
+
+- Name is always **M/KE**. The diagonal slash is essential.
+- **Never redraw, approximate or restyle the logo.** Use the supplied artwork only. The slash is always the gold-to-bronze gradient `#D4AF37 → #AD8D35 → #8A6F34`. Keep the wordmark's transparent background.
+- Palette: Obsidian `#0B0B0B`, Bone `#F5F1E6`, Gold `#D4AF37`, Bronze `#8A6F34`, Graphite `#2A2A2A`. Live Red `#E5484D` only for things that are live. Never put gold text on Bone; use `#6B5524` instead.
+- Font: Inter Tight for everything.
+- Full wordmark in headers and footers; the standalone M/ for favicons and app icons.
+
+## Editorial conventions on the site
+
+- Story labels: None / Confirmed / Report / Opinion / Rumour. Keep fact and opinion clearly separate.
+- Byline: **Damilosk** (author page `/authors/damilosk/`).
+- Riot's 2027 overhaul is "League Next", not "League 2".
+- "Featured" = the editor's Featured tick; the newest featured article leads the homepage.
+
+## Working rules
+
+- **The site is frozen for fine-tuning until launch (4 January 2027).** Before any non-essential change, ask David whether it's worth doing now or can wait. Exceptions: anything broken, and the launch blockers (lolesports data feed, launch switch, Search Console).
+- **Never touch DNS records for Google Workspace email** (MX, SPF, DKIM, DMARC) when changing hosting.
+- Keep `email-logo.png` at the site root of mkegg.com; email signatures load it from there.
+- These repos are public: don't commit secrets, private notes or business plans.
+
+## Planned
+
+- December: move hosting to Cloudflare Pages (test on a pages.dev copy first) and make both repos private. Pages CMS stays the editor.
+- Early December: scheduled GitHub Action pulling schedules, results and standings from the lolesports feed into the site (keep last good data on failure; manual edits win).
+- Launch switch (around 4 January): merge `site-v2` into `mkegg` `main` with the real articles and photos from the preview, point mkegg.com at the new site, delete the [bracketed] sample drafts.
+
+Business strategy, the decisions log and the backlog live outside these repos (claude.ai Project "M/KE" and the Notion "M/KE HQ").
