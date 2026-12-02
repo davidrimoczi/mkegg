@@ -489,3 +489,15 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .lead-fade { background: linear-gradient(to top, rgba(11,11,11,.92) 0%, rgba(11,11,11,.62) 40%, rgba(11,11,11,0) 70%), linear-gradient(180deg, rgba(11,11,11,.25), rgba(11,11,11,0) 25%); }
 .lead-hero .lead-img img:not([style]) { object-position: center 25%; }
 .home-grid + .section { padding-top: 56px; }
+
+/* 6. League row: on narrow screens it scrolls sideways, with a fade at the right edge */
+@media (max-width: 760px) { .league-bar ul { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; } }
+/* 7. Search (Pagefind) */
+.search-dlg { width: min(720px, calc(100vw - 32px)); max-height: min(80vh, 760px); margin: 10vh auto auto; padding: 0; border: 1px solid var(--line-gold); background: var(--surface); color: var(--ink); }
+.search-dlg::backdrop { background: rgba(11,11,11,.7); backdrop-filter: blur(3px); }
+.search-box { padding: 18px 22px 22px; }
+.search-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+#search-ui { --pagefind-ui-scale: .95; --pagefind-ui-primary: var(--accent-text); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--surface-raised); --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 0; --pagefind-ui-font: 'Inter Tight', system-ui, sans-serif; }
+#search-ui .pagefind-ui__result-link { color: var(--ink); font-weight: 800; }
+#search-ui .pagefind-ui__result-link:hover { color: var(--accent-text); }
+#search-ui mark { background: var(--gold); color: #0b0b0b; }

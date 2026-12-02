@@ -16,6 +16,6 @@ const fallback = src && !opt ? (/^https?:/.test(src) ? src : url(src)) : undefin
   ) : fallback ? (
     <img style={pos} src={fallback} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   ) : (
-    <span class="ph-note" aria-hidden="true">{note}</span>
+    <span class="ph-note" aria-hidden="true" data-pagefind-ignore>{note}</span>
   )}
 </div>
