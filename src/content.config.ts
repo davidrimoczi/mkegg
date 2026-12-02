@@ -21,6 +21,9 @@ const articles = defineCollection({
     date: z.preprocess(toBudapestDate, z.date()),
     // Set only when a story changes meaningfully after publishing (shown as "Updated").
     updated: z.preprocess((v) => (v === '' || v == null ? undefined : toBudapestDate(v)), z.date().optional()),
+    // A correction note, shown in a dated box at the end of the article (see /standards/).
+    correction: z.string().nullable().optional(),
+    correctionDate: z.preprocess((v) => (v === '' || v == null ? undefined : toBudapestDate(v)), z.date().optional()),
     readTime: z.number().int().positive().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),

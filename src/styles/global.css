@@ -580,3 +580,47 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .nf-latest { margin-top: 48px; display: flex; flex-direction: column; max-width: 680px; }
 .nf-latest a { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .nf-latest .t { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+/* ---- Article page (audit C) ---- */
+.art-hero .crumbs { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.art-hero .art-hero-fade { background: linear-gradient(180deg, rgba(11,11,11,.4) 0%, rgba(11,11,11,.05) 20%, rgba(11,11,11,.7) 46%, rgba(11,11,11,.95) 72%, #0b0b0b 100%); }
+.bar-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.share { display: flex; gap: 6px; }
+.share .icon-btn svg { width: 17px; height: 17px; }
+.art-hero .share .icon-btn { color: #f5f1e6; border-color: rgba(245,241,230,.22); }
+.icon-btn.copied { border-color: var(--gold); color: var(--gold); }
+.preview-warn { max-width: 720px; margin: 24px auto 0; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border: 1px dashed var(--live); color: var(--ink); font-size: 14px; }
+.preview-warn b { color: var(--live); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.toc { max-width: 720px; margin: 28px auto 0; border: 1px solid var(--line); padding: 0 18px; }
+.toc summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-text); }
+.toc ol { margin: 0 0 14px; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }
+.toc a { display: block; padding: 6px 0; font-weight: 700; color: var(--ink); }
+.toc a:hover { color: var(--accent-text); }
+.prose h2[id] { scroll-margin-top: 90px; }
+.read-progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); z-index: 70; pointer-events: none; }
+/* Quotes: a last line starting with an em dash becomes the attribution */
+.prose blockquote p + p { margin-top: 12px; font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--ink-muted); }
+.art-end { max-width: 720px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 22px; }
+.correction { padding: 16px 18px; border-left: 3px solid var(--gold); background: var(--surface-raised); }
+.correction b { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+.correction p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-body); }
+.tag-line { margin: 0; font-size: 15px; color: var(--ink-muted); }
+.tag-line a { color: var(--ink); font-weight: 700; }
+.tag-line a:hover { color: var(--accent-text); }
+.share-end { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 14px 0; border-block: 1px solid var(--line); font-size: 13px; }
+.share-end span { margin-right: 8px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--ink-muted); }
+.share-end a, .share-end button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+.share-end a:hover, .share-end button:hover { border-color: var(--gold); color: var(--accent-text); }
+.share-end button.copied { border-color: var(--gold); color: var(--accent-text); }
+.author-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--line); }
+.author-card b { font-size: 20px; letter-spacing: -.02em; }
+.author-card p { margin: 6px 0 0; color: var(--ink-body); line-height: 1.6; }
+.more .section-head { margin-bottom: 20px; }
+/* R4: phones show the article text sooner */
+@media (max-width: 640px) {
+  .art-hero-text { padding-top: 38vw; }
+  .art-hero .standfirst { font-size: 16px; }
+  .art-hero .article-bar { padding: 12px 0; gap: 10px; }
+  .art-hero .article-bar .who b { font-size: 14px; }
+  .share .icon-btn { width: 40px; height: 40px; }
+  .lamp .on-label, .lamp .off-label { display: none; }
+}

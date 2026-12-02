@@ -61,6 +61,14 @@ content:
         type: date
         options:
           time: true
+      - name: correction
+        label: Correction (optional; what was wrong and what changed. Shown in a dated box at the end)
+        type: text
+      - name: correctionDate
+        label: Correction date and time
+        type: date
+        options:
+          time: true
       - name: readTime
         label: Read time (minutes)
         type: number
