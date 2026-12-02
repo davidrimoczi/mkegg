@@ -671,3 +671,9 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 main { overflow-x: clip; }
 .latest .next-up, .latest .next-up:last-child { border: 1px solid transparent; background: linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box, var(--grad-edge-gold) border-box; }
 .latest .next-up:hover, .latest .next-up:hover:last-child { border-color: transparent; }
+/* Footer: tighter link lists (touch screens keep comfortable tap targets) */
+.site-footer .foot-col { gap: 0; flex-wrap: nowrap; }
+.site-footer .foot-col h2 { margin-bottom: 10px; }
+.site-footer .foot-col a { min-height: 30px; }
+@media (pointer: coarse) { .site-footer .foot-col a { min-height: 40px; } }
+.site-footer .foot-bottom { width: calc(100% - 2 * var(--pad)); max-width: calc(var(--max) - 2 * var(--pad)); padding-inline: 0; }
