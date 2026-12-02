@@ -677,3 +677,6 @@ main { overflow-x: clip; }
 .site-footer .foot-col a { min-height: 30px; }
 @media (pointer: coarse) { .site-footer .foot-col a { min-height: 40px; } }
 .site-footer .foot-bottom { width: calc(100% - 2 * var(--pad)); max-width: calc(var(--max) - 2 * var(--pad)); padding-inline: 0; }
+/* Next up: on hover the gold edge becomes one solid gold border */
+.latest .next-up:hover, .latest .next-up:hover:last-child, .latest .next-up:focus-visible { background: var(--surface-raised); border-color: var(--gold); }
+[data-theme='light'] .latest .next-up:hover, [data-theme='light'] .latest .next-up:hover:last-child { border-color: var(--accent-text); }
