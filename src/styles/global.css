@@ -74,7 +74,8 @@ a:hover { color: var(--accent-text); }
   /* Signature: per-league mood (each league page sets --league-rgb) */
   --grad-league-glow: radial-gradient(60% 80% at 85% 0%, rgba(var(--league-rgb, 212,175,55), .12), transparent 70%);
   /* Signature: light catching an edge */
-  --grad-edge-gold: linear-gradient(135deg, rgba(212,175,55,.9) 0%, rgba(212,175,55,.15) 40%, rgba(212,175,55,.05) 100%);
+  /* Drawn at 200% size: the top-left half is solid gold, the bottom-right half is the soft edge. Sliding it fills the border on hover. */
+  --grad-edge-gold: linear-gradient(135deg, rgba(212,175,55,1) 0%, rgba(212,175,55,1) 50%, rgba(212,175,55,.9) 50%, rgba(212,175,55,.15) 70%, rgba(212,175,55,.05) 100%);
   /* Functional: loading */
   --grad-shimmer: linear-gradient(90deg, #161616 0%, #222 50%, #161616 100%);
   /* Functional: scroll hint (used as a mask) */
@@ -85,7 +86,7 @@ a:hover { color: var(--accent-text); }
   --grad-gold-metal: linear-gradient(100deg, #a07c24 0%, #b8912e 45%, #a07c24 100%);
   --grad-gold-metal-hover: linear-gradient(100deg, #a98428 0%, #c49c34 45%, #a98428 100%);
   --grad-shimmer: linear-gradient(90deg, #ebe4d4 0%, #f5f0e4 50%, #ebe4d4 100%);
-  --grad-edge-gold: linear-gradient(135deg, rgba(143,109,26,.9) 0%, rgba(143,109,26,.2) 40%, rgba(143,109,26,.08) 100%);
+  --grad-edge-gold: linear-gradient(135deg, rgba(107,85,36,1) 0%, rgba(107,85,36,1) 50%, rgba(143,109,26,.9) 50%, rgba(143,109,26,.2) 70%, rgba(143,109,26,.08) 100%);
   /* The scrim stays dark: it sits on photos, not on the page */
 }
 
@@ -680,3 +681,14 @@ main { overflow-x: clip; }
 /* Next up: on hover the gold edge becomes one solid gold border */
 .latest .next-up:hover, .latest .next-up:hover:last-child, .latest .next-up:focus-visible { background: var(--surface-raised); border-color: var(--gold); }
 [data-theme='light'] .latest .next-up:hover, [data-theme='light'] .latest .next-up:hover:last-child { border-color: var(--accent-text); }
+/* Next up: the gold edge fills the whole border on hover, sweeping from the top-left corner */
+.latest .next-up, .latest .next-up:last-child, .latest .next-up:hover, .latest .next-up:hover:last-child, .latest .next-up:focus-visible {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box, var(--grad-edge-gold) border-box;
+  background-size: 100% 100%, 200% 200%;
+  background-position: 0 0, 100% 100%;
+  transition: background-position .6s cubic-bezier(.2,.7,.2,1);
+}
+.latest .next-up:hover, .latest .next-up:hover:last-child, .latest .next-up:focus-visible { background-position: 0 0, 0 0; }
+[data-theme='light'] .latest .next-up:hover, [data-theme='light'] .latest .next-up:hover:last-child { border-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .latest .next-up { transition: none; } }
