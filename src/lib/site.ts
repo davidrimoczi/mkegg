@@ -48,3 +48,6 @@ export function fmtDate(d: Date) {
 export function ago(d: Date) {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/Budapest' });
 }
+
+/** How a tag reads on the page: short team/league codes in capitals (mkoi → MKOI), others capitalised. */
+export const tagLabel = (t: string) => (/^[a-z0-9]{2,5}$/i.test(t) ? t.toUpperCase() : t.replace(/(^|\s)\S/g, (c) => c.toUpperCase()));

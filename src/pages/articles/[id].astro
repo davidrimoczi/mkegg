@@ -52,7 +52,7 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
   <div class="article-main" data-reading>
     <article class="article" data-pagefind-body>
       <header class="art-hero">
-        <Picture class="art-hero-img" focus={d.imageFocus} src={d.image} alt={d.imageAlt} note="Lead photo" ratio="auto" sizes="(max-width: 1100px) 100vw, 1040px" eager />
+        <Picture class="art-hero-img" focus={d.imageFocus} src={d.image} alt={d.imageAlt || d.title} note="Lead photo" ratio="auto" sizes="(max-width: 1100px) 100vw, 1040px" eager />
         <span class="art-hero-fade" aria-hidden="true"></span>
         {d.imageCredit && <p class="art-hero-credit" data-pagefind-ignore>Photo: {d.imageCredit}</p>}
         <div class="art-hero-text">

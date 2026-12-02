@@ -68,10 +68,10 @@ content:
         label: Lead photo
         type: image
       - name: imageAlt
-        label: Photo description (for screen readers)
+        label: Photo description, required for every photo (what's in it, e.g. 'Caps lifts the LEC trophy in Madrid')
         type: string
       - name: imageCredit
-        label: Photo credit
+        label: Photo credit, required for every photo (e.g. Riot Games, or Colin Young-Wolff/Riot Games)
         type: string
       - name: imageFocus
         label: Photo focus (where the face or subject is, so crops and the title don't cover it)

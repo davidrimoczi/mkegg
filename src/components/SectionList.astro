@@ -1,31 +1,62 @@
 ---
-import When from './When.astro';
 // A list page for one or more kinds of story (News, Interviews, ...).
+// With `filters`, readers can narrow by league; long lists show 12 at a time with "Load more".
 import Base from '../layouts/Base.astro';
 import Picture from './Picture.astro';
-import StoryLabel from './StoryLabel.astro';
-import { articles, articleUrl, ago } from '../lib/site';
-interface Props { title: string; kinds?: string[]; featured?: boolean; league?: string; intro?: string; active?: string }
-const { title, kinds, featured = false, league, intro, active } = Astro.props;
+import Kicker from './Kicker.astro';
+import { articles, articleUrl } from '../lib/site';
+interface Props { title: string; kinds?: string[]; featured?: boolean; league?: string; intro?: string; active?: string; filters?: boolean }
+const { title, kinds, featured = false, league, intro, active, filters = false } = Astro.props;
 const list = (await articles()).filter((a) => (!kinds || kinds.includes(a.data.kind)) && (!featured || a.data.featured) && (!league || a.data.league === league));
+const leagues = [...new Set(list.map((a) => a.data.league))];
 ---
 <Base title={title} active={active}>
   <div class="wrap">
-    <section class="section" style="padding-top:48px">
-      <div class="section-head"><div><h1 style="margin:0;font-size:clamp(36px,5vw,56px);font-weight:900;letter-spacing:-.045em">{title}</h1>{intro && <p class="sec-intro">{intro}</p>}</div></div>
+    <section class="section list-page" style="padding-top:48px" data-list>
+      <div class="section-head">
+        <div><h1 class="list-h1">{title}</h1>{intro && <p class="sec-intro">{intro}</p>}</div>
+        {filters && leagues.length > 1 && (
+          <div class="filters" role="group" aria-label="League">
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            {leagues.map((l) => <button type="button" data-f={l} aria-pressed="false">{l}</button>)}
+          </div>
+        )}
+      </div>
       {list.length ? (
         <div class="cards">
           {list.map((a) => (
-            <a class="card" href={articleUrl(a)}>
-              <Picture src={a.data.image} alt={a.data.imageAlt} ratio="3 / 2" sizes="(max-width: 900px) 100vw, 400px" />
-              <div style="display:flex;gap:10px;align-items:center"><StoryLabel label={a.data.label} kind={a.data.kind} /><span class="meta">{a.data.league}</span></div>
+            <a class="card" href={articleUrl(a)} data-g={a.data.league}>
+              <Picture src={a.data.image} focus={a.data.imageFocus} alt="" ratio="3 / 2" sizes="(max-width: 900px) 100vw, 400px" />
+              <Kicker a={a} kind={!kinds || kinds.length > 1} />
               <span class="t">{a.data.title}</span>
               <span class="d">{a.data.standfirst}</span>
-              <span class="when"><When date={a.data.date} /></span>
             </a>
           ))}
         </div>
       ) : <p class="standfirst">Nothing here yet. The first stories land on 4 January 2027.</p>}
+      <div class="more-wrap"><button type="button" class="btn btn-ghost" data-more hidden>Load more</button></div>
     </section>
   </div>
+  <script>
+    const box = document.querySelector<HTMLElement>('[data-list]');
+    if (box) {
+      const cards = [...box.querySelectorAll<HTMLElement>('.card')];
+      const more = box.querySelector<HTMLButtonElement>('[data-more]')!;
+      const STEP = 12;
+      let f = 'all', shown = STEP;
+      const draw = () => {
+        const match = cards.filter((c) => f === 'all' || c.dataset.g === f);
+        cards.forEach((c) => (c.hidden = true));
+        match.slice(0, shown).forEach((c) => (c.hidden = false));
+        more.hidden = match.length <= shown;
+      };
+      box.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+        f = b.dataset.f!; shown = STEP;
+        box.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        draw();
+      }));
+      more.addEventListener('click', () => { shown += STEP; draw(); });
+      draw();
+    }
+  </script>
 </Base>

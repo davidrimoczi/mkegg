@@ -3,19 +3,20 @@ import Base from '../layouts/Base.astro';
 import StoryLabel from '../components/StoryLabel.astro';
 import Picture from '../components/Picture.astro';
 import When from '../components/When.astro';
+import Kicker from '../components/Kicker.astro';
 import { LEAGUES } from '../data/leagues';
 import { articles, articleUrl, url, ago, fmtDate } from '../lib/site';
 
 const all = await articles();
 const lead = all.find((a) => a.data.featured) ?? all[0];
-const rest = all.filter((a) => a !== lead);
-const latest = rest.slice(0, 4);
-const news = rest.filter((a) => a.data.kind === 'News').slice(0, 4);
-const interviews = rest.filter((a) => a.data.kind === 'Interview').slice(0, 4);
-// Every article ticked "Featured" stays here after a newer one takes the lead.
-const featured = all.filter((a) => a.data.featured);
-const nowLeading = featured[0] === lead ? lead : undefined;
-const pastFeatured = featured.filter((a) => a !== nowLeading).slice(0, 4);
+// Each story appears once on the homepage: lead, then Latest, then the sections below take what's left.
+const used = new Set(lead ? [lead.id] : []);
+const take = (list: typeof all, n: number) => { const out = list.filter((a) => !used.has(a.id)).slice(0, n); out.forEach((a) => used.add(a.id)); return out; };
+const latest = take(all, 4);
+const news = take(all.filter((a) => a.data.kind === 'News'), 4);
+const interviews = take(all.filter((a) => a.data.kind === 'Interview'), 4);
+const [longRead] = take(all.filter((a) => ['Feature', 'Analysis', 'Opinion'].includes(a.data.kind)), 1);
+const more = all.filter((a) => !used.has(a.id));
 const lec = LEAGUES.find((l) => l.slug === 'lec');
 const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'interviews' : 'features');
 ---
@@ -34,7 +35,7 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
     <section class="home-grid">
       {lead ? (
         <a class="lead lead-hero" href={articleUrl(lead)}>
-          <Picture class="lead-img" focus={lead.data.imageFocus} src={lead.data.image} alt={lead.data.imageAlt} note="Lead photo" ratio="auto" sizes="(max-width: 900px) 100vw, 900px" eager />
+          <Picture class="lead-img" focus={lead.data.imageFocus} src={lead.data.image} alt={lead.data.imageAlt || ""} note="Lead photo" ratio="auto" sizes="(max-width: 900px) 100vw, 900px" eager />
           <span class="lead-fade" aria-hidden="true"></span>
           <span class="lead-text">
             <span class="lead-tags">
@@ -58,10 +59,10 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
         {latest.length ? latest.map((a) => (
           <a href={articleUrl(a)}>
             <span class="t">{a.data.title}</span>
-            <span class="when"><StoryLabel label={a.data.label} kind={a.data.kind} /> {a.data.kind} · <When date={a.data.date} /></span>
+            <Kicker a={a} league={false} />
           </a>
         )) : <p class="when">More stories soon.</p>}
-        {latest.length > 0 && <a class="see-all more-latest" href="#explore">More latest<svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>}
+        {more.length > 0 && <a class="see-all more-latest" href="#explore">See all stories <span aria-hidden="true">↓</span></a>}
         {lec && (
           <a class="next-up" href={url('/lec/')}>
             <span class="eyebrow">Next up</span>
@@ -88,8 +89,8 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
         <div class="compact">
           {news.map((a) => (
             <a href={articleUrl(a)}>
-              <Picture src={a.data.image} alt="" ratio="3 / 2" sizes="(max-width: 600px) 100vw, 300px" />
-              <span><span class="meta">{a.data.league}</span><span class="t">{a.data.title}</span><span class="d">{a.data.standfirst}</span><span class="when"><When date={a.data.date} /></span></span>
+              <Picture src={a.data.image} focus={a.data.imageFocus} alt="" ratio="3 / 2" sizes="(max-width: 600px) 100vw, 300px" />
+              <span><Kicker a={a} kind={false} /><span class="t">{a.data.title}</span><span class="d">{a.data.standfirst}</span></span>
             </a>
           ))}
         </div>
@@ -105,8 +106,8 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
         <div class="cards cards-4">
           {interviews.map((a) => (
             <a class="card" href={articleUrl(a)}>
-              <Picture src={a.data.image} alt={a.data.imageAlt} note="Portrait" ratio="4 / 5" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px" />
-              <span class="meta gold">Interview · {a.data.league}</span>
+              <Picture src={a.data.image} focus={a.data.imageFocus} alt="" ratio="4 / 5" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px" />
+              <Kicker a={a} />
               <span class="t">{a.data.title}</span>
             </a>
           ))}
@@ -114,55 +115,44 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
       </section>
     )}
 
-    {featured.length > 0 && (
-      <section class="section pop" aria-labelledby="feat-h">
+    {longRead && (
+      <section class="section pop" aria-labelledby="long-h">
         <div class="section-head">
-          <div><h2 id="feat-h">Featured</h2><p class="sec-intro">Our biggest stories: every piece that has led the front page.</p></div>
-          <a class="see-all" href={url('/featured/')}>All featured<svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>
+          <div><h2 id="long-h">Long read</h2><p class="sec-intro">Our deepest piece right now: features, analysis and opinion.</p></div>
+          <a class="see-all" href={url('/features/')}>All long reads<svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>
         </div>
-        <div class="feat-grid">
-          {nowLeading && (
-            <a class="feat-now" href={articleUrl(nowLeading)}>
-              <Picture src={nowLeading.data.image} alt={nowLeading.data.imageAlt} ratio="4 / 3" sizes="(max-width: 900px) 100vw, 480px" />
-              <span class="feat-copy">
-                <span class="meta gold">{nowLeading.data.kind} · Now leading</span>
-                <span class="t">{nowLeading.data.title}</span>
-                <span class="d">{nowLeading.data.standfirst}</span>
-              </span>
-            </a>
-          )}
-          {pastFeatured.map((a) => (
-            <a class="card" href={articleUrl(a)}>
-              <Picture src={a.data.image} alt={a.data.imageAlt} ratio="3 / 2" sizes="(max-width: 900px) 100vw, 400px" />
-              <span class="meta">{a.data.kind} · <When date={a.data.date} /></span>
-              <span class="t">{a.data.title}</span>
-            </a>
-          ))}
-        </div>
+        <a class="feat-now long-read" href={articleUrl(longRead)}>
+          <Picture src={longRead.data.image} focus={longRead.data.imageFocus} alt="" ratio="16 / 9" sizes="(max-width: 900px) 100vw, 700px" />
+          <span class="feat-copy">
+            <Kicker a={longRead} />
+            <span class="t">{longRead.data.title}</span>
+            <span class="d">{longRead.data.standfirst}</span>
+            {longRead.data.readTime && <span class="when">{longRead.data.readTime} min read</span>}
+          </span>
+        </a>
       </section>
     )}
 
-    {all.length > 0 && (
+    {more.length > 0 && (
       <section class="section" id="explore" aria-labelledby="all-h" data-explore>
         <div class="section-head">
-          <div><h2 id="all-h">Explore all articles</h2><p class="sec-intro">Everything we've published, newest first.</p></div>
+          <div><h2 id="all-h">More stories</h2><p class="sec-intro">Everything else we've published, newest first.</p></div>
           <div class="filters" role="group" aria-label="Show">
             <button type="button" data-f="all" aria-pressed="true">All</button>
             <button type="button" data-f="news" aria-pressed="false">News</button>
             <button type="button" data-f="interviews" aria-pressed="false">Interviews</button>
-            <button type="button" data-f="features" aria-pressed="false">Features</button>
+            <button type="button" data-f="features" aria-pressed="false">Features &amp; analysis</button>
           </div>
         </div>
         <div class="rows">
-          {all.map((a) => (
+          {more.map((a) => (
             <a class="row" href={articleUrl(a)} data-g={group(a.data.kind)}>
-              <Picture src={a.data.image} alt="" ratio="3 / 2" sizes="(max-width: 600px) 100vw, 220px" />
+              <Picture src={a.data.image} focus={a.data.imageFocus} alt="" ratio="3 / 2" sizes="(max-width: 600px) 100vw, 220px" />
               <span class="row-copy">
-                <span class="meta">{a.data.league} · {a.data.kind}</span>
+                <Kicker a={a} />
                 <span class="t">{a.data.title}</span>
                 <span class="d">{a.data.standfirst}</span>
               </span>
-              <span class="when"><When date={a.data.date} long /></span>
             </a>
           ))}
         </div>
@@ -171,14 +161,7 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
       </section>
     )}
 
-    <section class="newsletter" aria-labelledby="nl-h">
-      <div class="copy">
-        <span class="eyebrow">The M/KE Brief</span>
-        <h2 id="nl-h">The week in esports, in five minutes.</h2>
-        <p>Our newsletter is coming soon. Until then, follow us on X for every story as it lands.</p>
-      </div>
-      <a class="btn btn-primary" href="https://x.com/mkeggcom" rel="noopener">Follow @mkeggcom</a>
-    </section>
+    {/* Newsletter block returns when a newsletter service is chosen (see the task tracker). */}
   </div>
   <script>
     // Explore all: show 10 at a time, filter by kind. Without JavaScript every article is listed.

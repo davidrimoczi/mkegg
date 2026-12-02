@@ -1,0 +1,10 @@
+---
+// The line above a card's headline, the same everywhere:
+// status tag (news only) + "League · Kind · date". 'parts' picks what to show.
+import StoryLabel from './StoryLabel.astro';
+import When from './When.astro';
+interface Props { a: { data: { label?: string | null; kind: string; league: string; date: Date } }; league?: boolean; kind?: boolean; date?: boolean; long?: boolean }
+const { a, league = true, kind = true, date = true, long = false } = Astro.props;
+const d = a.data;
+---
+<span class="kicker"><StoryLabel label={d.label} kind={d.kind} /><span class="meta">{[league && d.league, kind && d.kind].filter(Boolean).join(' · ')}{date && <>{(league || kind) ? ' · ' : ''}<When date={d.date} long={long} /></>}</span></span>
