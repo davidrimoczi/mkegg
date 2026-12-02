@@ -664,6 +664,10 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .ph:has(img):not(.is-loaded) { background-image: var(--grad-shimmer); background-size: 200% 100%; }
 @media (prefers-reduced-motion: no-preference) { .ph:has(img):not(.is-loaded) { animation: mke-shimmer 1.4s linear infinite; } }
 @keyframes mke-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-.hub-hero { background: var(--grad-league-glow); margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); padding-bottom: 24px; }
+/* League glow: a soft light from the top right, full width, no hard edges.
+   The token is re-declared here so it picks up this page's --league-rgb (set on .hub-hero). */
+.hub-hero { position: relative; isolation: isolate; --grad-league-glow: radial-gradient(50% 75% at 78% 0%, rgba(var(--league-rgb), .16), rgba(var(--league-rgb), 0) 100%); }
+.hub-hero::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: -80px; left: calc(50% - 50vw); width: 100vw; background: var(--grad-league-glow); pointer-events: none; }
+main { overflow-x: clip; }
 .latest .next-up, .latest .next-up:last-child { border: 1px solid transparent; background: linear-gradient(var(--surface-raised), var(--surface-raised)) padding-box, var(--grad-edge-gold) border-box; }
 .latest .next-up:hover, .latest .next-up:hover:last-child { border-color: transparent; }
