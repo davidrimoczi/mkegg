@@ -635,3 +635,4 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 #search-ui .pagefind-ui__search-clear:hover { border-color: var(--gold); color: var(--accent-text); }
 .kbd { margin-left: 10px; padding: 2px 6px; border: 1px solid var(--line); font: inherit; font-size: 12px; letter-spacing: .04em; color: var(--ink-muted); }
 @media (hover: none) { .kbd { display: none; } }
+[data-theme='light'] .preview-warn b { color: #a3242a; }
