@@ -100,6 +100,12 @@ const nav = [
       };
       tick();
     });
+    document.querySelectorAll('time[data-rel]').forEach(function (t) {
+      var ms = Date.now() - new Date(t.getAttribute('datetime')).valueOf();
+      if (ms < 0 || ms >= 864e5) return;
+      var m = Math.floor(ms / 6e4);
+      t.textContent = m < 1 ? 'Just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + 'h ago';
+    });
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.addEventListener('click', function () {
         var root = document.documentElement;

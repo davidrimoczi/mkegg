@@ -1,4 +1,5 @@
 ---
+import When from './When.astro';
 // A list page for one or more kinds of story (News, Interviews, ...).
 import Base from '../layouts/Base.astro';
 import Picture from './Picture.astro';
@@ -20,7 +21,7 @@ const list = (await articles()).filter((a) => (!kinds || kinds.includes(a.data.k
               <div style="display:flex;gap:10px;align-items:center"><StoryLabel label={a.data.label} kind={a.data.kind} /><span class="meta">{a.data.league}</span></div>
               <span class="t">{a.data.title}</span>
               <span class="d">{a.data.standfirst}</span>
-              <span class="when">{ago(a.data.date)}</span>
+              <span class="when"><When date={a.data.date} /></span>
             </a>
           ))}
         </div>

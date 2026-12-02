@@ -1,4 +1,5 @@
 ---
+import When from '../../components/When.astro';
 // Author profile: who writes for M/KE, and everything they've published.
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
@@ -37,7 +38,7 @@ const ld = {
               <Picture src={a.data.image} alt={a.data.imageAlt} ratio="3 / 2" sizes="(max-width: 900px) 100vw, 400px" />
               <span class="meta">{a.data.league} · {a.data.kind}</span>
               <span class="t">{a.data.title}</span>
-              <span class="when">{ago(a.data.date)}</span>
+              <span class="when"><When date={a.data.date} /></span>
             </a>
           ))}
         </div>

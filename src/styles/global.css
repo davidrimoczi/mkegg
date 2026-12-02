@@ -464,5 +464,28 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .lead-hero .lbl-official svg path:last-child, .art-hero .lbl-official svg path:last-child { stroke: #f5f1e6; }
 .lead-hero .lbl-report, .lead-hero .lbl-rumour, .art-hero .lbl-report, .art-hero .lbl-rumour { color: #c4bfb5; }
 /* 1. Hero headlines: a touch more air between letters */
-.lead-hero h1 { font-size: clamp(2.5rem, 4.5vw, 4.5rem); letter-spacing: -.02em; line-height: 1.02; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.lead-hero h1 { font-size: clamp(2.5rem, 4.5vw, 4.5rem); letter-spacing: -.02em; line-height: 1.02; }
 .article .art-hero h1 { letter-spacing: -.02em; line-height: 1.02; }
+
+/* 4. Latest column: 'More latest' and the Next up box fill the column down to the hero's bottom */
+.home-grid { align-items: stretch; }
+.home-grid .latest { display: flex; flex-direction: column; }
+.latest .more-latest { align-self: flex-start; margin: 14px 0 20px; display: inline-flex; flex-direction: row; align-items: center; gap: 8px; padding: 0; border: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text); }
+.latest .next-up { margin-top: auto; display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); }
+.latest .next-up:hover { border-color: var(--line-gold); color: var(--ink); }
+.next-up .nu-head { display: flex; align-items: center; gap: 10px; }
+.next-up .nu-head img { width: 26px; height: 26px; object-fit: contain; }
+[data-theme='light'] .next-up .nu-head img.mono { filter: brightness(0); }
+.next-up .nu-head b { font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
+.next-up .nu-head span { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.nu-cd { display: flex; align-items: baseline; gap: 10px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.nu-cd .mini b { font-size: 26px; font-weight: 900; color: var(--accent-text); letter-spacing: -.02em; }
+.nu-games { display: flex; flex-direction: column; gap: 8px; }
+.nu-game { display: grid; grid-template-columns: 48px 1fr auto; gap: 8px; font-size: 13px; }
+.nu-game i { font-style: normal; color: var(--ink-muted); }
+.nu-game span { color: var(--ink-muted); }
+/* 5. Homepage lead: framed edge, stronger shade behind the text, tighter gap to News */
+.lead-hero { border: 1px solid var(--line); }
+.lead-fade { background: linear-gradient(to top, rgba(11,11,11,.92) 0%, rgba(11,11,11,.62) 40%, rgba(11,11,11,0) 70%), linear-gradient(180deg, rgba(11,11,11,.25), rgba(11,11,11,0) 25%); }
+.lead-hero .lead-img img:not([style]) { object-position: center 25%; }
+.home-grid + .section { padding-top: 56px; }

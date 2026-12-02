@@ -73,6 +73,12 @@ content:
       - name: imageCredit
         label: Photo credit
         type: string
+      - name: imageFocus
+        label: Photo focus (where the face or subject is, so crops and the title don't cover it)
+        type: select
+        default: Upper
+        options:
+          values: [Upper, Top, Centre, Lower, Bottom, Left, Right]
       - name: tags
         label: Tags (e.g. LEC, Carzzy, Movistar KOI). Each tag gets its own page
         type: string

@@ -1,4 +1,5 @@
 ---
+import When from '../../components/When.astro';
 // One page per tag: every article with that tag, newest first.
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
@@ -22,7 +23,7 @@ const { name, items } = Astro.props as { name: string; items: Article[] };
             <div style="display:flex;gap:10px;align-items:center"><StoryLabel label={a.data.label} kind={a.data.kind} /><span class="meta">{a.data.league} · {a.data.kind}</span></div>
             <span class="t">{a.data.title}</span>
             <span class="d">{a.data.standfirst}</span>
-            <span class="when">{ago(a.data.date)}</span>
+            <span class="when"><When date={a.data.date} /></span>
           </a>
         ))}
       </div>

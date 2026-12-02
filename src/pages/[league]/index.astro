@@ -1,4 +1,5 @@
 ---
+import When from '../../components/When.astro';
 // One hub page per competition: /lec/, /lck/, /lpl/, /lcs/, /first-stand/, /msi/, /worlds/
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
@@ -52,7 +53,7 @@ const isInternational = league.badge === 'INT';
               <Picture src={a.data.image} alt={a.data.imageAlt} ratio="3 / 2" sizes="(max-width: 900px) 100vw, 400px" />
               <span class="meta" style="color:var(--accent-text)">{a.data.label ?? a.data.kind}</span>
               <span class="t" style="font-size:20px">{a.data.title}</span>
-              <span class="when">{ago(a.data.date)}</span>
+              <span class="when"><When date={a.data.date} /></span>
             </a>
           ))}
         </div>

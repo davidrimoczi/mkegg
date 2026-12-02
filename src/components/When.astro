@@ -1,0 +1,9 @@
+---
+// A publish time. Shows "3h ago" for stories under 24 hours old (worked out in the
+// reader's browser, since the site is static) and a date after that. Hover shows the full time.
+import { ago, fmtDate } from '../lib/site';
+interface Props { date: Date; long?: boolean }
+const { date, long = false } = Astro.props;
+const full = date.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Budapest', timeZoneName: 'short' });
+---
+<time datetime={date.toISOString()} title={full} data-rel>{long ? fmtDate(date) : ago(date)}</time>
