@@ -501,3 +501,16 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 #search-ui .pagefind-ui__result-link { color: var(--ink); font-weight: 800; }
 #search-ui .pagefind-ui__result-link:hover { color: var(--accent-text); }
 #search-ui mark { background: var(--gold); color: #0b0b0b; }
+/* 8-9. Focus, pressed states and reduced motion */
+[data-theme='light'] :focus-visible { outline-color: var(--accent-text); }
+.lead-hero:focus-visible, .art-hero :focus-visible { outline-color: var(--gold); outline-offset: 4px; }
+.btn:active, .icon-btn:active, .lamp:active, .tag:active { transform: translateY(1px) scale(.98); }
+.pop a:active, .next-card:active, .lead-hero:active, .latest a:active { transform: translateY(0) scale(.995); }
+.icon-btn:hover { border-color: var(--line-gold); }
+@media (prefers-reduced-motion: reduce) {
+  .lead-hero:hover .lead-img img, .lead-hero:focus-visible .lead-img img, .next-card:hover, .next-card:hover .next-img img { transform: none !important; }
+  .btn:active, .icon-btn:active, .lamp:active, .tag:active, .pop a:active, .next-card:active, .lead-hero:active, .latest a:active { transform: none; }
+}
+/* 10. Long headlines (over ~70 characters) step down a size so the photo stays visible */
+.lead-hero h1.long { font-size: clamp(2rem, 3.3vw, 3.3rem); }
+.article .art-hero h1.long { font-size: clamp(32px, 4.4vw, 54px); }

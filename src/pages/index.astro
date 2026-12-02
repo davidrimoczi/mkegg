@@ -41,7 +41,7 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
               {lead.data.featured && <span class="feat-tag">Featured</span>}
               <StoryLabel label={lead.data.label} kind={lead.data.kind} />
             </span>
-            <h1><span class="uline">{lead.data.title}</span></h1>
+            <h1 class={lead.data.title.length > 70 ? 'long' : undefined}><span class="uline">{lead.data.title}</span></h1>
             <span class="standfirst">{lead.data.standfirst}</span>
             <span class="lead-meta"><span>{lead.data.league} · {lead.data.kind} · <When date={lead.data.date} />{lead.data.readTime ? ` · ${lead.data.readTime} min read` : ''}</span><span class="go">Read the story →</span></span>
           </span>

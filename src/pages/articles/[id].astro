@@ -59,7 +59,7 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
           <div class="crumbs" data-pagefind-ignore>
             <a href={url(hub ? `/${hub.slug}/` : '/')}>{d.league}</a><span aria-hidden="true">/</span><a href={url(`/${section}/`)}>{d.kind}</a>
           </div>
-          <h1>{d.title}</h1>
+          <h1 class={d.title.length > 70 ? 'long' : undefined}>{d.title}</h1>
           <p class="standfirst">{d.standfirst}</p>
           <div class="article-bar" data-pagefind-ignore>
             <div class="who">
