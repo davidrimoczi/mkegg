@@ -81,7 +81,7 @@ const nav = [
   </header>
   <dialog class="search-dlg" data-search aria-label="Search">
     <div class="search-box">
-      <div class="search-top"><span class="eyebrow">Search M/KE</span><button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="search-top"><span class="eyebrow">Search M/KE <kbd class="kbd">Ctrl K</kbd></span><button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div id="search-ui" data-base={url('/')}></div>
     </div>
   </dialog>
@@ -161,17 +161,20 @@ const nav = [
         var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'pagefind/pagefind-ui.css'; document.head.appendChild(css);
         var js = document.createElement('script'); js.src = base + 'pagefind/pagefind-ui.js';
         js.onload = function () {
-          new PagefindUI({ element: '#search-ui', showSubResults: false, showImages: false, resetStyles: false, translations: { placeholder: 'Search players, teams and stories', zero_results: 'Nothing found for [SEARCH_TERM]' } });
+          new PagefindUI({ element: '#search-ui', showSubResults: false, showImages: true, resetStyles: false, debounceTimeoutMs: 120, excerptLength: 22,
+            processResult: function (r) { if (r.meta && r.meta.kicker) r.excerpt = '<span class="pf-kicker">' + r.meta.kicker.replace(/[<>&]/g, '') + '</span>' + r.excerpt; return r; },
+            translations: { placeholder: 'Search players, teams, leagues and stories', zero_results: 'Nothing found for [SEARCH_TERM]', clear_search: 'Clear' } });
           setTimeout(function () { var i = dlg.querySelector('input'); if (i) i.focus(); }, 50);
         };
         js.onerror = function () { document.getElementById('search-ui').innerHTML = '<p class="note">Search works on the published site.</p>'; };
         document.head.appendChild(js);
       }
-      document.querySelectorAll('[data-search-open]').forEach(function (b) { b.addEventListener('click', open); });
+      function warm() { if (warm.done) return; warm.done = true; var l = document.createElement('link'); l.rel = 'prefetch'; l.href = base + 'pagefind/pagefind-ui.js'; document.head.appendChild(l); }
+      document.querySelectorAll('[data-search-open]').forEach(function (b) { b.addEventListener('click', open); b.addEventListener('pointerenter', warm); b.addEventListener('focus', warm); });
       dlg.querySelector('[data-search-close]').addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
       document.addEventListener('keydown', function (e) {
-        if (e.key === '/' && !dlg.open && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); }
+        if (((e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) && !dlg.open) { e.preventDefault(); open(); }
       });
     })();
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {

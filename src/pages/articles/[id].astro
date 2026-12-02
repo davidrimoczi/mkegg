@@ -10,6 +10,7 @@ import { articles, articleUrl, url, fmtDate, tagUrl, tagLabel, IS_PREVIEW, type 
 import { leagueByName } from '../../data/leagues';
 import { authorByName } from '../../data/authors';
 import { socialImage, mediaMeta } from '../../lib/media';
+import { getImage } from 'astro:assets';
 
 export async function getStaticPaths() {
   const all = await articles();
@@ -36,6 +37,9 @@ const authorName = author?.name ?? d.author;
 const og = await socialImage(d.image);
 const meta = await mediaMeta(d.image);
 const abs = (p: string) => new URL(p, Astro.site).href;
+// Search result extras: a small thumbnail and the kicker line.
+const thumb = meta ? (await getImage({ src: meta, width: 240, format: 'webp', quality: 70 })).src : undefined;
+const kickerText = [d.kind === 'News' && d.label && d.label !== 'None' ? d.label : null, d.league, d.kind, fmtDate(d.date)].filter(Boolean).join(' · ');
 const shareUrl = abs(articleUrl(article));
 const shareX = `https://x.com/intent/post?text=${encodeURIComponent(d.title)}&url=${encodeURIComponent(shareUrl)}&via=mkeggcom`;
 const shareReddit = `https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(d.title)}`;
@@ -64,13 +68,14 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
     <meta property="article:section" content={d.league} />
   </Fragment>
   <div class="article-main" data-reading>
-    <article class="article" data-pagefind-body>
+    <article class="article" data-pagefind-body data-pagefind-meta={`kicker:${kickerText}`}>
       <header class="art-hero">
+        {thumb && <span hidden data-pagefind-meta={`image:${thumb}`}></span>}
         <Picture class="art-hero-img" focus={d.imageFocus} src={d.image} alt={d.imageAlt || d.title} note="Lead photo" ratio="auto" sizes="(max-width: 1100px) 100vw, 1040px" eager />
         <span class="art-hero-fade" aria-hidden="true"></span>
         {d.imageCredit && <p class="art-hero-credit" data-pagefind-ignore>Photo: {d.imageCredit}</p>}
         <div class="art-hero-text">
-          <div class="crumbs" data-pagefind-ignore>
+          <div class="crumbs" data-pagefind-weight="0.5">
             <a href={url(hub ? `/${hub.slug}/` : '/')}>{d.league}</a><span aria-hidden="true">/</span><a href={url(`/${section}/`)}>{d.kind}</a>
             <StoryLabel label={d.label} kind={d.kind} link />
           </div>
@@ -98,19 +103,19 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
       {warnings.length > 0 && <div class="preview-warn" data-pagefind-ignore><b>Before publishing</b>{warnings.map((w) => <span>{w}</span>)}</div>}
       <details class="toc" data-toc hidden data-pagefind-ignore><summary>In this article</summary><ol></ol></details>
       <ArticleBody rosters={d.rosters}><Content /></ArticleBody>
-      <footer class="art-end" data-pagefind-ignore>
+      <footer class="art-end">
         {d.correction && (
-          <aside class="correction" aria-label="Correction">
+          <aside class="correction" aria-label="Correction" data-pagefind-ignore>
             <b>Correction{d.correctionDate ? `, ${d.correctionDate.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Budapest', timeZoneName: 'short' })}` : ''}</b>
             <p>{d.correction}</p>
           </aside>
         )}
-        {d.tags.length > 0 && <p class="tag-line">Tagged: {d.tags.map((t, i) => <>{i > 0 && ' · '}<a href={tagUrl(t)} rel="tag">{tagLabel(t)}</a></>)}</p>}
-        <div class="share-end"><span>Share this story</span>
+        {d.tags.length > 0 && <p class="tag-line" data-pagefind-weight="2">Tagged: {d.tags.map((t, i) => <>{i > 0 && ' · '}<a href={tagUrl(t)} rel="tag">{tagLabel(t)}</a></>)}</p>}
+        <div class="share-end" data-pagefind-ignore><span>Share this story</span>
           <a href={shareX} target="_blank" rel="noopener">X</a><a href={shareReddit} target="_blank" rel="noopener">Reddit</a><button type="button" data-copy={shareUrl}>Copy link</button>
         </div>
         {author && (
-          <div class="author-card">
+          <div class="author-card" data-pagefind-ignore>
             <span class="eyebrow">About the author</span>
             <b><a href={authorUrl} rel="author">{author.name}</a></b>
             <span class="meta">{author.role}</span>
