@@ -719,11 +719,12 @@ main { overflow-x: clip; }
 .article > .prose, .article > * { min-width: 0; max-width: 100%; }
 .article > .prose { width: 100%; max-width: 680px; }
 /* Event results from GRID (Worlds 2026 on the Worlds page) */
-.er-tabs { display: flex; gap: 4px; margin: 0 0 24px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.er-tabs { display: flex; gap: 4px; margin: 0 0 24px; border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.er-tabs::-webkit-scrollbar { display: none; }
 .er-tabs button { position: relative; padding: 12px 16px; border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; }
 .er-tabs button:hover { color: var(--ink); }
 .er-tabs button[aria-selected='true'] { color: var(--ink); }
-.er-tabs button[aria-selected='true']::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 2px; background: var(--accent-text); }
+.er-tabs button[aria-selected='true']::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; background: var(--accent-text); }
 .er-tabs button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
 .er-note { margin: 0 0 20px; font-size: 14px; color: var(--ink-muted); }
 .er-source { margin: 24px 0 0; font-size: 12px; color: var(--ink-faint); }
