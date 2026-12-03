@@ -773,3 +773,7 @@ main { overflow-x: clip; }
 /* League bar: thin dividers between leagues */
 .league-bar li { display: flex; align-items: center; }
 .league-bar li + li::before { content: ''; flex: none; width: 1px; height: 18px; margin-right: 6px; background: var(--line); }
+/* Photos: slightly rounded corners everywhere */
+:root { --r-img: 6px; }
+.ph, .lead-hero, .art-hero, .roster-photo, .sx-thumb { border-radius: var(--r-img); isolation: isolate; }
+@media (max-width: 640px) { .article > .art-hero { border-radius: 0; } }
