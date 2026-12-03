@@ -63,11 +63,40 @@ async function worlds2026() {
   return { event: 'Worlds 2026', source: 'GRID Open Access', updated: new Date().toISOString(), matches };
 }
 
+// Team logos are saved into the site (public/grid/logos) so pages don't depend on GRID's servers.
+async function saveLogos(data) {
+  const dir = new URL('../public/grid/logos/', import.meta.url);
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+  const done = new Map();
+  for (const m of data.matches) for (const t of m.teams) {
+    if (!t.logo) continue;
+    if (!done.has(t.id)) {
+      let file = null;
+      try {
+        const r = await fetch(t.logo);
+        if (r.ok) {
+          const type = r.headers.get('content-type') ?? '';
+          const ext = type.includes('svg') ? 'svg' : type.includes('webp') ? 'webp' : type.includes('jpeg') ? 'jpg' : 'png';
+          file = `grid/logos/${t.id}.${ext}`;
+          writeFileSync(new URL(`${t.id}.${ext}`, dir), Buffer.from(await r.arrayBuffer()));
+        }
+      } catch {}
+      if (!file) { // keep a logo saved by an earlier run
+        const old = ['png', 'svg', 'webp', 'jpg'].map((e) => `grid/logos/${t.id}.${e}`).find((f) => existsSync(new URL(`../public/${f}`, import.meta.url)));
+        file = old ?? null;
+      }
+      done.set(t.id, file);
+    }
+    t.logoFile = done.get(t.id);
+  }
+}
+
 if (!KEY) { console.log('GRID_API_KEY not set: keeping the saved data.'); process.exit(0); }
 try {
   const data = await worlds2026();
   if (!data.matches.length) throw new Error('no Worlds 2026 series returned');
   if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
+  await saveLogos(data);
   writeFileSync(new URL('worlds-2026.json', OUT), JSON.stringify(data, null, 2) + '\n');
   console.log(`GRID: saved ${data.matches.length} Worlds 2026 series.`);
 } catch (e) {
