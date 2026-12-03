@@ -1,0 +1,1249 @@
+{
+  "event": "Worlds 2026",
+  "source": "GRID Open Access",
+  "updated": "2026-12-03T16:03:02.471Z",
+  "matches": [
+    {
+      "id": "3012943",
+      "start": "2026-10-15T18:00:00Z",
+      "stage": "Play-Ins",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47351",
+          "name": "Cloud9 Kia",
+          "short": "C9",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f7d208601ddc141eb136d9aba8ae7156",
+          "score": 2,
+          "won": false,
+          "logoFile": "grid/logos/47351.png"
+        },
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
+        }
+      ]
+    },
+    {
+      "id": "3012942",
+      "start": "2026-10-15T23:00:00Z",
+      "stage": "Play-Ins",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47389",
+          "name": "FURIA",
+          "short": "FUR",
+          "logo": "https://cdn.grid.gg/assets/team-logos/cca64419f3775b0067e9244360474421",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47389.png"
+        },
+        {
+          "id": "52978",
+          "name": "MVK Esports",
+          "short": "MVK",
+          "logo": "https://cdn.grid.gg/assets/team-logos/77515352f8b39cb04a93b4539c7dfb3b",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/52978.png"
+        }
+      ]
+    },
+    {
+      "id": "3012944",
+      "start": "2026-10-16T18:00:00Z",
+      "stage": "Play-Ins",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
+        },
+        {
+          "id": "52978",
+          "name": "MVK Esports",
+          "short": "MVK",
+          "logo": "https://cdn.grid.gg/assets/team-logos/77515352f8b39cb04a93b4539c7dfb3b",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/52978.png"
+        }
+      ]
+    },
+    {
+      "id": "3012945",
+      "start": "2026-10-16T21:00:00Z",
+      "stage": "Play-Ins",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47351",
+          "name": "Cloud9 Kia",
+          "short": "C9",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f7d208601ddc141eb136d9aba8ae7156",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/47351.png"
+        },
+        {
+          "id": "47389",
+          "name": "FURIA",
+          "short": "FUR",
+          "logo": "https://cdn.grid.gg/assets/team-logos/cca64419f3775b0067e9244360474421",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/47389.png"
+        }
+      ]
+    },
+    {
+      "id": "3012946",
+      "start": "2026-10-17T18:00:00Z",
+      "stage": "Play-Ins",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "52978",
+          "name": "MVK Esports",
+          "short": "MVK",
+          "logo": "https://cdn.grid.gg/assets/team-logos/77515352f8b39cb04a93b4539c7dfb3b",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/52978.png"
+        },
+        {
+          "id": "47389",
+          "name": "FURIA",
+          "short": "FUR",
+          "logo": "https://cdn.grid.gg/assets/team-logos/cca64419f3775b0067e9244360474421",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/47389.png"
+        }
+      ]
+    },
+    {
+      "id": "3012947",
+      "start": "2026-10-18T18:00:00Z",
+      "stage": "Play-Ins",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
+        },
+        {
+          "id": "52978",
+          "name": "MVK Esports",
+          "short": "MVK",
+          "logo": "https://cdn.grid.gg/assets/team-logos/77515352f8b39cb04a93b4539c7dfb3b",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/52978.png"
+        }
+      ]
+    },
+    {
+      "id": "3012948",
+      "start": "2026-10-23T17:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47558",
+          "name": "Gen.G Esports",
+          "short": "GEN",
+          "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
+        },
+        {
+          "id": "47472",
+          "name": "Invictus Gaming",
+          "short": "IG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47472.png"
+        }
+      ]
+    },
+    {
+      "id": "3012952",
+      "start": "2026-10-23T18:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "406",
+          "name": "Hanwha Life Esports",
+          "short": "HLE",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/406.png"
+        },
+        {
+          "id": "375",
+          "name": "TOP ESPORTS",
+          "short": "TES",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/375.png"
+        }
+      ]
+    },
+    {
+      "id": "3012955",
+      "start": "2026-10-23T19:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "356",
+          "name": "BILIBILI GAMING",
+          "short": "BLG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/356.png"
+        },
+        {
+          "id": "47619",
+          "name": "Movistar KOI",
+          "short": "MKOI",
+          "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47619.png"
+        }
+      ]
+    },
+    {
+      "id": "3012950",
+      "start": "2026-10-23T20:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "20483",
+          "name": "Anyone's Legend",
+          "short": "AL",
+          "logo": "https://cdn.grid.gg/assets/team-logos/3f900588a5d1bc22435de057b77c2963",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/20483.png"
+        },
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
+        }
+      ]
+    },
+    {
+      "id": "3012951",
+      "start": "2026-10-23T21:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47380",
+          "name": "G2 Esports",
+          "short": "G2",
+          "logo": "https://cdn.grid.gg/assets/team-logos/94a774753c28adb6602d3c36e428a849",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47380.png"
+        },
+        {
+          "id": "48179",
+          "name": "Dplus KIA",
+          "short": "DK",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1c4e991b3a2ec38bc188409b6dcf6427",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/48179.png"
+        }
+      ]
+    },
+    {
+      "id": "3012949",
+      "start": "2026-10-23T22:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47363",
+          "name": "Team Liquid Alienware",
+          "short": "TLAW",
+          "logo": "https://cdn.grid.gg/assets/team-logos/ff1be4367df4d5a7a47e8ce8353d1d46",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47363.png"
+        },
+        {
+          "id": "3946",
+          "name": "CTBC Flying Oyster",
+          "short": "CFO",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f957a04926ba4c61fb68842fca6d723f",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/3946.png"
+        }
+      ]
+    },
+    {
+      "id": "3012953",
+      "start": "2026-10-23T23:10:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47946",
+          "name": "LOS",
+          "short": "LOS",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47946.png"
+        },
+        {
+          "id": "47494",
+          "name": "T1",
+          "short": "T1",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47494.png"
+        }
+      ]
+    },
+    {
+      "id": "3012954",
+      "start": "2026-10-24T00:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "54305",
+          "name": "Team Secret Whales",
+          "short": "TSW",
+          "logo": "https://cdn.grid.gg/assets/team-logos/c98dbd7b5890df5883e249da141d9572",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/54305.png"
+        },
+        {
+          "id": "54198",
+          "name": "LYON",
+          "short": "LYON",
+          "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/54198.png"
+        }
+      ]
+    },
+    {
+      "id": "3012960",
+      "start": "2026-10-24T17:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "20483",
+          "name": "Anyone's Legend",
+          "short": "AL",
+          "logo": "https://cdn.grid.gg/assets/team-logos/3f900588a5d1bc22435de057b77c2963",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/20483.png"
+        },
+        {
+          "id": "375",
+          "name": "TOP ESPORTS",
+          "short": "TES",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/375.png"
+        }
+      ]
+    },
+    {
+      "id": "3012956",
+      "start": "2026-10-24T18:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "3946",
+          "name": "CTBC Flying Oyster",
+          "short": "CFO",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f957a04926ba4c61fb68842fca6d723f",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/3946.png"
+        },
+        {
+          "id": "47619",
+          "name": "Movistar KOI",
+          "short": "MKOI",
+          "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47619.png"
+        }
+      ]
+    },
+    {
+      "id": "3012961",
+      "start": "2026-10-24T19:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47380",
+          "name": "G2 Esports",
+          "short": "G2",
+          "logo": "https://cdn.grid.gg/assets/team-logos/94a774753c28adb6602d3c36e428a849",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47380.png"
+        },
+        {
+          "id": "47946",
+          "name": "LOS",
+          "short": "LOS",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47946.png"
+        }
+      ]
+    },
+    {
+      "id": "3012957",
+      "start": "2026-10-24T20:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "54198",
+          "name": "LYON",
+          "short": "LYON",
+          "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/54198.png"
+        },
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/53165.png"
+        }
+      ]
+    },
+    {
+      "id": "3012962",
+      "start": "2026-10-24T21:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "54305",
+          "name": "Team Secret Whales",
+          "short": "TSW",
+          "logo": "https://cdn.grid.gg/assets/team-logos/c98dbd7b5890df5883e249da141d9572",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/54305.png"
+        },
+        {
+          "id": "47472",
+          "name": "Invictus Gaming",
+          "short": "IG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47472.png"
+        }
+      ]
+    },
+    {
+      "id": "3012958",
+      "start": "2026-10-24T22:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47558",
+          "name": "Gen.G Esports",
+          "short": "GEN",
+          "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
+        },
+        {
+          "id": "406",
+          "name": "Hanwha Life Esports",
+          "short": "HLE",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/406.png"
+        }
+      ]
+    },
+    {
+      "id": "3012959",
+      "start": "2026-10-24T23:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47494",
+          "name": "T1",
+          "short": "T1",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47494.png"
+        },
+        {
+          "id": "48179",
+          "name": "Dplus KIA",
+          "short": "DK",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1c4e991b3a2ec38bc188409b6dcf6427",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/48179.png"
+        }
+      ]
+    },
+    {
+      "id": "3012963",
+      "start": "2026-10-25T00:20:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47363",
+          "name": "Team Liquid Alienware",
+          "short": "TLAW",
+          "logo": "https://cdn.grid.gg/assets/team-logos/ff1be4367df4d5a7a47e8ce8353d1d46",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47363.png"
+        },
+        {
+          "id": "356",
+          "name": "BILIBILI GAMING",
+          "short": "BLG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/356.png"
+        }
+      ]
+    },
+    {
+      "id": "3014636",
+      "start": "2026-10-25T17:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "406",
+          "name": "Hanwha Life Esports",
+          "short": "HLE",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/406.png"
+        },
+        {
+          "id": "47472",
+          "name": "Invictus Gaming",
+          "short": "IG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47472.png"
+        }
+      ]
+    },
+    {
+      "id": "3014637",
+      "start": "2026-10-25T18:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "375",
+          "name": "TOP ESPORTS",
+          "short": "TES",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/375.png"
+        },
+        {
+          "id": "47380",
+          "name": "G2 Esports",
+          "short": "G2",
+          "logo": "https://cdn.grid.gg/assets/team-logos/94a774753c28adb6602d3c36e428a849",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47380.png"
+        }
+      ]
+    },
+    {
+      "id": "3014638",
+      "start": "2026-10-25T19:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47619",
+          "name": "Movistar KOI",
+          "short": "MKOI",
+          "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47619.png"
+        },
+        {
+          "id": "48179",
+          "name": "Dplus KIA",
+          "short": "DK",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1c4e991b3a2ec38bc188409b6dcf6427",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/48179.png"
+        }
+      ]
+    },
+    {
+      "id": "3014639",
+      "start": "2026-10-25T20:50:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47558",
+          "name": "Gen.G Esports",
+          "short": "GEN",
+          "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
+        },
+        {
+          "id": "54198",
+          "name": "LYON",
+          "short": "LYON",
+          "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/54198.png"
+        }
+      ]
+    },
+    {
+      "id": "3014640",
+      "start": "2026-10-26T17:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "3946",
+          "name": "CTBC Flying Oyster",
+          "short": "CFO",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f957a04926ba4c61fb68842fca6d723f",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/3946.png"
+        },
+        {
+          "id": "47494",
+          "name": "T1",
+          "short": "T1",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/47494.png"
+        }
+      ]
+    },
+    {
+      "id": "3014641",
+      "start": "2026-10-26T18:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo1",
+      "finished": true,
+      "teams": [
+        {
+          "id": "356",
+          "name": "BILIBILI GAMING",
+          "short": "BLG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
+          "score": 1,
+          "won": true,
+          "logoFile": "grid/logos/356.png"
+        },
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/53165.png"
+        }
+      ]
+    },
+    {
+      "id": "3014642",
+      "start": "2026-10-26T19:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47946",
+          "name": "LOS",
+          "short": "LOS",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/47946.png"
+        },
+        {
+          "id": "54305",
+          "name": "Team Secret Whales",
+          "short": "TSW",
+          "logo": "https://cdn.grid.gg/assets/team-logos/c98dbd7b5890df5883e249da141d9572",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/54305.png"
+        }
+      ]
+    },
+    {
+      "id": "3014643",
+      "start": "2026-10-26T21:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47363",
+          "name": "Team Liquid Alienware",
+          "short": "TLAW",
+          "logo": "https://cdn.grid.gg/assets/team-logos/ff1be4367df4d5a7a47e8ce8353d1d46",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/47363.png"
+        },
+        {
+          "id": "20483",
+          "name": "Anyone's Legend",
+          "short": "AL",
+          "logo": "https://cdn.grid.gg/assets/team-logos/3f900588a5d1bc22435de057b77c2963",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/20483.png"
+        }
+      ]
+    },
+    {
+      "id": "3012964",
+      "start": "2026-10-28T20:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47619",
+          "name": "Movistar KOI",
+          "short": "MKOI",
+          "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47619.png"
+        },
+        {
+          "id": "47494",
+          "name": "T1",
+          "short": "T1",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/47494.png"
+        }
+      ]
+    },
+    {
+      "id": "3012965",
+      "start": "2026-10-28T21:55:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "54198",
+          "name": "LYON",
+          "short": "LYON",
+          "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/54198.png"
+        },
+        {
+          "id": "47472",
+          "name": "Invictus Gaming",
+          "short": "IG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/47472.png"
+        }
+      ]
+    },
+    {
+      "id": "3012968",
+      "start": "2026-10-29T20:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "3946",
+          "name": "CTBC Flying Oyster",
+          "short": "CFO",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f957a04926ba4c61fb68842fca6d723f",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/3946.png"
+        },
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
+        }
+      ]
+    },
+    {
+      "id": "3012967",
+      "start": "2026-10-29T22:30:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "356",
+          "name": "BILIBILI GAMING",
+          "short": "BLG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/356.png"
+        },
+        {
+          "id": "375",
+          "name": "TOP ESPORTS",
+          "short": "TES",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/375.png"
+        }
+      ]
+    },
+    {
+      "id": "3012969",
+      "start": "2026-10-30T20:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47363",
+          "name": "Team Liquid Alienware",
+          "short": "TLAW",
+          "logo": "https://cdn.grid.gg/assets/team-logos/ff1be4367df4d5a7a47e8ce8353d1d46",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/47363.png"
+        },
+        {
+          "id": "47946",
+          "name": "LOS",
+          "short": "LOS",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/47946.png"
+        }
+      ]
+    },
+    {
+      "id": "3012970",
+      "start": "2026-10-30T23:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47380",
+          "name": "G2 Esports",
+          "short": "G2",
+          "logo": "https://cdn.grid.gg/assets/team-logos/94a774753c28adb6602d3c36e428a849",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47380.png"
+        },
+        {
+          "id": "406",
+          "name": "Hanwha Life Esports",
+          "short": "HLE",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/406.png"
+        }
+      ]
+    },
+    {
+      "id": "3012971",
+      "start": "2026-10-31T17:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47619",
+          "name": "Movistar KOI",
+          "short": "MKOI",
+          "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47619.png"
+        },
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
+        }
+      ]
+    },
+    {
+      "id": "3012972",
+      "start": "2026-10-31T19:00:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47946",
+          "name": "LOS",
+          "short": "LOS",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/47946.png"
+        },
+        {
+          "id": "54198",
+          "name": "LYON",
+          "short": "LYON",
+          "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/54198.png"
+        }
+      ]
+    },
+    {
+      "id": "3012973",
+      "start": "2026-10-31T21:50:00Z",
+      "stage": "Swiss",
+      "format": "Bo3",
+      "finished": true,
+      "teams": [
+        {
+          "id": "406",
+          "name": "Hanwha Life Esports",
+          "short": "HLE",
+          "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/406.png"
+        },
+        {
+          "id": "356",
+          "name": "BILIBILI GAMING",
+          "short": "BLG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
+          "score": 2,
+          "won": true,
+          "logoFile": "grid/logos/356.png"
+        }
+      ]
+    },
+    {
+      "id": "3012976",
+      "start": "2026-11-03T22:00:00Z",
+      "stage": "Knockouts",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "375",
+          "name": "TOP ESPORTS",
+          "short": "TES",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/375.png"
+        },
+        {
+          "id": "47472",
+          "name": "Invictus Gaming",
+          "short": "IG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/47472.png"
+        }
+      ]
+    },
+    {
+      "id": "3012977",
+      "start": "2026-11-04T22:00:00Z",
+      "stage": "Knockouts",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47558",
+          "name": "Gen.G Esports",
+          "short": "GEN",
+          "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
+        },
+        {
+          "id": "54198",
+          "name": "LYON",
+          "short": "LYON",
+          "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/54198.png"
+        }
+      ]
+    },
+    {
+      "id": "3012974",
+      "start": "2026-11-05T22:00:00Z",
+      "stage": "Knockouts",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "48179",
+          "name": "Dplus KIA",
+          "short": "DK",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1c4e991b3a2ec38bc188409b6dcf6427",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/48179.png"
+        },
+        {
+          "id": "356",
+          "name": "BILIBILI GAMING",
+          "short": "BLG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/356.png"
+        }
+      ]
+    },
+    {
+      "id": "3012975",
+      "start": "2026-11-06T22:00:00Z",
+      "stage": "Knockouts",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47494",
+          "name": "T1",
+          "short": "T1",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/47494.png"
+        },
+        {
+          "id": "53165",
+          "name": "Karmine Corp",
+          "short": "KC",
+          "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/53165.png"
+        }
+      ]
+    },
+    {
+      "id": "3012979",
+      "start": "2026-11-07T22:00:00Z",
+      "stage": "Knockouts",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47558",
+          "name": "Gen.G Esports",
+          "short": "GEN",
+          "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
+        },
+        {
+          "id": "47472",
+          "name": "Invictus Gaming",
+          "short": "IG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
+          "score": 0,
+          "won": false,
+          "logoFile": "grid/logos/47472.png"
+        }
+      ]
+    },
+    {
+      "id": "3012978",
+      "start": "2026-11-08T22:00:00Z",
+      "stage": "Knockouts",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47494",
+          "name": "T1",
+          "short": "T1",
+          "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/47494.png"
+        },
+        {
+          "id": "356",
+          "name": "BILIBILI GAMING",
+          "short": "BLG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/356.png"
+        }
+      ]
+    },
+    {
+      "id": "3012986",
+      "start": "2026-11-14T19:00:00Z",
+      "stage": "Knockouts",
+      "format": "Bo5",
+      "finished": true,
+      "teams": [
+        {
+          "id": "47558",
+          "name": "Gen.G Esports",
+          "short": "GEN",
+          "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
+          "score": 1,
+          "won": false,
+          "logoFile": "grid/logos/47558.png"
+        },
+        {
+          "id": "356",
+          "name": "BILIBILI GAMING",
+          "short": "BLG",
+          "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
+          "score": 3,
+          "won": true,
+          "logoFile": "grid/logos/356.png"
+        }
+      ]
+    }
+  ]
+}

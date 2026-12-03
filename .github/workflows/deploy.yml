@@ -28,6 +28,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Official match data from GRID Open Access. Keeps the saved data if GRID fails.
+      - name: Fetch GRID data
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GRID_API_KEY: ${{ secrets.GRID_API_KEY }}
+        run: node scripts/grid-fetch.mjs
       - name: Build
         env:
           SITE_URL: ${{ github.repository == 'davidrimoczi/mkegg-preview' && 'https://davidrimoczi.github.io' || 'https://mkegg.com' }}

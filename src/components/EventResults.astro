@@ -1,0 +1,89 @@
+---
+// Results of a finished international event from GRID: champion, knockout bracket, Swiss table, play-ins.
+import { logoSrc, swissTable, bracket, champion, type GridEvent, type GridTeam, type GridMatch } from '../lib/grid';
+interface Props { event: GridEvent }
+const { event } = Astro.props;
+const swiss = swissTable(event);
+const rounds = bracket(event);
+const champ = champion(event);
+const playins = event.matches.filter((m) => m.stage === 'Play-Ins').sort((a, b) => a.start.localeCompare(b.start));
+const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/Budapest' });
+const label = (t: GridTeam) => t.short ?? t.name;
+const updated = new Date(event.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Budapest' });
+---
+<section class="section event-results" aria-labelledby="er-h">
+  <div class="section-head">
+    <div><h2 id="er-h">{event.event}: results</h2><p class="sec-intro">The last edition, from official match data.</p></div>
+  </div>
+
+  {champ && (
+    <div class="er-champ">
+      {champ && logoSrc(champ) && <img src={logoSrc(champ)!} alt="" width="56" height="56" loading="lazy" />}
+      <span><span class="eyebrow">Champion</span><b>{champ.name}</b></span>
+    </div>
+  )}
+
+  <div class="er-grid">
+    <div class="er-block">
+      <h3>Knockout stage</h3>
+      <div class="er-bracket">
+        {rounds.map((r) => (
+          <div class="er-round">
+            <span class="er-round-name">{r.name}</span>
+            <div class="er-round-m">{r.m.map((m: GridMatch) => (
+              <div class={`er-match${m.finished ? '' : ' pending'}`}>
+                {m.teams.map((t) => (
+                  <span class={`er-team${t.won ? ' win' : ''}`}>
+                    {logoSrc(t) ? <img src={logoSrc(t)!} alt="" width="20" height="20" loading="lazy" /> : <i />}
+                    <span class="n" title={t.name}>{label(t)}</span>
+                    <b>{t.score ?? '–'}</b>
+                  </span>
+                ))}
+                <span class="er-meta">{day(m.start)}{m.format && ` · ${m.format}`}</span>
+              </div>
+            ))}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {swiss.length > 0 && (
+      <div class="er-block">
+        <h3>Swiss stage</h3>
+        <table class="er-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">W–L</th><th scope="col"><span class="sr-only">Result</span></th></tr></thead>
+          <tbody>
+            {swiss.map((r, i) => (
+              <tr class={r.status === 'Qualified' ? 'q' : r.status === 'Eliminated' ? 'out' : undefined}>
+                <td>{i + 1}</td>
+                <td><span class="er-tn">{logoSrc(r.team) ? <img src={logoSrc(r.team)!} alt="" width="20" height="20" loading="lazy" /> : <i />}{r.team.name}</span></td>
+                <td class="num">{r.wins}–{r.losses}</td>
+                <td class="st">{r.status ?? ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </div>
+
+  {playins.length > 0 && (
+    <div class="er-block">
+      <h3>Play-ins</h3>
+      <div class="er-list">
+        {playins.map((m) => (
+          <div class={`er-match${m.finished ? '' : ' pending'}`}>
+            {m.teams.map((t) => (
+              <span class={`er-team${t.won ? ' win' : ''}`}>
+                {logoSrc(t) ? <img src={logoSrc(t)!} alt="" width="20" height="20" loading="lazy" /> : <i />}
+                <span class="n" title={t.name}>{label(t)}</span><b>{t.score ?? '–'}</b>
+              </span>
+            ))}
+            <span class="er-meta">{day(m.start)}{m.format && ` · ${m.format}`}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+  <p class="er-source">Data: {event.source} (official LoL Esports data). Updated {updated}.</p>
+</section>

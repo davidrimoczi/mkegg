@@ -4,6 +4,8 @@ import When from '../../components/When.astro';
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
 import Kicker from '../../components/Kicker.astro';
+import EventResults from '../../components/EventResults.astro';
+import { gridEvent } from '../../lib/grid';
 import { LEAGUES, type League } from '../../data/leagues';
 import { articles, articleUrl, url, ago } from '../../lib/site';
 
@@ -19,6 +21,8 @@ const others = stories.length < 3 ? everything.filter((a) => a.data.league !== l
 const GLOW: Record<string, string> = { lec: '0, 228, 191', lck: '120, 190, 255', lpl: '230, 40, 40', lcs: '80, 140, 255', 'first-stand': '255, 120, 30', msi: '212, 175, 55', worlds: '190, 200, 215' };
 const noData = league.schedule.length === 0 && league.standings.length === 0;
 const isInternational = league.badge === 'INT';
+// Last edition's results from GRID (only where we have the data, e.g. Worlds 2026).
+const lastEvent = league.slug === 'worlds' ? gridEvent('worlds-2026') : undefined;
 ---
 <Base title={league.name} description={`${league.full}: news, interviews, schedule and standings from M/KE.`}>
   <div class="wrap">
@@ -59,6 +63,8 @@ const isInternational = league.badge === 'INT';
       </div>
       )}
     </section>
+
+    {lastEvent && <EventResults event={lastEvent} />}
 
     <section class="section" aria-labelledby="hub-news">
       <div class="section-head"><h2 id="hub-news">{league.name} news</h2>{stories.length > 0 && <a class="see-all" href={url(`/${league.slug}/articles/`)}>All {league.name} articles<svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>}</div>
