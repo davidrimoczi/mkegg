@@ -1,7 +1,7 @@
 {
   "event": "Worlds 2026",
   "source": "GRID Open Access",
-  "updated": "2026-12-03T15:59:59.092Z",
+  "updated": "2026-12-03T16:03:02.471Z",
   "matches": [
     {
       "id": "3012943",
@@ -16,7 +16,8 @@
           "short": "C9",
           "logo": "https://cdn.grid.gg/assets/team-logos/f7d208601ddc141eb136d9aba8ae7156",
           "score": 2,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47351.png"
         },
         {
           "id": "53165",
@@ -24,7 +25,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
         }
       ]
     },
@@ -41,7 +43,8 @@
           "short": "FUR",
           "logo": "https://cdn.grid.gg/assets/team-logos/cca64419f3775b0067e9244360474421",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47389.png"
         },
         {
           "id": "52978",
@@ -49,7 +52,8 @@
           "short": "MVK",
           "logo": "https://cdn.grid.gg/assets/team-logos/77515352f8b39cb04a93b4539c7dfb3b",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/52978.png"
         }
       ]
     },
@@ -66,7 +70,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
         },
         {
           "id": "52978",
@@ -74,7 +79,8 @@
           "short": "MVK",
           "logo": "https://cdn.grid.gg/assets/team-logos/77515352f8b39cb04a93b4539c7dfb3b",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/52978.png"
         }
       ]
     },
@@ -91,7 +97,8 @@
           "short": "C9",
           "logo": "https://cdn.grid.gg/assets/team-logos/f7d208601ddc141eb136d9aba8ae7156",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47351.png"
         },
         {
           "id": "47389",
@@ -99,7 +106,8 @@
           "short": "FUR",
           "logo": "https://cdn.grid.gg/assets/team-logos/cca64419f3775b0067e9244360474421",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47389.png"
         }
       ]
     },
@@ -116,7 +124,8 @@
           "short": "MVK",
           "logo": "https://cdn.grid.gg/assets/team-logos/77515352f8b39cb04a93b4539c7dfb3b",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/52978.png"
         },
         {
           "id": "47389",
@@ -124,7 +133,8 @@
           "short": "FUR",
           "logo": "https://cdn.grid.gg/assets/team-logos/cca64419f3775b0067e9244360474421",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47389.png"
         }
       ]
     },
@@ -141,7 +151,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
         },
         {
           "id": "52978",
@@ -149,7 +160,8 @@
           "short": "MVK",
           "logo": "https://cdn.grid.gg/assets/team-logos/77515352f8b39cb04a93b4539c7dfb3b",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/52978.png"
         }
       ]
     },
@@ -166,7 +178,8 @@
           "short": "GEN",
           "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
         },
         {
           "id": "47472",
@@ -174,7 +187,8 @@
           "short": "IG",
           "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47472.png"
         }
       ]
     },
@@ -191,7 +205,8 @@
           "short": "HLE",
           "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/406.png"
         },
         {
           "id": "375",
@@ -199,7 +214,8 @@
           "short": "TES",
           "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/375.png"
         }
       ]
     },
@@ -216,7 +232,8 @@
           "short": "BLG",
           "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/356.png"
         },
         {
           "id": "47619",
@@ -224,7 +241,8 @@
           "short": "MKOI",
           "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47619.png"
         }
       ]
     },
@@ -241,7 +259,8 @@
           "short": "AL",
           "logo": "https://cdn.grid.gg/assets/team-logos/3f900588a5d1bc22435de057b77c2963",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/20483.png"
         },
         {
           "id": "53165",
@@ -249,7 +268,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
         }
       ]
     },
@@ -266,7 +286,8 @@
           "short": "G2",
           "logo": "https://cdn.grid.gg/assets/team-logos/94a774753c28adb6602d3c36e428a849",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47380.png"
         },
         {
           "id": "48179",
@@ -274,7 +295,8 @@
           "short": "DK",
           "logo": "https://cdn.grid.gg/assets/team-logos/1c4e991b3a2ec38bc188409b6dcf6427",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/48179.png"
         }
       ]
     },
@@ -291,7 +313,8 @@
           "short": "TLAW",
           "logo": "https://cdn.grid.gg/assets/team-logos/ff1be4367df4d5a7a47e8ce8353d1d46",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47363.png"
         },
         {
           "id": "3946",
@@ -299,7 +322,8 @@
           "short": "CFO",
           "logo": "https://cdn.grid.gg/assets/team-logos/f957a04926ba4c61fb68842fca6d723f",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/3946.png"
         }
       ]
     },
@@ -316,7 +340,8 @@
           "short": "LOS",
           "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47946.png"
         },
         {
           "id": "47494",
@@ -324,7 +349,8 @@
           "short": "T1",
           "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47494.png"
         }
       ]
     },
@@ -341,7 +367,8 @@
           "short": "TSW",
           "logo": "https://cdn.grid.gg/assets/team-logos/c98dbd7b5890df5883e249da141d9572",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/54305.png"
         },
         {
           "id": "54198",
@@ -349,7 +376,8 @@
           "short": "LYON",
           "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/54198.png"
         }
       ]
     },
@@ -366,7 +394,8 @@
           "short": "AL",
           "logo": "https://cdn.grid.gg/assets/team-logos/3f900588a5d1bc22435de057b77c2963",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/20483.png"
         },
         {
           "id": "375",
@@ -374,7 +403,8 @@
           "short": "TES",
           "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/375.png"
         }
       ]
     },
@@ -391,7 +421,8 @@
           "short": "CFO",
           "logo": "https://cdn.grid.gg/assets/team-logos/f957a04926ba4c61fb68842fca6d723f",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/3946.png"
         },
         {
           "id": "47619",
@@ -399,7 +430,8 @@
           "short": "MKOI",
           "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47619.png"
         }
       ]
     },
@@ -416,7 +448,8 @@
           "short": "G2",
           "logo": "https://cdn.grid.gg/assets/team-logos/94a774753c28adb6602d3c36e428a849",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47380.png"
         },
         {
           "id": "47946",
@@ -424,7 +457,8 @@
           "short": "LOS",
           "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47946.png"
         }
       ]
     },
@@ -441,7 +475,8 @@
           "short": "LYON",
           "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/54198.png"
         },
         {
           "id": "53165",
@@ -449,7 +484,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/53165.png"
         }
       ]
     },
@@ -466,7 +502,8 @@
           "short": "TSW",
           "logo": "https://cdn.grid.gg/assets/team-logos/c98dbd7b5890df5883e249da141d9572",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/54305.png"
         },
         {
           "id": "47472",
@@ -474,7 +511,8 @@
           "short": "IG",
           "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47472.png"
         }
       ]
     },
@@ -491,7 +529,8 @@
           "short": "GEN",
           "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
         },
         {
           "id": "406",
@@ -499,7 +538,8 @@
           "short": "HLE",
           "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/406.png"
         }
       ]
     },
@@ -516,7 +556,8 @@
           "short": "T1",
           "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47494.png"
         },
         {
           "id": "48179",
@@ -524,7 +565,8 @@
           "short": "DK",
           "logo": "https://cdn.grid.gg/assets/team-logos/1c4e991b3a2ec38bc188409b6dcf6427",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/48179.png"
         }
       ]
     },
@@ -541,7 +583,8 @@
           "short": "TLAW",
           "logo": "https://cdn.grid.gg/assets/team-logos/ff1be4367df4d5a7a47e8ce8353d1d46",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47363.png"
         },
         {
           "id": "356",
@@ -549,7 +592,8 @@
           "short": "BLG",
           "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/356.png"
         }
       ]
     },
@@ -566,7 +610,8 @@
           "short": "HLE",
           "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/406.png"
         },
         {
           "id": "47472",
@@ -574,7 +619,8 @@
           "short": "IG",
           "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47472.png"
         }
       ]
     },
@@ -591,7 +637,8 @@
           "short": "TES",
           "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/375.png"
         },
         {
           "id": "47380",
@@ -599,7 +646,8 @@
           "short": "G2",
           "logo": "https://cdn.grid.gg/assets/team-logos/94a774753c28adb6602d3c36e428a849",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47380.png"
         }
       ]
     },
@@ -616,7 +664,8 @@
           "short": "MKOI",
           "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47619.png"
         },
         {
           "id": "48179",
@@ -624,7 +673,8 @@
           "short": "DK",
           "logo": "https://cdn.grid.gg/assets/team-logos/1c4e991b3a2ec38bc188409b6dcf6427",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/48179.png"
         }
       ]
     },
@@ -641,7 +691,8 @@
           "short": "GEN",
           "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
         },
         {
           "id": "54198",
@@ -649,7 +700,8 @@
           "short": "LYON",
           "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/54198.png"
         }
       ]
     },
@@ -666,7 +718,8 @@
           "short": "CFO",
           "logo": "https://cdn.grid.gg/assets/team-logos/f957a04926ba4c61fb68842fca6d723f",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/3946.png"
         },
         {
           "id": "47494",
@@ -674,7 +727,8 @@
           "short": "T1",
           "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47494.png"
         }
       ]
     },
@@ -691,7 +745,8 @@
           "short": "BLG",
           "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
           "score": 1,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/356.png"
         },
         {
           "id": "53165",
@@ -699,7 +754,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/53165.png"
         }
       ]
     },
@@ -716,7 +772,8 @@
           "short": "LOS",
           "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47946.png"
         },
         {
           "id": "54305",
@@ -724,7 +781,8 @@
           "short": "TSW",
           "logo": "https://cdn.grid.gg/assets/team-logos/c98dbd7b5890df5883e249da141d9572",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/54305.png"
         }
       ]
     },
@@ -741,7 +799,8 @@
           "short": "TLAW",
           "logo": "https://cdn.grid.gg/assets/team-logos/ff1be4367df4d5a7a47e8ce8353d1d46",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47363.png"
         },
         {
           "id": "20483",
@@ -749,7 +808,8 @@
           "short": "AL",
           "logo": "https://cdn.grid.gg/assets/team-logos/3f900588a5d1bc22435de057b77c2963",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/20483.png"
         }
       ]
     },
@@ -766,7 +826,8 @@
           "short": "MKOI",
           "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47619.png"
         },
         {
           "id": "47494",
@@ -774,7 +835,8 @@
           "short": "T1",
           "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47494.png"
         }
       ]
     },
@@ -791,7 +853,8 @@
           "short": "LYON",
           "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/54198.png"
         },
         {
           "id": "47472",
@@ -799,7 +862,8 @@
           "short": "IG",
           "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47472.png"
         }
       ]
     },
@@ -816,7 +880,8 @@
           "short": "CFO",
           "logo": "https://cdn.grid.gg/assets/team-logos/f957a04926ba4c61fb68842fca6d723f",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/3946.png"
         },
         {
           "id": "53165",
@@ -824,7 +889,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
         }
       ]
     },
@@ -841,7 +907,8 @@
           "short": "BLG",
           "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/356.png"
         },
         {
           "id": "375",
@@ -849,7 +916,8 @@
           "short": "TES",
           "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/375.png"
         }
       ]
     },
@@ -866,7 +934,8 @@
           "short": "TLAW",
           "logo": "https://cdn.grid.gg/assets/team-logos/ff1be4367df4d5a7a47e8ce8353d1d46",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47363.png"
         },
         {
           "id": "47946",
@@ -874,7 +943,8 @@
           "short": "LOS",
           "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47946.png"
         }
       ]
     },
@@ -891,7 +961,8 @@
           "short": "G2",
           "logo": "https://cdn.grid.gg/assets/team-logos/94a774753c28adb6602d3c36e428a849",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47380.png"
         },
         {
           "id": "406",
@@ -899,7 +970,8 @@
           "short": "HLE",
           "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/406.png"
         }
       ]
     },
@@ -916,7 +988,8 @@
           "short": "MKOI",
           "logo": "https://cdn.grid.gg/assets/team-logos/739e7667002e441bd2596ba7fecff107",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47619.png"
         },
         {
           "id": "53165",
@@ -924,7 +997,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/53165.png"
         }
       ]
     },
@@ -941,7 +1015,8 @@
           "short": "LOS",
           "logo": "https://cdn.grid.gg/assets/team-logos/f346cc35b3d07978fa664bad6b6715b4",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47946.png"
         },
         {
           "id": "54198",
@@ -949,7 +1024,8 @@
           "short": "LYON",
           "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/54198.png"
         }
       ]
     },
@@ -966,7 +1042,8 @@
           "short": "HLE",
           "logo": "https://cdn.grid.gg/assets/team-logos/f6bbce9ba43dfbf1b50b6cde51fda71b",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/406.png"
         },
         {
           "id": "356",
@@ -974,7 +1051,8 @@
           "short": "BLG",
           "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
           "score": 2,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/356.png"
         }
       ]
     },
@@ -991,7 +1069,8 @@
           "short": "TES",
           "logo": "https://cdn.grid.gg/assets/team-logos/0a3a4f1e3b62cc86bb86284a63e62521",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/375.png"
         },
         {
           "id": "47472",
@@ -999,7 +1078,8 @@
           "short": "IG",
           "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47472.png"
         }
       ]
     },
@@ -1016,7 +1096,8 @@
           "short": "GEN",
           "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
         },
         {
           "id": "54198",
@@ -1024,7 +1105,8 @@
           "short": "LYON",
           "logo": "https://cdn.grid.gg/assets/team-logos/e6b15b1910b92edfa85729a29ef40e08",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/54198.png"
         }
       ]
     },
@@ -1041,7 +1123,8 @@
           "short": "DK",
           "logo": "https://cdn.grid.gg/assets/team-logos/1c4e991b3a2ec38bc188409b6dcf6427",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/48179.png"
         },
         {
           "id": "356",
@@ -1049,7 +1132,8 @@
           "short": "BLG",
           "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/356.png"
         }
       ]
     },
@@ -1066,7 +1150,8 @@
           "short": "T1",
           "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47494.png"
         },
         {
           "id": "53165",
@@ -1074,7 +1159,8 @@
           "short": "KC",
           "logo": "https://cdn.grid.gg/assets/team-logos/0c73991760c7d80df981a06e99c7cd51",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/53165.png"
         }
       ]
     },
@@ -1091,7 +1177,8 @@
           "short": "GEN",
           "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/47558.png"
         },
         {
           "id": "47472",
@@ -1099,7 +1186,8 @@
           "short": "IG",
           "logo": "https://cdn.grid.gg/assets/team-logos/529571ab502100d6ad4cde6fda36c070",
           "score": 0,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47472.png"
         }
       ]
     },
@@ -1116,7 +1204,8 @@
           "short": "T1",
           "logo": "https://cdn.grid.gg/assets/team-logos/1e7311945adc58ac807ffcf10b18d002",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47494.png"
         },
         {
           "id": "356",
@@ -1124,7 +1213,8 @@
           "short": "BLG",
           "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/356.png"
         }
       ]
     },
@@ -1141,7 +1231,8 @@
           "short": "GEN",
           "logo": "https://cdn.grid.gg/assets/team-logos/d2eded1af01ce76afb9540de0ef8b1d8",
           "score": 1,
-          "won": false
+          "won": false,
+          "logoFile": "grid/logos/47558.png"
         },
         {
           "id": "356",
@@ -1149,7 +1240,8 @@
           "short": "BLG",
           "logo": "https://cdn.grid.gg/assets/team-logos/51307a108b3e4fdc5209079079a0ed37",
           "score": 3,
-          "won": true
+          "won": true,
+          "logoFile": "grid/logos/356.png"
         }
       ]
     }
