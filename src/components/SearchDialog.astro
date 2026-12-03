@@ -1,6 +1,6 @@
 ---
 // M/KE search: our own window on top of Pagefind's index (articles only).
-// Empty state: the latest stories. Typing: tabs by kind, results with thumbnails.
+// Empty state: the latest stories. Typing: results with thumbnails.
 import { getImage } from 'astro:assets';
 import { articles, articleUrl } from '../lib/site';
 import { mediaMeta } from '../lib/media';
@@ -10,12 +10,6 @@ const latest = await Promise.all((await articles()).slice(0, 4).map(async (a) =>
   const img = meta ? (await getImage({ src: meta, width: 96, format: 'webp', quality: 70 })).src : null;
   return { href: articleUrl(a), title: a.data.title, kicker: [a.data.league, a.data.kind].filter(Boolean).join(' · '), img };
 }));
-const TABS = [
-  { id: 'all', label: 'All' },
-  { id: 'news', label: 'News', kinds: ['News'] },
-  { id: 'interviews', label: 'Interviews', kinds: ['Interview'] },
-  { id: 'features', label: 'Features & analysis', kinds: ['Feature', 'Analysis', 'Opinion'] },
-];
 ---
 <dialog class="sx" data-search aria-label="Search M/KE">
   <div class="sx-panel">
@@ -27,10 +21,6 @@ const TABS = [
       <kbd class="sx-kbd" aria-hidden="true">/</kbd>
     </div>
     <button class="sx-close" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-
-    <div class="sx-tabs" role="tablist" aria-label="Filter results" data-sx-tabs hidden>
-      {TABS.map((t, i) => <button type="button" role="tab" data-kinds={t.kinds?.join(',') ?? ''} aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
     </div>
 
     <div class="sx-body" id="sx-list" role="listbox" aria-label="Results" data-sx-list>
@@ -54,19 +44,20 @@ const TABS = [
   if (dlg) {
     const base = document.querySelector<HTMLMetaElement>('meta[name="mke-base"]')?.content ?? '/';
     const input = dlg.querySelector<HTMLInputElement>('[data-sx-input]')!;
-    const tabs = dlg.querySelector<HTMLElement>('[data-sx-tabs]')!;
     const empty = dlg.querySelector<HTMLElement>('[data-sx-empty]')!;
     const out = dlg.querySelector<HTMLElement>('[data-sx-results]')!;
     const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-    let pf: any = null, pfFailed = false, kinds: string[] = [], seq = 0, active = -1;
+    let pf: any = null, pfFailed = false, seq = 0, active = -1;
 
     async function loadPagefind() {
       if (pf || pfFailed) return pf;
       try {
-        pf = await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`);
+        // Loaded at run time from the built site; kept out of reach of the bundler, which rewrites import().
+        const load = new Function('u', 'return import(u)') as (u: string) => Promise<any>;
+        pf = await load(`${base}pagefind/pagefind.js`);
         await pf.options({ baseUrl: base, excerptLength: 18 });
         pf.init();
-      } catch { pfFailed = true; }
+      } catch (err) { pfFailed = true; console.warn("Search could not load", err); }
       return pf;
     }
     const opts = () => [...dlg.querySelectorAll<HTMLAnchorElement>('.sx-opt')].filter((a) => a.offsetParent !== null);
@@ -81,7 +72,6 @@ const TABS = [
     async function run() {
       const q = input.value.trim();
       const my = ++seq;
-      tabs.hidden = !q;
       empty.hidden = !!q;
       out.hidden = !q;
       if (!q) { setActive(-1); return; }
@@ -90,7 +80,7 @@ const TABS = [
       const p = await loadPagefind();
       if (my !== seq) return;
       if (!p) { out.innerHTML = html + '<p class="sx-note">Search works on the published site.</p>'; setActive(0); return; }
-      const s = await p.debouncedSearch(q, kinds.length ? { filters: { kind: { any: kinds } } } : {}, 120);
+      const s = await p.debouncedSearch(q, {}, 120);
       if (my !== seq || !s) return;
       const data = await Promise.all(s.results.slice(0, 8).map((r: any) => r.data()));
       if (my !== seq) return;
@@ -128,12 +118,6 @@ const TABS = [
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('.sx-opt');
       if (a) { const i = opts().indexOf(a); if (i !== active) setActive(i); }
     });
-    tabs.querySelectorAll<HTMLButtonElement>('[role=tab]').forEach((t) => t.addEventListener('click', () => {
-      tabs.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-      kinds = t.dataset.kinds ? t.dataset.kinds.split(',') : [];
-      input.focus();
-      run();
-    }));
     document.addEventListener('keydown', (e) => {
       const typing = /input|textarea|select/i.test((document.activeElement as HTMLElement)?.tagName ?? '') || (document.activeElement as HTMLElement)?.isContentEditable;
       if (dlg.open) return;

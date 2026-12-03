@@ -759,12 +759,6 @@ main { overflow-x: clip; }
 .sx-kbd, .sx-foot kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink-muted); font: inherit; font-size: 12px; font-weight: 700; }
 .sx-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); color: var(--ink-muted); cursor: pointer; }
 .sx-close:hover { border-color: var(--gold); color: var(--accent-text); }
-.sx-tabs { display: flex; gap: 6px; padding: 10px 14px 2px; overflow-x: auto; scrollbar-width: none; }
-.sx-tabs[hidden] { display: none; }
-.sx-tabs::-webkit-scrollbar { display: none; }
-.sx-tabs button { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--ink-muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.sx-tabs button:hover { color: var(--ink); }
-.sx-tabs button[aria-selected='true'] { background: var(--surface-raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .sx-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 8px 10px; }
 .sx-label { margin: 12px 10px 6px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
 .sx-note { margin: 14px 10px; font-size: 14px; color: var(--ink-muted); }
