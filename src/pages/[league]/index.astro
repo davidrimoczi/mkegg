@@ -29,7 +29,7 @@ const lastEvent = league.slug === 'worlds' ? gridEvent('worlds-2026') : undefine
     <section class={`hub-hero${isInternational ? ' hub-hero-solo' : ''}`} style={`--league-rgb:${GLOW[league.slug] ?? '212, 175, 55'}`}>
       <div style="display:flex;flex-direction:column;gap:22px">
         <span class="eyebrow">{league.edition ?? league.full} · {league.start ? league.status : league.status.replace(/\s*·\s*dates TBA/i, '')}</span>
-        <h1>{league.edition ?? league.name} <em>2027.</em></h1>
+        <h1>{league.edition ?? league.name} <em>2027</em></h1>
         {league.start ? (
           <div class="tick-cd hub-cd" data-countdown={league.start.toISOString()} data-done={`${league.name} is live`}>
             <span data-cd-label>Starts in</span>
