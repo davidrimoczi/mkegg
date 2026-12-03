@@ -749,14 +749,15 @@ main { overflow-x: clip; }
 .sx[open] { display: flex; justify-content: center; align-items: flex-start; }
 .sx::backdrop { background: transparent; backdrop-filter: blur(5px); }
 .sx-panel { display: flex; flex-direction: column; width: min(680px, 100%); max-height: min(76vh, 720px); background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(212, 175, 55, .12); }
-.sx-field { display: flex; align-items: center; gap: 12px; margin: 14px 14px 4px; padding: 0 10px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); transition: border-color .2s; }
+.sx-top { display: flex; align-items: center; gap: 10px; margin: 14px 14px 4px; }
+.sx-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); transition: border-color .2s; }
 .sx-field:focus-within { border-color: var(--line-gold); }
 .sx-icon { flex: none; color: var(--ink-muted); }
 .sx-field input { flex: 1; min-width: 0; height: 54px; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; }
 .sx-field input::placeholder { color: var(--ink-faint); font-weight: 500; }
 .sx-field input::-webkit-search-cancel-button { display: none; }
 .sx-kbd, .sx-foot kbd { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink-muted); font: inherit; font-size: 12px; font-weight: 700; }
-.sx-close { height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink-muted); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.sx-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); color: var(--ink-muted); cursor: pointer; }
 .sx-close:hover { border-color: var(--gold); color: var(--accent-text); }
 .sx-tabs { display: flex; gap: 6px; padding: 10px 14px 2px; overflow-x: auto; scrollbar-width: none; }
 .sx-tabs[hidden] { display: none; }
