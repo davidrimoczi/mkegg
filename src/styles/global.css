@@ -763,3 +763,10 @@ main { overflow-x: clip; }
 @media (max-width: 640px) { .sx-text b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .sx { padding-top: 12px; } .sx-panel { max-height: calc(100dvh - 24px); border-radius: 14px; } .sx-field input { font-size: 16px; } }
 /* Header buttons: rounded, matching the search window */
 .header-tools .icon-btn { border-radius: 12px; }
+/* Header section links: rounded boxes, same as the header buttons */
+@media (min-width: 761px) {
+  .site-header .nav { gap: 10px; }
+  .site-header .nav a { padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s, color .2s; }
+  .site-header .nav a:hover { border-color: var(--gold); color: var(--accent-text); }
+  .site-header .nav a[aria-current='page'] { border-color: var(--line-gold); }
+}
