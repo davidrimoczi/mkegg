@@ -608,9 +608,6 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .share-end a, .share-end button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
 .share-end a:hover, .share-end button:hover { border-color: var(--gold); color: var(--accent-text); }
 .share-end button.copied { border-color: var(--gold); color: var(--accent-text); }
-.author-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--line); }
-.author-card b { font-size: 20px; letter-spacing: -.02em; }
-.author-card p { margin: 6px 0 0; color: var(--ink-body); line-height: 1.6; }
 .more .section-head { margin-bottom: 20px; }
 /* R4: phones show the article text sooner */
 @media (max-width: 640px) {
