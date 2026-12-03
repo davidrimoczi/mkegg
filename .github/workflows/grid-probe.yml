@@ -1,0 +1,19 @@
+name: GRID probe (one-off)
+on:
+  push:
+    branches: [grid-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/grid-probe.mjs
+        env:
+          GRID_API_KEY: ${{ secrets.GRID_API_KEY }}
+      - run: |
+          git config user.name "grid-probe"; git config user.email "actions@users.noreply.github.com"
+          git add grid-probe.json && git commit -m "GRID probe result" && git push
