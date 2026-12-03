@@ -13,6 +13,7 @@ export type League = {
   logo?: string;         // official logo in public/leagues/, shown in the Leagues panel
   mono?: boolean;        // white-only logo: shown dark in light mode
   status: string;        // one line under the name in the Leagues panel
+  location?: string;     // host city or country (international events), shown on the hub page
   blurb: string;         // standfirst on the hub page
   start?: Date;          // confirmed start, drives the countdown
   schedule: Match[];
@@ -48,18 +49,21 @@ export const LEAGUES: League[] = [
   {
     slug: 'first-stand', logo: '/leagues/first-stand.webp', name: 'First Stand', full: 'First Stand', badge: 'INT',
     status: '2027 · dates TBA',
+    location: 'China',
     blurb: 'Riot\'s first international event of the year.',
     schedule: [], standings: [],
   },
   {
     slug: 'msi', logo: '/leagues/msi.webp', name: 'MSI', full: 'Mid-Season Invitational', badge: 'INT',
     status: '2027 · dates TBA',
+    location: 'Valencia, Spain',
     blurb: 'The mid-season clash of the world\'s best teams.',
     schedule: [], standings: [],
   },
   {
     slug: 'worlds', logo: '/leagues/worlds.webp', mono: true, name: 'Worlds', full: 'League of Legends World Championship', badge: 'INT',
     status: '2027 · dates TBA',
+    location: 'Nagoya, Japan & Seoul, South Korea',
     blurb: 'The biggest event of the year.',
     schedule: [], standings: [],
   },

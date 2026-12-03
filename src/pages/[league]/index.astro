@@ -35,7 +35,7 @@ const lastEvent = league.slug === 'worlds' ? gridEvent('worlds-2026') : undefine
             <span data-cd-label>Starts in</span>
             <span class="mini" aria-hidden="true"><b data-u="d">00</b>d</span><span class="mini" aria-hidden="true"><b data-u="h">00</b>h</span><span class="mini" aria-hidden="true"><b data-u="m">00</b>m</span>
           </div>
-        ) : <p class="tba-note">Dates to be announced</p>}
+        ) : <p class="tba-note">{league.location && <>{league.location}<span class="sep" aria-hidden="true"> · </span></>}Dates to be announced</p>}
       </div>
       {/* International events get their own blocks (e.g. last edition's results below), not this panel. */}
       {isInternational ? null : noData ? (
