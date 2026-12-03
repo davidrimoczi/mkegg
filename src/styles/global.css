@@ -401,7 +401,8 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .article .art-hero h1 { color: #f5f1e6; text-shadow: 0 2px 30px rgba(0,0,0,.45); }
 .art-hero .standfirst { color: #d8d3c8; font-size: clamp(17px, 1.6vw, 20px); }
 @media (max-width: 640px) {
-  .art-hero { min-height: 460px; margin-inline: calc(var(--pad) * -1); }
+  .article-main { padding-top: 0; }
+  .article > .art-hero { min-height: 460px; margin-inline: calc(var(--pad) * -1); max-width: none; }
   .art-hero-text { padding: 110px var(--pad) 26px; gap: 14px; }
 }
 .art-hero .ph-note { display: none; }
