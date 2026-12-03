@@ -1,7 +1,7 @@
 // Fetches official match data from GRID Open Access (Riot's data partner) and writes it to src/data/grid/.
 // Runs in GitHub Actions before the build, with the key from the GRID_API_KEY secret.
 // If anything fails, the last good file in the repo stays as it is, so the site always builds.
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 
 const KEY = process.env.GRID_API_KEY;
 const OUT = new URL('../src/data/grid/', import.meta.url);
@@ -34,17 +34,22 @@ async function seriesIn(from, to) {
 }
 
 async function state(id) {
-  const d = await gql(SS, `{ seriesState(id: "${id}") { id finished teams { id name won score } } }`);
+  const d = await gql(SS, `{ seriesState(id: "${id}") { finished teams { id won score } } }`);
   return d.seriesState;
 }
 
 async function worlds2026() {
   const list = (await seriesIn('2026-09-15T00:00:00Z', '2026-11-30T00:00:00Z')).filter((s) => /^Worlds - 2026/.test(s.tournament?.name ?? ''));
+  // Finished results never change, so only ask GRID about series we don't have a final result for yet.
+  const file = new URL('worlds-2026.json', OUT);
+  const saved = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { matches: [] };
+  const done = new Map(saved.matches.filter((m) => m.finished).map((m) => [m.id, m]));
   const matches = [];
   for (const s of list) {
+    if (done.has(s.id)) { matches.push(done.get(s.id)); continue; }
     let st = null;
-    try { st = await state(s.id); } catch (e) { console.warn('state failed', s.id, String(e).slice(0, 120)); }
-    await sleep(250);
+    try { st = await state(s.id); } catch (e) { console.warn('state failed', s.id, String(e).slice(0, 160)); }
+    await sleep(11000); // Open Access allows 6 requests a minute
     const stage = /Swiss/.test(s.tournament.name) ? 'Swiss' : /Knockout/.test(s.tournament.name) ? 'Knockouts' : s.tournament.nameShortened ?? s.tournament.name;
     matches.push({
       id: s.id, start: s.startTimeScheduled, stage, format: s.format?.nameShortened ?? s.format?.name ?? null,
