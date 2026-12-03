@@ -1,28 +1,13 @@
 {
-  "list": {
-    "status": 404,
-    "ct": null,
-    "body": ""
-  },
-  "endstate": {
-    "status": 404,
-    "ct": null,
-    "body": ""
-  },
-  "ssMin": {
-    "status": 200,
-    "body": "{\"data\":{\"seriesState\":{\"id\":\"3012955\",\"finished\":true}}}"
-  },
-  "cdSeries": {
-    "status": 200,
-    "body": "{\"data\":{\"series\":{\"id\":\"3012955\",\"startTimeScheduled\":\"2026-10-23T19:00:00Z\",\"type\":\"ESPORTS\",\"productServiceLevels\":[{\"productName\":\"directStreamsFeed\",\"serviceLevel\":\"FULL\"},{\"productName\":\"liveDataFeed\",\"serviceLevel\":\"FULL\"},{\"productName\":\"liveOddsFeed\",\"serviceLevel\":\"FULL\"},{\"productName\":\"oddsFeed\",\"serviceLevel\":\"FULL\"},{\"productName\":\"prematchOddsFeed\",\"serviceLevel\":\"FULL\"},{\"productName\":\"rapid\",\"serviceLevel\":\"FULL\"},{\"productName\":\"videoEmbed\",\"serviceLevel\":\"FULL\"},{\"productName\":\"videoRapid\",\"serviceLevel\":\"FULL\"}]}}}"
-  },
-  "cdSeriesFields": {
-    "status": 200,
-    "body": "{\"data\":{\"__type\":{\"fields\":[{\"name\":\"id\"},{\"name\":\"title\"},{\"name\":\"tournament\"},{\"name\":\"teams\"},{\"name\":\"startTimeScheduled\"},{\"name\":\"format\"},{\"name\":\"externalLinks\"},{\"name\":\"productServiceLevels\"},{\"name\":\"streams\"},{\"name\":\"type\"},{\"name\":\"workflowStatus\"},{\"name\":\"private\"},{\"name\":\"players\"},{\"name\":\"updatedAt\"},{\"name\":\"recreatedFrom\"},{\"name\":\"recreatedAs\"}]}}}"
-  },
-  "statsTeam": {
-    "status": 200,
-    "body": "{\"errors\":[{\"message\":\"Requester forbidden to make query\",\"path\":[\"queryValue\"],\"extensions\":{\"errorType\":\"PERMISSION_DENIED\"}}],\"data\":null}"
-  }
+  "tId": "{\"data\":{\"seriesState\":{\"teams\":[{\"id\":\"356\"},{\"id\":\"47619\"}]}}}",
+  "tName": "{\"data\":{\"seriesState\":{\"teams\":[{\"name\":\"BILIBILI GAMING\"},{\"name\":\"Movistar KOI\"}]}}}",
+  "tWon": "{\"data\":{\"seriesState\":{\"teams\":[{\"won\":false},{\"won\":true}]}}}",
+  "tScore": "{\"data\":{\"seriesState\":{\"teams\":[{\"score\":0},{\"score\":1}]}}}",
+  "games": "{\"data\":{\"seriesState\":{\"games\":[{\"id\":\"5f684261-a83a-4662-9701-a6cd4ab49180\",\"finished\":true}]}}}",
+  "gTeams": "{\"errors\":[{\"message\":\"You have exceeded your rate limit, please try again later\",\"path\":[\"seriesState\"],\"extensions\":{\"rateLimitPerMinute\":6,\"rateLimitResetsIn\":\"PT14S\",\"errorType\":\"UNAVAILABLE\",\"errorDetail\":\"ENHANCE_YOUR_CALM\"}}],\"data\":{}}",
+  "tPlayers": "{\"errors\":[{\"message\":\"You have exceeded your rate limit, please try again later\",\"path\":[\"seriesState\"],\"extensions\":{\"rateLimitPerMinute\":6,\"rateLimitResetsIn\":\"PT14S\",\"errorType\":\"UNAVAILABLE\",\"errorDetail\":\"ENHANCE_YOUR_CALM\"}}],\"data\":{}}",
+  "pStats": "{\"errors\":[{\"message\":\"You have exceeded your rate limit, please try again later\",\"path\":[\"seriesState\"],\"extensions\":{\"rateLimitPerMinute\":6,\"rateLimitResetsIn\":\"PT14S\",\"errorType\":\"UNAVAILABLE\",\"errorDetail\":\"ENHANCE_YOUR_CALM\"}}],\"data\":{}}",
+  "started": "{\"errors\":[{\"message\":\"You have exceeded your rate limit, please try again later\",\"path\":[\"seriesState\"],\"extensions\":{\"rateLimitPerMinute\":6,\"rateLimitResetsIn\":\"PT13S\",\"errorType\":\"UNAVAILABLE\",\"errorDetail\":\"ENHANCE_YOUR_CALM\"}}],\"data\":{}}",
+  "format": "{\"errors\":[{\"message\":\"You have exceeded your rate limit, please try again later\",\"path\":[\"seriesState\"],\"extensions\":{\"rateLimitPerMinute\":6,\"rateLimitResetsIn\":\"PT13S\",\"errorType\":\"UNAVAILABLE\",\"errorDetail\":\"ENHANCE_YOUR_CALM\"}}],\"data\":{}}",
+  "intro": "{\"data\":{\"__type\":{\"fields\":[{\"name\":\"version\"},{\"name\":\"id\"},{\"name\":\"title\"},{\"name\":\"format\"},{\"name\":\"started\"},{\"name\":\"finished\"},{\"name\":\"forfeited\"},{\"name\":\"valid\"},{\"name\":\"invalidationReason\"},{\"name\":\"teams\"},{\"name\":\"games\"},{\"name\":\"draftActions\"},{\"name\":\"updatedAt\"},{\"name\":\"startedAt\"},{\"name\":\"duration\"}]}}}"
 }
