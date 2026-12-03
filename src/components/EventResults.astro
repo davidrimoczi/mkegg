@@ -1,89 +1,132 @@
 ---
-// Results of a finished international event from GRID: champion, knockout bracket, Swiss table, play-ins.
-import { logoSrc, swissTable, bracket, champion, type GridEvent, type GridTeam, type GridMatch } from '../lib/grid';
+// Results of a finished international event from GRID: knockouts, Swiss stage and play-ins, one tab each.
+import MatchCard from './MatchCard.astro';
+import { logoSrc, knockoutTree, playinTree, swissPools, advanced, dateRange, type GridEvent } from '../lib/grid';
 interface Props { event: GridEvent }
 const { event } = Astro.props;
-const swiss = swissTable(event);
-const rounds = bracket(event);
-const champ = champion(event);
-const playins = event.matches.filter((m) => m.stage === 'Play-Ins').sort((a, b) => a.start.localeCompare(b.start));
-const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/Budapest' });
-const label = (t: GridTeam) => t.short ?? t.name;
+const ko = knockoutTree(event);
+const pools = swissPools(event);
+const pi = playinTree(event);
+const through = advanced(event, 'Play-Ins', 'Swiss');
 const updated = new Date(event.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Budapest' });
+const tabs = [ko && ['ko', 'Knockouts'], pools.length && ['swiss', 'Swiss stage'], pi && ['pi', 'Play-ins']].filter(Boolean) as [string, string][];
 ---
 <section class="section event-results" aria-labelledby="er-h">
   <div class="section-head">
-    <div><h2 id="er-h">{event.event}: results</h2><p class="sec-intro">The last edition, from official match data.</p></div>
+    <div><h2 id="er-h">{event.event}</h2><p class="sec-intro">Final results · {dateRange(event)}</p></div>
   </div>
 
-  {champ && (
-    <div class="er-champ">
-      {champ && logoSrc(champ) && <img src={logoSrc(champ)!} alt="" width="56" height="56" loading="lazy" />}
-      <span><span class="eyebrow">Champion</span><b>{champ.name}</b></span>
+  <div class="er-tabs" role="tablist" aria-label={`${event.event} stages`}>
+    {tabs.map(([id, name], i) => (
+      <button type="button" role="tab" id={`er-t-${id}`} aria-controls={`er-p-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{name}</button>
+    ))}
+  </div>
+
+  {ko && (
+    <div class="er-panel" role="tabpanel" id="er-p-ko" aria-labelledby="er-t-ko">
+      <div class="bk-scroll"><div class="bk bk-ko">
+        <span class="bk-col" style="grid-column:1">Quarter-finals</span>
+        <span class="bk-col" style="grid-column:2">Semi-finals</span>
+        <span class="bk-col" style="grid-column:3">Final</span>
+        {ko.qf.map((m, i) => <MatchCard m={m} style={`grid-column:1;grid-row:${i + 2}`} />)}
+        <MatchCard m={ko.sf[0]} from={ko.qf.slice(0, 2)} style="grid-column:2;grid-row:2 / span 2" />
+        <MatchCard m={ko.sf[1]} from={ko.qf.slice(2, 4)} style="grid-column:2;grid-row:4 / span 2" />
+        <MatchCard m={ko.final} from={ko.sf} final style="grid-column:3;grid-row:2 / span 4" />
+        <svg class="bk-lines" aria-hidden="true"></svg>
+      </div></div>
     </div>
   )}
 
-  <div class="er-grid">
-    <div class="er-block">
-      <h3>Knockout stage</h3>
-      <div class="er-bracket">
-        {rounds.map((r) => (
-          <div class="er-round">
-            <span class="er-round-name">{r.name}</span>
-            <div class="er-round-m">{r.m.map((m: GridMatch) => (
-              <div class={`er-match${m.finished ? '' : ' pending'}`}>
-                {m.teams.map((t) => (
-                  <span class={`er-team${t.won ? ' win' : ''}`}>
-                    {logoSrc(t) ? <img src={logoSrc(t)!} alt="" width="20" height="20" loading="lazy" /> : <i />}
-                    <span class="n" title={t.name}>{label(t)}</span>
-                    <b>{t.score ?? '–'}</b>
-                  </span>
-                ))}
-                <span class="er-meta">{day(m.start)}{m.format && ` · ${m.format}`}</span>
-              </div>
-            ))}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {swiss.length > 0 && (
-      <div class="er-block">
-        <h3>Swiss stage</h3>
-        <table class="er-table">
-          <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">W–L</th><th scope="col"><span class="sr-only">Result</span></th></tr></thead>
-          <tbody>
-            {swiss.map((r, i) => (
-              <tr class={r.status === 'Qualified' ? 'q' : r.status === 'Eliminated' ? 'out' : undefined}>
-                <td>{i + 1}</td>
-                <td><span class="er-tn">{logoSrc(r.team) ? <img src={logoSrc(r.team)!} alt="" width="20" height="20" loading="lazy" /> : <i />}{r.team.name}</span></td>
-                <td class="num">{r.wins}–{r.losses}</td>
-                <td class="st">{r.status ?? ''}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    )}
-  </div>
-
-  {playins.length > 0 && (
-    <div class="er-block">
-      <h3>Play-ins</h3>
-      <div class="er-list">
-        {playins.map((m) => (
-          <div class={`er-match${m.finished ? '' : ' pending'}`}>
-            {m.teams.map((t) => (
-              <span class={`er-team${t.won ? ' win' : ''}`}>
-                {logoSrc(t) ? <img src={logoSrc(t)!} alt="" width="20" height="20" loading="lazy" /> : <i />}
-                <span class="n" title={t.name}>{label(t)}</span><b>{t.score ?? '–'}</b>
-              </span>
-            ))}
-            <span class="er-meta">{day(m.start)}{m.format && ` · ${m.format}`}</span>
+  {pools.length > 0 && (
+    <div class="er-panel" role="tabpanel" id="er-p-swiss" aria-labelledby="er-t-swiss">
+      <p class="er-note">16 teams, grouped by final record. Three wins to qualify, three losses and out.</p>
+      <div class="sw">
+        {pools.map((p) => (
+          <div class={`sw-pool${p.status === 'Qualified' ? ' q' : ''}`}>
+            <span class="sw-head"><b>{p.record}</b><span>{p.status}</span></span>
+            <ul>
+              {p.rows.map((r) => (
+                <li title={r.team.name}>
+                  {logoSrc(r.team) ? <img src={logoSrc(r.team)!} alt="" width="18" height="18" loading="lazy" /> : <i />}
+                  <span>{r.team.short ?? r.team.name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
     </div>
   )}
+
+  {pi && (
+    <div class="er-panel" role="tabpanel" id="er-p-pi" aria-labelledby="er-t-pi">
+      <p class="er-note">Double elimination.{through.length > 0 && ` ${through.map((t) => t.short ?? t.name).join(' and ')} went through to the Swiss stage.`}</p>
+      <div class="bk-scroll"><div class="bk bk-pi">
+        <span class="bk-lane" style="grid-column:1 / -1;grid-row:1">Upper bracket</span>
+        <MatchCard m={pi.ur1[0]} label="Round 1" style="grid-column:1;grid-row:2" />
+        <MatchCard m={pi.ur1[1]} label="Round 1" style="grid-column:1;grid-row:3" />
+        <MatchCard m={pi.uf} label="Upper final" from={pi.ur1} style="grid-column:2;grid-row:2 / span 2" />
+        <MatchCard m={pi.final} label="Final" from={[pi.uf, pi.lf]} final style="grid-column:4;grid-row:2 / span 4" />
+        <span class="bk-lane" style="grid-column:1 / 4;grid-row:4">Lower bracket</span>
+        <MatchCard m={pi.lr1} label="Lower round 1" style="grid-column:2;grid-row:5" />
+        <MatchCard m={pi.lf} label="Lower final" from={[pi.lr1]} style="grid-column:3;grid-row:5" />
+        <svg class="bk-lines" aria-hidden="true"></svg>
+      </div></div>
+    </div>
+  )}
+
   <p class="er-source">Data: {event.source} (official LoL Esports data). Updated {updated}.</p>
 </section>
+
+<script>
+  // Tabs, and the lines between bracket matches (drawn from where the cards actually are).
+  const NS = 'http://www.w3.org/2000/svg';
+  function draw(bk: HTMLElement) {
+    const svg = bk.querySelector<SVGSVGElement>('.bk-lines');
+    if (!svg || !bk.offsetWidth) return;
+    const box = bk.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    svg.replaceChildren();
+    bk.querySelectorAll<HTMLElement>('[data-from]').forEach((to) => {
+      const t = to.getBoundingClientRect();
+      for (const id of to.dataset.from!.split(' ')) {
+        const from = bk.querySelector<HTMLElement>(`[data-id="${id}"]`);
+        if (!from) continue;
+        const f = from.getBoundingClientRect();
+        const x1 = f.right - box.left, y1 = f.top + f.height / 2 - box.top;
+        const x2 = t.left - box.left, y2 = t.top + t.height / 2 - box.top;
+        const xm = Math.round((x1 + x2) / 2);
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', `M${x1} ${y1}H${xm}V${y2}H${x2}`);
+        svg.append(p);
+      }
+    });
+  }
+  const drawAll = () => document.querySelectorAll<HTMLElement>('.bk').forEach(draw);
+
+  document.querySelectorAll<HTMLElement>('.er-tabs').forEach((list) => {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const show = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      }
+      if (focus) tab.focus();
+      drawAll();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        show(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+    if (tabs[0]) show(tabs[0]);
+  });
+  addEventListener('resize', drawAll);
+  document.fonts?.ready.then(drawAll);
+</script>

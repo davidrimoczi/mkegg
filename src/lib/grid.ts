@@ -22,15 +22,59 @@ export function swissTable(e: GridEvent): SwissRow[] {
     .sort((a, b) => b.wins - a.wins || a.losses - b.losses || a.team.name.localeCompare(b.team.name));
 }
 
-/** Knockout bracket: series in date order become quarter-finals, semi-finals and the final. */
-export function bracket(e: GridEvent) {
-  const ko = e.matches.filter((x) => x.stage === 'Knockouts').sort((a, b) => a.start.localeCompare(b.start));
-  const rounds = ko.length >= 7 ? [{ name: 'Quarter-finals', m: ko.slice(0, 4) }, { name: 'Semi-finals', m: ko.slice(4, 6) }, { name: 'Final', m: ko.slice(6, 7) }] : [{ name: 'Knockouts', m: ko }];
-  return rounds;
+const winner = (m: GridMatch) => m.teams.find((t) => t.won)?.id;
+const loser = (m: GridMatch) => m.teams.find((t) => t.won === false)?.id;
+const has = (m: GridMatch, id?: string) => !!id && m.teams.some((t) => t.id === id);
+const byDate = (a: GridMatch, b: GridMatch) => a.start.localeCompare(b.start);
+
+/** 8-team knockout tree: quarter-finals ordered to feed the semi-finals they lead into. */
+export function knockoutTree(e: GridEvent) {
+  const ko = e.matches.filter((x) => x.stage === 'Knockouts').sort(byDate);
+  if (ko.length !== 7) return null;
+  const [final] = ko.slice(6);
+  const sf = ko.slice(4, 6);
+  const qf = sf.flatMap((s) => ko.slice(0, 4).filter((q) => has(s, winner(q))));
+  if (qf.length !== 4) return null;
+  return { qf, sf, final };
 }
-export const champion = (e: GridEvent) => {
-  const final = e.matches.filter((x) => x.stage === 'Knockouts').sort((a, b) => b.start.localeCompare(a.start))[0];
-  return final?.finished ? final.teams.find((t) => t.won) : undefined;
+
+/** 4-team double-elimination play-in, worked out from who played whom. */
+export function playinTree(e: GridEvent) {
+  const pi = e.matches.filter((x) => x.stage === 'Play-Ins').sort(byDate);
+  if (pi.length !== 6) return null;
+  const ur1 = pi.slice(0, 2);
+  const rest = pi.slice(2);
+  const uf = rest.find((m) => ur1.every((r) => has(m, winner(r))));
+  const lr1 = rest.find((m) => ur1.every((r) => has(m, loser(r))));
+  if (!uf || !lr1) return null;
+  const lf = rest.find((m) => m !== uf && m !== lr1 && has(m, loser(uf)) && has(m, winner(lr1)));
+  const final = lf && rest.find((m) => has(m, winner(uf)) && has(m, winner(lf)) && m !== uf);
+  if (!lf || !final) return null;
+  return { ur1, uf, lr1, lf, final };
+}
+
+/** Swiss teams grouped by final record (3–0, 3–1 ... 0–3). */
+export function swissPools(e: GridEvent) {
+  const pools = new Map<string, SwissRow[]>();
+  for (const r of swissTable(e)) {
+    const k = `${r.wins}–${r.losses}`;
+    pools.set(k, [...(pools.get(k) ?? []), r]);
+  }
+  return [...pools.entries()].map(([record, rows]) => ({ record, rows, status: rows[0].status }));
+}
+
+/** Play-in teams that went on to the Swiss stage. */
+export const advanced = (e: GridEvent, stage: string, next: string) => {
+  const later = new Set(e.matches.filter((m) => m.stage === next).flatMap((m) => m.teams.map((t) => t.id)));
+  const seen = new Map<string, GridTeam>();
+  for (const m of e.matches.filter((x) => x.stage === stage)) for (const t of m.teams) if (later.has(t.id)) seen.set(t.id, t);
+  return [...seen.values()];
+};
+
+export const dateRange = (e: GridEvent) => {
+  const d = e.matches.map((m) => m.start).sort();
+  const f = (iso: string, y = false) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}), timeZone: 'Europe/Budapest' });
+  return d.length ? `${f(d[0])} – ${f(d[d.length - 1], true)}` : '';
 };
 
 /** Our saved copy of a team's logo (falls back to nothing, never to GRID's server). */

@@ -1,0 +1,20 @@
+---
+// One series in a bracket: two teams, scores, winner highlighted. data-from draws the bracket lines.
+import { logoSrc, type GridMatch } from '../lib/grid';
+interface Props { m: GridMatch; label?: string; from?: GridMatch[]; final?: boolean; style?: string }
+const { m, label, from = [], final = false, style } = Astro.props;
+const day = new Date(m.start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/Budapest' });
+const meta = [label, day, m.format].filter(Boolean).join(' · ');
+---
+<div class="mc" style={style}>
+  <span class="mc-meta">{meta}</span>
+  <div class={`mc-box${final ? ' is-final' : ''}${m.finished ? '' : ' pending'}`} data-id={m.id} data-from={from.map((f) => f.id).join(' ') || undefined}>
+    {m.teams.map((t) => (
+      <span class={`mc-team${t.won ? ' win' : ''}`} title={t.name}>
+        {logoSrc(t) ? <img src={logoSrc(t)!} alt="" width="18" height="18" loading="lazy" /> : <i />}
+        <span class="n">{t.short ?? t.name}</span>
+        <b>{t.score ?? '–'}</b>
+      </span>
+    ))}
+  </div>
+</div>
