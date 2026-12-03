@@ -111,11 +111,11 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
           </aside>
         )}
         {d.tags.length > 0 && <p class="tag-line" data-pagefind-weight="2">Tagged: {d.tags.map((t, i) => <>{i > 0 && ' · '}<a href={tagUrl(t)} rel="tag">{tagLabel(t)}</a></>)}</p>}
-        <div class="share-end" data-pagefind-ignore><span>Share this story</span>
-          <a href={shareX} target="_blank" rel="noopener">X</a><a href={shareReddit} target="_blank" rel="noopener">Reddit</a><button type="button" data-copy={shareUrl}>Copy link</button>
-        </div>
       </footer>
     </article>
+    <div class="share-end" data-pagefind-ignore><span>Share this story</span>
+      <a href={shareX} target="_blank" rel="noopener">X</a><a href={shareReddit} target="_blank" rel="noopener">Reddit</a><button type="button" data-copy={shareUrl}>Copy link</button>
+    </div>
     {sameLeague.length > 0 && (
       <section class="more" aria-labelledby="league-h">
         <div class="section-head"><h2 id="league-h">More from {d.league}</h2>{hub && <a class="see-all" href={url(`/${hub.slug}/`)}>{d.league} page<svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>}</div>

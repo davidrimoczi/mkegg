@@ -603,7 +603,9 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .tag-line { margin: 0; font-size: 15px; color: var(--ink-muted); }
 .tag-line a { color: var(--ink); font-weight: 700; }
 .tag-line a:hover { color: var(--accent-text); }
-.share-end { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 14px 0; border-block: 1px solid var(--line); font-size: 13px; }
+.share-end { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 1040px; margin: 56px auto 0; padding: 16px 0 0; border-top: 1px solid var(--line); font-size: 13px; }
+@media (max-width: 480px) { .share-end span { flex-basis: 100%; margin-bottom: 4px; } }
+.share-end + .more { margin-top: 24px; }
 .share-end span { margin-right: 8px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--ink-muted); }
 .share-end a, .share-end button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
 .share-end a:hover, .share-end button:hover { border-color: var(--gold); color: var(--accent-text); }
