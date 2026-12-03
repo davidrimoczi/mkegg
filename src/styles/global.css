@@ -51,7 +51,8 @@ a:hover { color: var(--accent-text); }
 .nav a[aria-current='page'] { color: var(--accent-text); }
 .header-tools { display: flex; align-items: center; gap: 12px; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); cursor: pointer; }
-.icon-btn:hover { border-color: var(--gold); color: var(--accent-text); }
+.icon-btn { transition: background-color .2s, border-color .2s, color .2s; }
+.icon-btn:hover { border-color: var(--gold); color: var(--accent-text); background-color: rgba(212, 175, 55, .12); }
 .icon-btn svg { width: 18px; height: 18px; }
 [data-theme='dark'] .icon-moon, [data-theme='light'] .icon-sun { display: none; }
 
