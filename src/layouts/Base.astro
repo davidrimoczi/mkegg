@@ -3,6 +3,7 @@ import LeagueBar from '../components/LeagueBar.astro';
 import { LEAGUES } from '../data/leagues';
 import '../styles/global.css';
 import Wordmark from '../components/Wordmark.astro';
+import SearchDialog from '../components/SearchDialog.astro';
 import { url, IS_PREVIEW } from '../lib/site';
 import fontUrl from '../assets/fonts/InterTight-var-latin.woff2?url';
 
@@ -28,6 +29,7 @@ const nav = [
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
+  <meta name="mke-base" content={url('/')} />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
@@ -79,12 +81,7 @@ const nav = [
       </div>
     </div>
   </header>
-  <dialog class="search-dlg" data-search aria-label="Search">
-    <div class="search-box">
-      <div class="search-top"><span class="eyebrow">Search M/KE <kbd class="kbd">Ctrl K</kbd></span><button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <div id="search-ui" data-base={url('/')}></div>
-    </div>
-  </dialog>
+  <SearchDialog />
   <LeagueBar current={leagueNow} />
   <main id="main"><slot /></main>
   <footer class="site-footer">
@@ -149,34 +146,6 @@ const nav = [
       var m = Math.floor(ms / 6e4);
       t.textContent = m < 1 ? 'Just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + 'h ago';
     });
-    (function () {
-      var dlg = document.querySelector('[data-search]');
-      if (!dlg) return;
-      var loaded = false;
-      var base = document.getElementById('search-ui').dataset.base;
-      function open() {
-        dlg.showModal();
-        if (loaded) { var i = dlg.querySelector('input'); if (i) i.focus(); return; }
-        loaded = true;
-        var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'pagefind/pagefind-ui.css'; document.head.appendChild(css);
-        var js = document.createElement('script'); js.src = base + 'pagefind/pagefind-ui.js';
-        js.onload = function () {
-          new PagefindUI({ element: '#search-ui', showSubResults: false, showImages: true, resetStyles: false, debounceTimeoutMs: 120, excerptLength: 22,
-            processResult: function (r) { if (r.meta && r.meta.kicker) r.excerpt = '<span class="pf-kicker">' + r.meta.kicker.replace(/[<>&]/g, '') + '</span>' + r.excerpt; return r; },
-            translations: { placeholder: 'Search players, teams, leagues and stories', zero_results: 'Nothing found for [SEARCH_TERM]', clear_search: 'Clear' } });
-          setTimeout(function () { var i = dlg.querySelector('input'); if (i) i.focus(); }, 50);
-        };
-        js.onerror = function () { document.getElementById('search-ui').innerHTML = '<p class="note">Search works on the published site.</p>'; };
-        document.head.appendChild(js);
-      }
-      function warm() { if (warm.done) return; warm.done = true; var l = document.createElement('link'); l.rel = 'prefetch'; l.href = base + 'pagefind/pagefind-ui.js'; document.head.appendChild(l); }
-      document.querySelectorAll('[data-search-open]').forEach(function (b) { b.addEventListener('click', open); b.addEventListener('pointerenter', warm); b.addEventListener('focus', warm); });
-      dlg.querySelector('[data-search-close]').addEventListener('click', function () { dlg.close(); });
-      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-      document.addEventListener('keydown', function (e) {
-        if (((e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) && !dlg.open) { e.preventDefault(); open(); }
-      });
-    })();
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.addEventListener('click', function () {
         var root = document.documentElement;

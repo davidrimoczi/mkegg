@@ -71,6 +71,7 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
     <article class="article" data-pagefind-body data-pagefind-meta={`kicker:${kickerText}`}>
       <header class="art-hero">
         {thumb && <span hidden data-pagefind-meta={`image:${thumb}`}></span>}
+        <span hidden data-pagefind-filter={`kind:${d.kind}`}></span>
         <Picture class="art-hero-img" focus={d.imageFocus} src={d.image} alt={d.imageAlt || d.title} note="Lead photo" ratio="auto" sizes="(max-width: 1100px) 100vw, 1040px" eager />
         <span class="art-hero-fade" aria-hidden="true"></span>
         {d.imageCredit && <p class="art-hero-credit" data-pagefind-ignore>Photo: {d.imageCredit}</p>}

@@ -1,0 +1,157 @@
+---
+// M/KE search: our own window on top of Pagefind's index (articles only).
+// Empty state: leagues and the latest stories. Typing: tabs by kind, league matches, results with thumbnails.
+import { getImage } from 'astro:assets';
+import { LEAGUES } from '../data/leagues';
+import { articles, articleUrl, url } from '../lib/site';
+import { mediaMeta } from '../lib/media';
+
+const latest = await Promise.all((await articles()).slice(0, 4).map(async (a) => {
+  const meta = await mediaMeta(a.data.image);
+  const img = meta ? (await getImage({ src: meta, width: 96, format: 'webp', quality: 70 })).src : null;
+  return { href: articleUrl(a), title: a.data.title, kicker: [a.data.league, a.data.kind].filter(Boolean).join(' · '), img };
+}));
+const leagues = LEAGUES.map((l) => ({ href: url(`/${l.slug}/`), name: l.edition ?? l.name, full: l.full, slug: l.slug, logo: url(l.logo), mono: !!l.mono }));
+const TABS = [
+  { id: 'all', label: 'All' },
+  { id: 'news', label: 'News', kinds: ['News'] },
+  { id: 'interviews', label: 'Interviews', kinds: ['Interview'] },
+  { id: 'features', label: 'Features & analysis', kinds: ['Feature', 'Analysis', 'Opinion'] },
+];
+---
+<dialog class="sx" data-search aria-label="Search M/KE">
+  <div class="sx-panel">
+    <div class="sx-field">
+      <svg class="sx-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input type="search" data-sx-input placeholder="Search stories, teams, players and leagues" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="true" aria-controls="sx-list" aria-autocomplete="list" aria-label="Search M/KE" />
+      <kbd class="sx-kbd" aria-hidden="true">/</kbd>
+      <button class="sx-close" type="button" data-search-close aria-label="Close search">Esc</button>
+    </div>
+
+    <div class="sx-tabs" role="tablist" aria-label="Filter results" data-sx-tabs hidden>
+      {TABS.map((t, i) => <button type="button" role="tab" data-kinds={t.kinds?.join(',') ?? ''} aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
+    </div>
+
+    <div class="sx-body" id="sx-list" role="listbox" aria-label="Results" data-sx-list>
+      <div data-sx-empty>
+        <p class="sx-label">Leagues</p>
+        <div class="sx-leagues">
+          {leagues.map((l) => (
+            <a class="sx-chip sx-opt" role="option" href={l.href}><img class={l.mono ? 'mono' : undefined} src={l.logo} alt="" width="18" height="18" />{l.name}</a>
+          ))}
+        </div>
+        {latest.length > 0 && <p class="sx-label">Latest stories</p>}
+        {latest.map((a) => (
+          <a class="sx-row sx-opt" role="option" href={a.href}>
+            <span class="sx-thumb">{a.img && <img src={a.img} alt="" width="48" height="48" loading="lazy" />}</span>
+            <span class="sx-text"><b>{a.title}</b><span>{a.kicker}</span></span>
+          </a>
+        ))}
+      </div>
+      <div data-sx-results hidden></div>
+    </div>
+    <p class="sx-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p>
+  </div>
+  <script type="application/json" data-sx-leagues set:html={JSON.stringify(leagues)} />
+</dialog>
+
+<script>
+  type L = { href: string; name: string; full: string; slug: string; logo: string; mono: boolean };
+  const dlg = document.querySelector<HTMLDialogElement>('[data-search]');
+  if (dlg) {
+    const base = document.querySelector<HTMLMetaElement>('meta[name="mke-base"]')?.content ?? '/';
+    const input = dlg.querySelector<HTMLInputElement>('[data-sx-input]')!;
+    const tabs = dlg.querySelector<HTMLElement>('[data-sx-tabs]')!;
+    const empty = dlg.querySelector<HTMLElement>('[data-sx-empty]')!;
+    const out = dlg.querySelector<HTMLElement>('[data-sx-results]')!;
+    const leagues: L[] = JSON.parse(dlg.querySelector('[data-sx-leagues]')!.textContent || '[]');
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+    let pf: any = null, pfFailed = false, kinds: string[] = [], seq = 0, active = -1;
+
+    async function loadPagefind() {
+      if (pf || pfFailed) return pf;
+      try {
+        pf = await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`);
+        await pf.options({ baseUrl: base, excerptLength: 18 });
+        pf.init();
+      } catch { pfFailed = true; }
+      return pf;
+    }
+    const opts = () => [...dlg.querySelectorAll<HTMLAnchorElement>('.sx-opt')].filter((a) => a.offsetParent !== null);
+    function setActive(i: number) {
+      const list = opts();
+      list.forEach((a) => a.removeAttribute('aria-selected'));
+      active = list.length ? (i + list.length) % list.length : -1;
+      const a = list[active];
+      if (a) { a.setAttribute('aria-selected', 'true'); a.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', a.id || ''); }
+    }
+
+    async function run() {
+      const q = input.value.trim();
+      const my = ++seq;
+      tabs.hidden = !q;
+      empty.hidden = !!q;
+      out.hidden = !q;
+      if (!q) { setActive(-1); return; }
+      const ql = q.toLowerCase();
+      const lg = kinds.length ? [] : leagues.filter((l) => [l.name, l.full, l.slug].some((s) => s.toLowerCase().includes(ql)));
+      let html = '';
+      if (lg.length) {
+        html += '<p class="sx-label">Leagues</p>' + lg.map((l) => `<a class="sx-row sx-opt" role="option" href="${esc(l.href)}"><span class="sx-thumb sx-logo"><img class="${l.mono ? 'mono' : ''}" src="${esc(l.logo)}" alt="" width="28" height="28"></span><span class="sx-text"><b>${esc(l.name)}</b><span>${esc(l.full)}</span></span></a>`).join('');
+      }
+      out.innerHTML = html + '<p class="sx-note">Searching…</p>';
+      const p = await loadPagefind();
+      if (my !== seq) return;
+      if (!p) { out.innerHTML = html + '<p class="sx-note">Search works on the published site.</p>'; setActive(0); return; }
+      const s = await p.debouncedSearch(q, kinds.length ? { filters: { kind: { any: kinds } } } : {}, 120);
+      if (my !== seq || !s) return;
+      const data = await Promise.all(s.results.slice(0, 8).map((r: any) => r.data()));
+      if (my !== seq) return;
+      if (data.length) {
+        html += '<p class="sx-label">Stories</p>' + data.map((d: any) => `<a class="sx-row sx-opt" role="option" href="${esc(d.url)}"><span class="sx-thumb">${d.meta?.image ? `<img src="${esc(d.meta.image)}" alt="" width="48" height="48" loading="lazy">` : ''}</span><span class="sx-text"><b>${esc(d.meta?.title ?? '')}</b><span>${esc(d.meta?.kicker ?? '')}</span></span></a>`).join('');
+      } else if (!lg.length) {
+        html += `<p class="sx-note">Nothing found for “${esc(q)}”.</p>`;
+      }
+      out.innerHTML = html;
+      setActive(0);
+    }
+
+    if (matchMedia('(max-width: 500px)').matches) input.placeholder = 'Search M/KE';
+    function open() {
+      if (!dlg!.open) dlg!.showModal();
+      input.focus();
+      input.select();
+      loadPagefind();
+      setActive(-1);
+    }
+    document.querySelectorAll('[data-search-open]').forEach((b) => {
+      b.addEventListener('click', open);
+      b.addEventListener('pointerenter', loadPagefind, { once: true });
+    });
+    dlg.querySelector('[data-search-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Enter') { const a = opts()[active]; if (a) { e.preventDefault(); location.href = a.href; } }
+    });
+    dlg.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('.sx-opt');
+      if (a) { const i = opts().indexOf(a); if (i !== active) setActive(i); }
+    });
+    tabs.querySelectorAll<HTMLButtonElement>('[role=tab]').forEach((t) => t.addEventListener('click', () => {
+      tabs.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      kinds = t.dataset.kinds ? t.dataset.kinds.split(',') : [];
+      input.focus();
+      run();
+    }));
+    document.addEventListener('keydown', (e) => {
+      const typing = /input|textarea|select/i.test((document.activeElement as HTMLElement)?.tagName ?? '') || (document.activeElement as HTMLElement)?.isContentEditable;
+      if (dlg.open) return;
+      if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); open(); }
+    });
+  }
+</script>
