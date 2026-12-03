@@ -1,13 +1,12 @@
 ---
 // Results of a finished international event from GRID: knockouts, Swiss stage and play-ins, one tab each.
 import MatchCard from './MatchCard.astro';
-import { logoSrc, knockoutTree, playinTree, swissPools, advanced, dateRange, type GridEvent } from '../lib/grid';
+import { logoSrc, knockoutTree, playinTree, swissPools, dateRange, type GridEvent } from '../lib/grid';
 interface Props { event: GridEvent }
 const { event } = Astro.props;
 const ko = knockoutTree(event);
 const pools = swissPools(event);
 const pi = playinTree(event);
-const through = advanced(event, 'Play-Ins', 'Swiss');
 const updated = new Date(event.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Budapest' });
 const tabs = [ko && ['ko', 'Knockouts'], pools.length && ['swiss', 'Swiss stage'], pi && ['pi', 'Play-ins']].filter(Boolean) as [string, string][];
 ---
@@ -39,7 +38,6 @@ const tabs = [ko && ['ko', 'Knockouts'], pools.length && ['swiss', 'Swiss stage'
 
   {pools.length > 0 && (
     <div class="er-panel" role="tabpanel" id="er-p-swiss" aria-labelledby="er-t-swiss">
-      <p class="er-note">16 teams, grouped by final record. Three wins to qualify, three losses and out.</p>
       <div class="sw">
         {pools.map((p) => (
           <div class={`sw-pool${p.status === 'Qualified' ? ' q' : ''}`}>
@@ -60,7 +58,6 @@ const tabs = [ko && ['ko', 'Knockouts'], pools.length && ['swiss', 'Swiss stage'
 
   {pi && (
     <div class="er-panel" role="tabpanel" id="er-p-pi" aria-labelledby="er-t-pi">
-      <p class="er-note">Double elimination.{through.length > 0 && ` ${through.map((t) => t.short ?? t.name).join(' and ')} went through to the Swiss stage.`}</p>
       <div class="bk-scroll"><div class="bk bk-pi">
         <span class="bk-lane" style="grid-column:1 / -1;grid-row:1">Upper bracket</span>
         <MatchCard m={pi.ur1[0]} label="Round 1" style="grid-column:1;grid-row:2" />
