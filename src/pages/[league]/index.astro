@@ -26,7 +26,7 @@ const lastEvent = league.slug === 'worlds' ? gridEvent('worlds-2026') : undefine
 ---
 <Base title={league.name} description={`${league.full}: news, interviews, schedule and standings from M/KE.`}>
   <div class="wrap">
-    <section class="hub-hero" style={`--league-rgb:${GLOW[league.slug] ?? '212, 175, 55'}`}>
+    <section class={`hub-hero${isInternational ? ' hub-hero-solo' : ''}`} style={`--league-rgb:${GLOW[league.slug] ?? '212, 175, 55'}`}>
       <div style="display:flex;flex-direction:column;gap:22px">
         <span class="eyebrow">{league.full} · {league.status}</span>
         <h1>{league.name} <em>2027.</em></h1>
@@ -37,9 +37,10 @@ const lastEvent = league.slug === 'worlds' ? gridEvent('worlds-2026') : undefine
           </div>
         ) : <p class="tba-note">Dates to be announced</p>}
       </div>
-      {noData ? (
+      {/* International events get their own blocks (e.g. last edition's results below), not this panel. */}
+      {isInternational ? null : noData ? (
         <div class="panel panel-wait">
-          <h2>Schedule &amp; {isInternational ? 'results' : 'standings'}</h2>
+          <h2>Schedule &amp; standings</h2>
           <p class="note">These appear here, automatically, as soon as Riot publishes them{league.start ? ` (the season starts ${league.start.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Europe/Budapest' })})` : ''}. Until then, the latest {league.name} stories are below.</p>
           <a class="see-all" href="#hub-news">{league.name} stories <span aria-hidden="true">↓</span></a>
         </div>
@@ -52,13 +53,13 @@ const lastEvent = league.slug === 'worlds' ? gridEvent('worlds-2026') : undefine
           )) : <p class="note">The schedule goes up here as soon as Riot publishes it. All times CET.</p>}
         </div>
         <div class="panel">
-          <h2>{isInternational ? 'Results' : 'Standings'}</h2>
+          <h2>Standings</h2>
           {league.standings.length ? (
             <table class="standings">
               <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">W–L</th></tr></thead>
               <tbody>{league.standings.map((s, i) => <tr><td>{i + 1}</td><td>{s.team}</td><td>{s.w}–{s.l}</td></tr>)}</tbody>
             </table>
-          ) : <p class="note">{isInternational ? 'Results appear here once the event starts.' : 'Standings appear here once the season starts.'}</p>}
+          ) : <p class="note">Standings appear here once the season starts.</p>}
         </div>
       </div>
       )}

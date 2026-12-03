@@ -667,6 +667,7 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 @keyframes mke-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 /* League glow: a soft light from the top right, full width, no hard edges.
    The token is re-declared here so it picks up this page's --league-rgb (set on .hub-hero). */
+.hub-hero.hub-hero-solo { grid-template-columns: minmax(0, 1fr); }
 .hub-hero { position: relative; isolation: isolate; --grad-league-glow: radial-gradient(50% 75% at 78% 0%, rgba(var(--league-rgb), .16), rgba(var(--league-rgb), 0) 100%); }
 .hub-hero::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: -80px; left: calc(50% - 50vw); width: 100vw; background: var(--grad-league-glow); pointer-events: none; }
 main { overflow-x: clip; }
