@@ -1,0 +1,70 @@
+// Fetches official match data from GRID Open Access (Riot's data partner) and writes it to src/data/grid/.
+// Runs in GitHub Actions before the build, with the key from the GRID_API_KEY secret.
+// If anything fails, the last good file in the repo stays as it is, so the site always builds.
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+
+const KEY = process.env.GRID_API_KEY;
+const OUT = new URL('../src/data/grid/', import.meta.url);
+const CD = 'https://api-op.grid.gg/central-data/graphql';
+const SS = 'https://api-op.grid.gg/live-data-feed/series-state/graphql';
+
+async function gql(url, query, variables = {}) {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': KEY }, body: JSON.stringify({ query, variables }) });
+  if (!r.ok) throw new Error(`${url} ${r.status}`);
+  const j = await r.json();
+  if (j.errors) throw new Error(JSON.stringify(j.errors).slice(0, 300));
+  return j.data;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function seriesIn(from, to) {
+  const all = [];
+  let after = null;
+  for (let page = 0; page < 20; page++) {
+    const d = await gql(CD, `query($from: String!, $to: String!, $after: Cursor) {
+      allSeries(first: 50, after: $after, filter: { titleId: "3", startTimeScheduled: { gte: $from, lte: $to } }, orderBy: StartTimeScheduled, orderDirection: ASC) {
+        pageInfo { hasNextPage endCursor }
+        edges { node { id startTimeScheduled format { name nameShortened } tournament { id name nameShortened }
+          teams { baseInfo { id name nameShortened logoUrl } } } } } }`, { from, to, after });
+    all.push(...d.allSeries.edges.map((e) => e.node));
+    if (!d.allSeries.pageInfo.hasNextPage) break;
+    after = d.allSeries.pageInfo.endCursor;
+  }
+  return all;
+}
+
+async function state(id) {
+  const d = await gql(SS, `{ seriesState(id: "${id}") { id finished teams { id name won score } } }`);
+  return d.seriesState;
+}
+
+async function worlds2026() {
+  const list = (await seriesIn('2026-09-15T00:00:00Z', '2026-11-30T00:00:00Z')).filter((s) => /^Worlds - 2026/.test(s.tournament?.name ?? ''));
+  const matches = [];
+  for (const s of list) {
+    let st = null;
+    try { st = await state(s.id); } catch (e) { console.warn('state failed', s.id, String(e).slice(0, 120)); }
+    await sleep(250);
+    const stage = /Swiss/.test(s.tournament.name) ? 'Swiss' : /Knockout/.test(s.tournament.name) ? 'Knockouts' : s.tournament.nameShortened ?? s.tournament.name;
+    matches.push({
+      id: s.id, start: s.startTimeScheduled, stage, format: s.format?.nameShortened ?? s.format?.name ?? null,
+      finished: !!st?.finished,
+      teams: s.teams.map((t) => {
+        const ts = st?.teams?.find((x) => String(x.id) === String(t.baseInfo.id));
+        return { id: t.baseInfo.id, name: t.baseInfo.name, short: t.baseInfo.nameShortened ?? null, logo: t.baseInfo.logoUrl ?? null, score: ts?.score ?? null, won: ts?.won ?? null };
+      }),
+    });
+  }
+  return { event: 'Worlds 2026', source: 'GRID Open Access', updated: new Date().toISOString(), matches };
+}
+
+if (!KEY) { console.log('GRID_API_KEY not set: keeping the saved data.'); process.exit(0); }
+try {
+  const data = await worlds2026();
+  if (!data.matches.length) throw new Error('no Worlds 2026 series returned');
+  if (!existsSync(OUT)) mkdirSync(OUT, { recursive: true });
+  writeFileSync(new URL('worlds-2026.json', OUT), JSON.stringify(data, null, 2) + '\n');
+  console.log(`GRID: saved ${data.matches.length} Worlds 2026 series.`);
+} catch (e) {
+  console.warn('GRID fetch failed, keeping the saved data:', String(e).slice(0, 300));
+}
