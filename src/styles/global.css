@@ -770,3 +770,6 @@ main { overflow-x: clip; }
   .site-header .nav a:hover { border-color: var(--gold); color: var(--accent-text); }
   .site-header .nav a[aria-current='page'] { border-color: var(--line-gold); }
 }
+/* League bar: thin dividers between leagues */
+.league-bar li { display: flex; align-items: center; }
+.league-bar li + li::before { content: ''; flex: none; width: 1px; height: 18px; margin-right: 6px; background: var(--line); }
