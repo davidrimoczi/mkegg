@@ -21,7 +21,11 @@ export function rosterHtml(c: RosterCard, logoSrc?: string, photos: (string | un
     const photo = anyPhoto
       ? `<span class="roster-photo">${photos[i] ? `<img src="${esc(photos[i]!)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : SIL}</span>`
       : '';
-    const tag = p.tag ? `<span class="${p.gold ? 'roster-new' : 'roster-note'}">${esc(p.tag)}</span>` : '';
+    // Tag chip, one line: "New · from T1" shows as NEW (gold) / FROM T1.
+    const parts = (p.tag ?? '').split(/\s+[·\/–-]\s+|\s*·\s*/).map((x) => x.trim()).filter(Boolean);
+    const tag = parts.length
+      ? `<span class="roster-tag${p.gold ? ' is-new' : ''}">${parts.map((x, k) => `<span class="${k === 0 ? 'rt-a' : 'rt-b'}">${esc(x)}</span>`).join('<span class="rt-sep" aria-hidden="true">/</span>')}</span>`
+      : '';
     return `<li${tba ? ' class="tba"' : ''}>${p.role ? `<span class="roster-role">${esc(p.role)}</span>` : ''}${photo}<b class="roster-name">${esc(p.name)}</b>${p.realName ? `<span class="roster-real">${esc(p.realName)}</span>` : ''}${tag}</li>`;
   }).join('');
   const coach = c.footLabel || c.footText
