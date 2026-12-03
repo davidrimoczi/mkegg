@@ -13,6 +13,7 @@ export type League = {
   logo?: string;         // official logo in public/leagues/, shown in the Leagues panel
   mono?: boolean;        // white-only logo: shown dark in light mode
   status: string;        // one line under the name in the Leagues panel
+  edition?: string;      // this season's event name, if it differs (hub page title)
   location?: string;     // host city or country (international events), shown on the hub page
   blurb: string;         // standfirst on the hub page
   start?: Date;          // confirmed start, drives the countdown
@@ -47,7 +48,7 @@ export const LEAGUES: League[] = [
     schedule: [], standings: [],
   },
   {
-    slug: 'first-stand', logo: '/leagues/first-stand.webp', name: 'First Stand', full: 'First Stand', badge: 'INT',
+    slug: 'first-stand', logo: '/leagues/first-stand.webp', name: 'First Stand', full: 'First Stand', edition: 'First Stand: All\u00a0In', badge: 'INT',
     status: '2027 · dates TBA',
     location: 'China',
     blurb: 'Riot\'s first international event of the year.',
