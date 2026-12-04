@@ -1,0 +1,197 @@
+{
+  "G2 Esports": {
+    "file": "teams/g2.webp",
+    "grid": "G2 Esports",
+    "gridId": "47380"
+  },
+  "Fnatic": {
+    "file": "teams/fnc.webp",
+    "grid": "Fnatic",
+    "gridId": "47376"
+  },
+  "Karmine Corp": {
+    "file": "teams/kc.webp",
+    "grid": "Karmine Corp",
+    "gridId": "53165"
+  },
+  "Movistar KOI": {
+    "file": "teams/mkoi.webp",
+    "grid": "Movistar KOI",
+    "gridId": "47619"
+  },
+  "GIANTX": {
+    "file": "teams/gx.webp",
+    "grid": "GIANTX",
+    "gridId": "53168"
+  },
+  "Team Vitality": {
+    "file": "teams/vit.webp",
+    "grid": "Team Vitality",
+    "gridId": "47370"
+  },
+  "Team Heretics": {
+    "file": "teams/th.webp",
+    "grid": "Team Heretics",
+    "gridId": "47435"
+  },
+  "SK Gaming": {
+    "file": "teams/sk.webp",
+    "grid": "SK Gaming",
+    "gridId": "353"
+  },
+  "Natus Vincere": {
+    "file": "teams/navi.webp",
+    "grid": "Natus Vincere",
+    "gridId": "55749"
+  },
+  "Shifters": {
+    "file": "teams/shft.webp",
+    "grid": "Shifters",
+    "gridId": "52661"
+  },
+  "T1": {
+    "file": "teams/t1.webp",
+    "grid": "T1",
+    "gridId": "47494"
+  },
+  "Gen.G": {
+    "file": "teams/gen.webp",
+    "grid": "Gen.G Esports",
+    "gridId": "47558"
+  },
+  "Hanwha Life Esports": {
+    "file": "teams/hle.webp",
+    "grid": "Hanwha Life Esports",
+    "gridId": "406"
+  },
+  "Dplus KIA": {
+    "file": "teams/dk.webp",
+    "grid": "Dplus KIA",
+    "gridId": "48179"
+  },
+  "KT Rolster": {
+    "file": "teams/kt.webp",
+    "grid": "KT Rolster",
+    "gridId": "407"
+  },
+  "Nongshim RedForce": {
+    "file": "teams/ns.webp",
+    "grid": "Nongshim RedForce Challengers",
+    "gridId": "4065"
+  },
+  "BNK FEARX": {
+    "file": "teams/bfx.webp",
+    "grid": "BNK FearX",
+    "gridId": "4035"
+  },
+  "Kiwoom DRX": {
+    "file": "teams/drx.webp",
+    "grid": "KIWOOM DRX",
+    "gridId": "47961"
+  },
+  "HANJIN BRION": {
+    "file": "teams/bro.webp",
+    "grid": "HANJIN BRION",
+    "gridId": "52817"
+  },
+  "Anyone's Legend": {
+    "file": "teams/al.webp",
+    "grid": "Anyone's Legend",
+    "gridId": "20483"
+  },
+  "Bilibili Gaming": {
+    "file": "teams/blg.webp",
+    "grid": "BILIBILI GAMING",
+    "gridId": "356"
+  },
+  "Edward Gaming": {
+    "file": "teams/edg.webp",
+    "grid": "EDWARD GAMING",
+    "gridId": "47509"
+  },
+  "Invictus Gaming": {
+    "file": "teams/ig.webp",
+    "grid": "Invictus Gaming",
+    "gridId": "47472"
+  },
+  "JD Gaming": {
+    "file": "teams/jdg.webp",
+    "grid": "JD Gaming",
+    "gridId": "364"
+  },
+  "LGD Gaming": {
+    "file": "teams/lgd.webp",
+    "grid": "LGD GAMING",
+    "gridId": "368"
+  },
+  "LNG Esports": {
+    "file": "teams/lng.webp",
+    "grid": "LNG Esports",
+    "gridId": "366"
+  },
+  "Ninjas in Pyjamas": {
+    "file": "teams/nip.webp",
+    "grid": "Shenzhen NINJAS IN PYJAMAS",
+    "gridId": "52905"
+  },
+  "Oh My God": {
+    "file": "teams/omg.webp",
+    "grid": "Oh My God",
+    "gridId": "369"
+  },
+  "Team WE": {
+    "file": "teams/we.webp",
+    "grid": "Team WE",
+    "gridId": "373"
+  },
+  "ThunderTalk Gaming": {
+    "file": "teams/tt.webp",
+    "grid": "ThunderTalk Gaming",
+    "gridId": "1887"
+  },
+  "Top Esports": {
+    "file": "teams/tes.webp",
+    "grid": "TOP ESPORTS",
+    "gridId": "375"
+  },
+  "Ultra Prime": {
+    "file": "teams/up.webp",
+    "grid": "Ultra Prime",
+    "gridId": "3113"
+  },
+  "Disguised": {
+    "file": "teams/dsg.webp",
+    "grid": "Disguised",
+    "gridId": "52416"
+  },
+  "FlyQuest": {
+    "file": "teams/fly.webp",
+    "grid": "FlyQuest",
+    "gridId": "340"
+  },
+  "LYON": {
+    "file": "teams/lyon.webp",
+    "grid": "LYON",
+    "gridId": "54198"
+  },
+  "OpTic Gaming": {
+    "file": "teams/opt.webp",
+    "grid": "OpTic Gaming",
+    "gridId": "52711"
+  },
+  "Sentinels": {
+    "file": "teams/sen.webp",
+    "grid": "Sentinels",
+    "gridId": "56389"
+  },
+  "Shopify Rebellion": {
+    "file": "teams/sr.webp",
+    "grid": "Shopify Rebellion",
+    "gridId": "53073"
+  },
+  "Team Liquid": {
+    "file": "teams/tl.webp",
+    "grid": "Team Liquid",
+    "gridId": "53080"
+  }
+}

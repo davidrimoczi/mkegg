@@ -3,6 +3,10 @@
 import Base from '../../layouts/Base.astro';
 import HubHead from '../../components/HubHead.astro';
 import NextUp from '../../components/NextUp.astro';
+import LeagueStandings from '../../components/LeagueStandings.astro';
+import LeagueSchedule from '../../components/LeagueSchedule.astro';
+import EventResults from '../../components/EventResults.astro';
+import { gridEvent } from '../../lib/grid';
 import Picture from '../../components/Picture.astro';
 import Kicker from '../../components/Kicker.astro';
 import StoryLabel from '../../components/StoryLabel.astro';
@@ -20,11 +24,15 @@ const lead = stories.find((a) => a.data.featured) ?? stories[0];
 const rest = stories.filter((a) => a !== lead);
 const cards = rest.slice(0, 6);
 // Small leagues: with fewer than 3 stories, show other leagues' latest below so the page isn't empty.
+// Last edition's results (international events), shown under Standings & Schedule.
+const lastEvent = league.slug === 'worlds' ? gridEvent('worlds-2026') : undefined;
 const others = stories.length < 3 ? everything.filter((a) => a.data.league !== league.name).slice(0, 3) : [];
 ---
 <Base title={league.name} description={`${league.full}: news, interviews, schedule and standings from M/KE.`}>
   <div class="wrap">
-    <HubHead league={league} tab="news" />
+    <HubHead league={league} />
+
+    <div class="hub-panel" id="news" role="tabpanel" aria-labelledby="tab-news">
 
     <section class="hub-top">
       {lead ? (
@@ -87,5 +95,46 @@ const others = stories.length < 3 ? everything.filter((a) => a.data.league !== l
         </div>
       </section>
     )}
+    </div>
+
+    <div class="hub-panel" id="tables" role="tabpanel" aria-labelledby="tab-tables">
+      <div class="tables-grid">
+        <LeagueStandings league={league} />
+        <LeagueSchedule league={league} />
+      </div>
+      {lastEvent && <EventResults event={lastEvent} />}
+    </div>
   </div>
 </Base>
+
+<script>
+  // In-page tabs: News / Standings & Schedule. The address hash (#tables) opens a tab directly.
+  const list = document.querySelector<HTMLElement>('[data-hub-tabs]');
+  if (list) {
+    const tabs = [...list.querySelectorAll<HTMLAnchorElement>('[role=tab]')];
+    const show = (id: string, push = false) => {
+      const tab = tabs.find((t) => t.getAttribute('aria-controls') === id) ?? tabs[0];
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      }
+      dispatchEvent(new Event('resize')); // redraw bracket lines in a newly shown panel
+      if (push) history.replaceState(null, '', tab.getAttribute('aria-controls') === 'news' ? location.pathname : `#${tab.getAttribute('aria-controls')}`);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', (e) => { e.preventDefault(); show(t.getAttribute('aria-controls')!, true); });
+      t.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        const next = tabs[(n + tabs.length) % tabs.length];
+        show(next.getAttribute('aria-controls')!, true); next.focus();
+      });
+    });
+    const fromHash = () => show(location.hash.replace('#', '') || 'news');
+    fromHash();
+    addEventListener('hashchange', fromHash);
+  }
+</script>

@@ -1,0 +1,53 @@
+---
+// Schedule column of a league page: matches grouped by matchday, titled "LEC Winter · Week 1 Day 1"
+// (weeks counted from the first match; days numbered within each week). Times in CET.
+import type { League } from '../data/leagues';
+import { url } from '../lib/site';
+import { teamLogo } from '../lib/grid';
+interface Props { league: League }
+const { league } = Astro.props;
+const TZ = 'Europe/Budapest';
+const name = `${league.edition ?? league.name}${league.season ? ` ${league.season}` : ''}`;
+const dayKey = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ }); // YYYY-MM-DD
+const matches = [...league.schedule].sort((x, y) => x.at.localeCompare(y.at));
+const days = new Map<string, typeof matches>();
+for (const m of matches) days.set(dayKey(m.at), [...(days.get(dayKey(m.at)) ?? []), m]);
+// Week = Monday-based weeks since the first match; Day = order of the matchday within its week.
+const monday = (key: string) => { const d = new Date(`${key}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.valueOf(); };
+const first = matches[0] ? monday(dayKey(matches[0].at)) : 0;
+const perWeek = new Map<number, number>();
+const groups = [...days].map(([key, games]) => {
+  const week = Math.round((monday(key) - first) / (7 * 864e5)) + 1;
+  const day = (perWeek.get(week) ?? 0) + 1;
+  perWeek.set(week, day);
+  const date = new Date(`${key}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  return { title: `${name} · Week ${week} Day ${day}`, date, games };
+});
+const time = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
+const logo = (custom: string | undefined, team: string) => (custom ? url(custom) : teamLogo(team));
+const startText = league.start?.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ });
+---
+<section class="sch" aria-labelledby={`sch-h-${league.slug}`}>
+  <h2 class="sr-only" id={`sch-h-${league.slug}`}>Schedule</h2>
+  {groups.length ? groups.map((g) => (
+    <div class="sch-day">
+      <div class="sch-head"><h3>{g.title}</h3><span>{g.date}</span></div>
+      {g.games.map((m) => (
+        <div class="sch-row">
+          <span class="sch-t">{time(m.at)}</span>
+          <span class="sch-team sch-a">{m.a}{logo(m.aLogo, m.a) && <img src={logo(m.aLogo, m.a)!} alt="" width="22" height="22" loading="lazy" />}</span>
+          <i>vs</i>
+          <span class="sch-team">{logo(m.bLogo, m.b) && <img src={logo(m.bLogo, m.b)!} alt="" width="22" height="22" loading="lazy" />}{m.b}</span>
+        </div>
+      ))}
+    </div>
+  )) : (
+    <div class="sch-day sch-empty">
+      <div class="sch-head"><h3>{name} schedule</h3></div>
+      <p class="st-note">{startText
+        ? `Starts ${startText}. Every matchday goes up here, with times in CET, as soon as Riot publishes the schedule.`
+        : 'The schedule goes up here as soon as Riot announces the dates.'}</p>
+    </div>
+  )}
+  {groups.length > 0 && <p class="sch-tz">All times CET.</p>}
+</section>

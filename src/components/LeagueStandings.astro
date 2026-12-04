@@ -1,0 +1,44 @@
+---
+// Standings column of a league page: the table (every team at 0–0 until results come in from GRID),
+// (international events show a note until teams are confirmed).
+import { teamLogo } from '../lib/grid';
+import type { League } from '../data/leagues';
+interface Props { league: League }
+const { league } = Astro.props;
+const startText = league.start?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Europe/Budapest' });
+// Real standings when we have them; otherwise this season's teams, alphabetically, at 0–0.
+const short = new Map((league.teams ?? []).map((t) => [t.name, t.short]));
+const rows = league.standings.length
+  ? league.standings.map((s) => ({ name: s.team, short: short.get(s.team), w: s.w, l: s.l }))
+  : [...(league.teams ?? [])].sort((a, b) => a.name.localeCompare(b.name)).map((t) => ({ name: t.name, short: t.short, w: 0, l: 0 }));
+const played = league.standings.length > 0;
+---
+{rows.length ? (
+  <section class="st-card" aria-labelledby="st-h">
+    <div class="st-head">
+      <h2 id="st-h">{league.name}{league.season ? ` ${league.season}` : ''} standings</h2>
+      <span>{played ? 'Series wins and losses' : startText ? `Season starts ${startText}` : 'Season not started'}</span>
+    </div>
+    <table class="st-table">
+      <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col" class="num">W</th><th scope="col" class="num">L</th><th scope="col" class="num">W–L</th></tr></thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr>
+            <td class="pos">{played ? i + 1 : '–'}</td>
+            <td><span class="st-team">{teamLogo(r.name) ? <img class="st-logo" src={teamLogo(r.name)!} alt="" width="26" height="26" loading="lazy" /> : <span class="st-code">{r.short ?? ''}</span>}{r.name}</span></td>
+            <td class="num">{r.w}</td>
+            <td class="num">{r.l}</td>
+            <td class="num st-rec">{r.w}–{r.l}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="st-note">{played ? "From Riot's official match data." : 'Fills in automatically after each matchday, from Riot\'s official match data.'}</p>
+  </section>
+) : (
+  <section class="st-card st-empty">
+    <h2>{league.edition ?? league.name} 2027</h2>
+    <p class="st-note">The qualified teams and the format go up here once Riot confirms them.</p>
+  </section>
+)}
+

@@ -79,3 +79,11 @@ export const dateRange = (e: GridEvent) => {
 
 /** Our saved copy of a team's logo (falls back to nothing, never to GRID's server). */
 export const logoSrc = (t: GridTeam) => (t.logoFile ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${t.logoFile}` : null);
+
+/** Our saved copy of a team's logo by team name (or short code), from scripts/grid-team-logos.mjs. */
+const teamFiles = import.meta.glob<Record<string, { file: string }>>('../data/grid/team-logos.json', { eager: true, import: 'default' });
+const TEAM_LOGOS = Object.values(teamFiles)[0] ?? {};
+export const teamLogo = (nameOrShort: string): string | null => {
+  const hit = TEAM_LOGOS[nameOrShort] ?? Object.entries(TEAM_LOGOS).find(([n, v]) => v.file.split('/').pop()!.split('.')[0] === nameOrShort.toLowerCase())?.[1];
+  return hit ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${hit.file}` : null;
+};

@@ -1,9 +1,10 @@
 ---
-// Top of every league page: logo, name, dates and place, then the News / Standings / Schedule tabs.
+// Top of every league page: logo, name, dates and place, then the News / Standings & Schedule tabs
+// (in-page panels: #news, #tables).
 import type { League } from '../data/leagues';
 import { url } from '../lib/site';
-interface Props { league: League; tab: 'news' | 'standings' | 'schedule' }
-const { league, tab } = Astro.props;
+interface Props { league: League }
+const { league } = Astro.props;
 const GLOW: Record<string, string> = { lec: '0, 228, 191', lck: '120, 190, 255', lpl: '230, 40, 40', lcs: '80, 140, 255', 'first-stand': '255, 120, 30', msi: '212, 175, 55', worlds: '190, 200, 215' };
 const TZ = 'Europe/Budapest';
 const when = league.start
@@ -11,9 +12,8 @@ const when = league.start
   : 'Dates TBA';
 const sub = [when, league.venue ?? league.location].filter(Boolean).join(' · ');
 const tabs = [
-  { id: 'news', label: 'News', href: `/${league.slug}/` },
-  { id: 'standings', label: 'Standings', href: `/${league.slug}/standings/` },
-  { id: 'schedule', label: 'Schedule', href: `/${league.slug}/schedule/` },
+  { id: 'news', label: 'News' },
+  { id: 'tables', label: 'Standings & Schedule' },
 ];
 ---
 <header class="hh" style={`--league-rgb:${GLOW[league.slug] ?? '212, 175, 55'}`}>
@@ -24,7 +24,7 @@ const tabs = [
       <p class="hh-sub">{sub}</p>
     </div>
   </div>
-  <nav class="hh-tabs" aria-label={`${league.name} sections`}>
-    {tabs.map((t) => <a href={url(t.href)} aria-current={t.id === tab ? 'page' : undefined}>{t.label}</a>)}
-  </nav>
+  <div class="hh-tabs" role="tablist" aria-label={`${league.name} sections`} data-hub-tabs>
+    {tabs.map((t, i) => <a href={`#${t.id}`} role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</a>)}
+  </div>
 </header>

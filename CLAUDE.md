@@ -20,7 +20,8 @@ M/KE (pronounced "Mike") is an independent, English-language esports media brand
 - Photos: `src/assets/media` (served as `/media/...`, auto-converted to WebP). Every photo needs a photo credit.
 - Logo: `src/components/Wordmark.astro`. Colours and type: `src/styles/global.css`.
 - League data (hubs, schedules, countdowns): `src/data/leagues.ts`. Authors: `src/data/authors.ts`.
-- League pages have three tabs: News `/lec/`, Standings `/lec/standings/` (table: `teams` at 0–0 until results arrive; past results for internationals), Schedule `/lec/schedule/`. Matches in `schedule` use `at` (ISO time with offset); Next up (`NextUp.astro`) picks the next matchday in the browser and shows Live now for 90 minutes after a match starts.
+- League pages (`/lec/` etc.) have two in-page tabs: News and Standings & Schedule (`#tables`). Standings: `teams` at 0–0 until results arrive; schedule grouped as "LEC Winter · Week 1 Day 1" (weeks from the first match). Matches in `schedule` use `at` (ISO time with offset); Next up (`NextUp.astro`) picks the next matchday in the browser and shows Live now for 90 minutes after a match starts.
+- Team logos: `public/teams/<code>.webp`, mapped by team name in `src/data/grid/team-logos.json` (from GRID via `scripts/grid-team-logos.mjs`). Missing ones show the team code.
 - `legacy-coming-soon/`: the original Coming Soon page, for reference.
 
 ## Brand rules (don't change without asking David)

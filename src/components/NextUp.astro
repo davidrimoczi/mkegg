@@ -21,7 +21,7 @@ const where = league.venue ?? league.location;
 const data = matches.map((m) => ({ ...m, day: fmtDay(new Date(m.at)), time: fmtTime(new Date(m.at)) }));
 const logo = (p?: string) => (p ? url(p) : null);
 ---
-<a class:list={['nu', { 'nu-compact': compact }]} href={url(`/${league.slug}/schedule/`)} data-nu data-target={target}>
+<a class:list={['nu', { 'nu-compact': compact }]} href={url(`/${league.slug}/#tables`)} data-nu data-target={target}>
   <span class="nu-top">
     <span class="eyebrow" data-nu-label>{firstDay ? 'Next matchday' : 'Next up'}</span>
     <span class="nu-live" data-nu-live hidden>Live now</span>
