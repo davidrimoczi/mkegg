@@ -2,6 +2,11 @@
 
 M/KE (pronounced "Mike") is an independent, English-language esports media brand, starting with League of Legends. Positioning: premium editorial media (think The Athletic, The Verge), not a gaming team. Tagline: "Beyond the game." Owner: David. He calls Claude "Mike" on this project.
 
+## Hosting (from December 2026)
+
+- Cloudflare Workers + EmDash CMS, built from the `emdash` branch of `davidrimoczi/mkegg`: Worker `mkegg-preprod` (preprod.mkegg.com, behind Cloudflare Access) and later `mkegg` (production, `wrangler deploy --env production`). DNS for mkegg.com is on Cloudflare (moved 4 Dec 2026; email records unchanged).
+- Content lives in EmDash (D1 database, R2 media), edited at `/_emdash/admin`. Content model: `seed/seed.json`.
+
 ## Repositories
 
 | Repo / branch | What it is |
