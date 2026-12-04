@@ -4,7 +4,6 @@ import StoryLabel from '../components/StoryLabel.astro';
 import Picture from '../components/Picture.astro';
 import When from '../components/When.astro';
 import Kicker from '../components/Kicker.astro';
-import NextUp from '../components/NextUp.astro';
 import { LEAGUES } from '../data/leagues';
 import { articles, articleUrl, url, ago, fmtDate } from '../lib/site';
 
@@ -64,7 +63,6 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
           </a>
         )) : <p class="when">More stories soon.</p>}
         {more.length > 0 && <a class="see-all more-latest" href="#explore">See all stories <span aria-hidden="true">↓</span></a>}
-        {lec && <NextUp league={lec} compact />}
       </aside>
     </section>
 
