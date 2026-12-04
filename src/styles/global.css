@@ -836,3 +836,10 @@ main { overflow-x: clip; }
 /* Long read: same rounded card */
 .feat-now { border-radius: 12px; }
 .feat-now .ph { border-radius: 0; }
+/* Lead headline: calmer size inside the card */
+.lead-hero h1 { font-size: clamp(28px, 2.8vw, 42px); line-height: 1.06; letter-spacing: -.03em; max-width: 760px; }
+.lead-hero h1.long { font-size: clamp(26px, 2.4vw, 36px); }
+.lead-hero .standfirst { font-size: clamp(15px, 1.15vw, 17px); }
+.lead-tags .lead-meta { text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+@media (max-width: 640px) { .lead-hero h1 { font-size: 28px; } }
+.lead-tags .lead-meta { display: inline; }
