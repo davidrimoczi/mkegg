@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Default = preprod (preprod.mkegg.com). Production is the "production" environment below.
+  "name": "mkegg-preprod",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-04",
+  "d1_databases": [{ "binding": "DB", "database_name": "mkegg-preprod" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "mkegg-preprod-media" }],
+  "durable_objects": { "bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }] },
+  "exports": { "EmDashRoom": { "type": "durable-object", "storage": "sqlite" } },
+  "vars": { "PUBLIC_PREVIEW": "true" },
+  "triggers": { "crons": ["* * * * *"] },
+  "env": {
+    "production": {
+      "name": "mkegg",
+      "d1_databases": [{ "binding": "DB", "database_name": "mkegg" }],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "mkegg-media" }],
+      "durable_objects": { "bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }] },
+      "vars": { "PUBLIC_PREVIEW": "false" },
+      "triggers": { "crons": ["* * * * *"] }
+    }
+  }
+}

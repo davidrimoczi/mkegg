@@ -6,7 +6,7 @@ interface Props { focus?: string | null; src?: string; alt?: string; note?: stri
 const { focus, src, alt = '', note = 'Photo', ratio = '16 / 9', class: cls = '', eager = false, sizes = '(max-width: 900px) 100vw, 800px' } = Astro.props;
 const opt = await responsive(src);
 const FOCUS: Record<string, string> = { Top: 'center 0%', Upper: 'center 25%', Centre: 'center 50%', Lower: 'center 75%', Bottom: 'center 100%', Left: '20% center', Right: '80% center' };
-const pos = focus && FOCUS[focus] ? `object-position:${FOCUS[focus]}` : undefined;
+const pos = focus ? `object-position:${FOCUS[focus] ?? focus}` : undefined;
 const fallback = src && !opt ? (/^https?:/.test(src) ? src : url(src)) : undefined;
 ---
 <div class={`ph ${cls}`} style={`aspect-ratio:${ratio}`}>

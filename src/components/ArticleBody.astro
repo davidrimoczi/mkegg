@@ -1,23 +1,14 @@
 ---
 // Renders the article text and places roster cards in it:
 // at each "[roster]" line, in order, or else after the second paragraph.
-import { getImage } from 'astro:assets';
 import { rosterHtml, type RosterCard } from '../lib/roster';
-import { mediaMeta } from '../lib/media';
+import { url } from '../lib/site';
 interface Props { rosters: RosterCard[] }
 let html = await Astro.slots.render('default');
-const cards: string[] = [];
-for (const c of Astro.props.rosters) {
-  const meta = await mediaMeta(c.logo ?? undefined);
-  const logo = meta ? (await getImage({ src: meta, width: Math.min(96, meta.width), format: 'webp' })).src : undefined;
-  const photos: (string | undefined)[] = [];
-  for (const p of c.players) {
-    const pm = await mediaMeta(p.photo ?? undefined);
-    photos.push(pm ? (await getImage({ src: pm, width: Math.min(320, pm.width), format: 'webp', quality: 80 })).src : undefined);
-  }
-  cards.push(rosterHtml(c, logo, photos));
-}
-const marker = /<p>\s*\\?\[roster\\?\]\s*<\/p>/i;
+const abs = (p?: string | null) => (p ? (p.startsWith('http') ? p : url(p)) : undefined);
+// Logos and player photos come from EmDash's media library (Cloudflare R2).
+const cards = Astro.props.rosters.map((c) => rosterHtml(c, abs(c.logo), c.players.map((p) => abs(p.photo))));
+const marker = /<p[^>]*>\s*\\?\[roster\\?\]\s*<\/p>/i;
 const rest: string[] = [];
 for (const c of cards) {
   if (marker.test(html)) html = html.replace(marker, c);

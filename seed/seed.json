@@ -1,0 +1,88 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": { "name": "M/KE", "description": "Content model for mkegg.com", "author": "M/KE" },
+  "settings": { "title": "M/KE", "tagline": "Beyond the game." },
+  "blockTypes": [
+    {
+      "slug": "roster",
+      "label": "Roster card",
+      "description": "A team's lineup: logo, five players (photo optional), tags like NEW / FROM T1, and a coach line.",
+      "icon": "users",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "team", "label": "Team name", "type": "string", "required": true },
+            { "slug": "subtitle", "label": "Subtitle (e.g. LCK 2027 roster)", "type": "string" },
+            { "slug": "logo", "label": "Team logo", "type": "image" },
+            { "slug": "logo_white", "label": "Turn the logo white in dark mode", "type": "boolean" },
+            {
+              "slug": "players", "label": "Players (left to right)", "type": "repeater",
+              "validation": {
+                "maxItems": 6,
+                "subFields": [
+                  { "slug": "role", "label": "Role (Top, Jungle, Mid, ADC, Support)", "type": "string" },
+                  { "slug": "name", "label": "Player name", "type": "string", "required": true },
+                  { "slug": "real_name", "label": "Real name", "type": "string" },
+                  { "slug": "photo", "label": "Photo", "type": "image" },
+                  { "slug": "tag", "label": "Tag (e.g. New · from T1)", "type": "string" },
+                  { "slug": "gold", "label": "Gold tag (new signing)", "type": "boolean" }
+                ]
+              }
+            },
+            { "slug": "foot_label", "label": "Bottom line label (e.g. Head coach)", "type": "string" },
+            { "slug": "foot_text", "label": "Bottom line text (e.g. cvMax)", "type": "string" }
+          ]
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "articles",
+      "label": "Articles",
+      "labelSingular": "Article",
+      "icon": "newspaper",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "urlPattern": "/articles/{slug}",
+      "titleField": "title",
+      "fields": [
+        { "slug": "title", "label": "Headline", "type": "string", "required": true, "searchable": true },
+        { "slug": "standfirst", "label": "Standfirst (one or two sentences under the headline)", "type": "text", "required": true, "searchable": true },
+        { "slug": "kind", "label": "Kind", "type": "select", "required": true, "defaultValue": "News", "validation": { "options": ["News", "Interview", "Feature", "Analysis", "Opinion"] } },
+        { "slug": "label", "label": "News status (news only)", "type": "select", "defaultValue": "None", "validation": { "options": ["None", "Official", "Confirmed", "Report", "Rumour"] } },
+        { "slug": "league", "label": "League", "type": "select", "required": true, "defaultValue": "LEC", "validation": { "options": ["LEC", "LCK", "LPL", "LCS", "First Stand", "MSI", "Worlds", "Other"] } },
+        { "slug": "featured", "label": "Featured (leads the homepage)", "type": "boolean", "defaultValue": false },
+        { "slug": "image", "label": "Lead photo", "type": "image" },
+        { "slug": "image_credit", "label": "Photo credit (required for every photo)", "type": "string" },
+        { "slug": "content", "label": "Article", "type": "portableText", "searchable": true },
+        { "slug": "rosters", "label": "Roster cards (placed at a line saying [roster], or after the 2nd paragraph)", "type": "blocks", "validation": { "allowedTypes": ["roster"] } },
+        { "slug": "read_time", "label": "Read time (minutes)", "type": "integer" },
+        { "slug": "date", "label": "Show date (optional: overrides the publish date)", "type": "datetime" },
+        { "slug": "updated", "label": "Updated (only for meaningful changes after publishing)", "type": "datetime" },
+        { "slug": "correction", "label": "Correction note", "type": "text" },
+        { "slug": "correction_date", "label": "Correction date", "type": "datetime" }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "supports": ["drafts", "revisions", "preview", "seo"],
+      "urlPattern": "/{slug}",
+      "fields": [
+        { "slug": "title", "label": "Title", "type": "string", "required": true },
+        { "slug": "content", "label": "Content", "type": "portableText" }
+      ]
+    }
+  ],
+  "taxonomies": [
+    { "name": "tag", "label": "Tags", "labelSingular": "Tag", "hierarchical": false, "collections": ["articles"] }
+  ],
+  "bylines": [
+    { "id": "damilosk", "slug": "damilosk", "displayName": "Damilosk", "bio": "Damilosk founded M/KE after six years in Hungarian esports journalism and shoutcasting.", "websiteUrl": "https://x.com/Damiloskk" }
+  ],
+  "content": {}
+}

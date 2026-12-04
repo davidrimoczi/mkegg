@@ -14,10 +14,8 @@ import When from '../../components/When.astro';
 import { LEAGUES, type League } from '../../data/leagues';
 import { articles, articleUrl, url } from '../../lib/site';
 
-export function getStaticPaths() {
-  return LEAGUES.map((league) => ({ params: { league: league.slug }, props: { league } }));
-}
-const { league } = Astro.props as { league: League };
+const league = LEAGUES.find((l) => l.slug === Astro.params.league) as League | undefined;
+if (!league) return Astro.rewrite('/404');
 const everything = await articles();
 const stories = everything.filter((a) => a.data.league === league.name);
 const lead = stories.find((a) => a.data.featured) ?? stories[0];

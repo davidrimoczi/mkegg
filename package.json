@@ -4,15 +4,28 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
-    "preview": "astro preview"
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy",
+    "deploy:production": "astro build && wrangler deploy --env production",
+    "grid": "node scripts/grid-fetch.mjs"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.12",
-    "@astrojs/sitemap": "^3.4.2",
-    "astro": "^5.13.2"
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@emdash-cms/cloudflare": "^1.7.0",
+    "astro": "^7.4.14",
+    "emdash": "^1.7.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
-    "pagefind": "^1.6.0"
+    "@cloudflare/workers-types": "^5.20261202.1",
+    "wrangler": "^4.171.0"
+  },
+  "emdash": {
+    "seed": "seed/seed.json"
   }
 }

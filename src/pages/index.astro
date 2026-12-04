@@ -19,18 +19,21 @@ const [longRead] = take(all.filter((a) => ['Feature', 'Analysis', 'Opinion'].inc
 const more = all.filter((a) => !used.has(a.id));
 const lec = LEAGUES.find((l) => l.slug === 'lec');
 const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'interviews' : 'features');
----
-<Base>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+// Structured data for Google: who publishes M/KE.
+const site = Astro.site;
+const orgLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'NewsMediaOrganization', '@id': new URL(url('/#org'), Astro.site).href, name: 'M/KE', url: new URL(url('/'), Astro.site).href,
-        logo: { '@type': 'ImageObject', url: new URL(url('/brand/og-default.png'), Astro.site).href },
+      { '@type': 'NewsMediaOrganization', '@id': new URL(url('/#org'), site).href, name: 'M/KE', url: new URL(url('/'), site).href,
+        logo: { '@type': 'ImageObject', url: new URL(url('/brand/og-default.png'), site).href },
         email: 'contact@mkegg.com', sameAs: ['https://x.com/mkeggcom'],
-        publishingPrinciples: new URL(url('/standards/'), Astro.site).href },
-      { '@type': 'WebSite', name: 'M/KE', url: new URL(url('/'), Astro.site).href, publisher: { '@id': new URL(url('/#org'), Astro.site).href } },
+        publishingPrinciples: new URL(url('/standards/'), site).href },
+      { '@type': 'WebSite', name: 'M/KE', url: new URL(url('/'), site).href, publisher: { '@id': new URL(url('/#org'), site).href } },
     ],
-  })} />
+  };
+---
+<Base>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgLd)} />
   <div class="wrap">
     <section class="home-grid">
       {lead ? (

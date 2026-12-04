@@ -6,10 +6,9 @@ import Picture from '../../components/Picture.astro';
 import Kicker from '../../components/Kicker.astro';
 import { allTags, articleUrl, url, ago, type Article, tagLabel } from '../../lib/site';
 
-export async function getStaticPaths() {
-  return (await allTags()).map((t) => ({ params: { tag: t.slug }, props: { name: t.name, items: t.items } }));
-}
-const { name, items } = Astro.props as { name: string; items: Article[] };
+const found = (await allTags()).find((t) => t.slug === Astro.params.tag);
+if (!found) return Astro.rewrite('/404');
+const { name, items } = found;
 ---
 <Base title={name} description={`Every M/KE story tagged ${name}.`}>
   <div class="wrap">

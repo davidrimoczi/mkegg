@@ -4,20 +4,15 @@ import Base from '../../layouts/Base.astro';
 import StoryLabel from '../../components/StoryLabel.astro';
 import Picture from '../../components/Picture.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
-import { render } from 'astro:content';
+import { PortableText } from 'emdash/ui';
 import Kicker from '../../components/Kicker.astro';
 import { articles, articleUrl, url, fmtDate, tagUrl, tagLabel, IS_PREVIEW, type Article } from '../../lib/site';
 import { leagueByName } from '../../data/leagues';
 import { authorByName } from '../../data/authors';
-import { socialImage, mediaMeta } from '../../lib/media';
-import { getImage } from 'astro:assets';
 
-export async function getStaticPaths() {
-  const all = await articles();
-  return all.map((a) => ({ params: { id: a.id }, props: { article: a, all } }));
-}
-const { article, all } = Astro.props as { article: Article; all: Article[] };
-const { Content } = await render(article);
+const all = await articles();
+const article = all.find((a) => a.id === Astro.params.id) as Article | undefined;
+if (!article) return Astro.rewrite('/404');
 const d = article.data;
 const sameLeague = all.filter((a) => a.id !== article.id && a.data.league === d.league).slice(0, 4);
 const next = all.filter((a) => a.id !== article.id && !sameLeague.includes(a)).slice(0, 3);
@@ -34,11 +29,9 @@ const hub = leagueByName(d.league);
 const author = authorByName(d.author);
 const authorUrl = author ? url(`/authors/${author.slug}/`) : undefined;
 const authorName = author?.name ?? d.author;
-const og = await socialImage(d.image);
-const meta = await mediaMeta(d.image);
+const og = d.image ? (d.image.startsWith('http') ? d.image : url(d.image)) : undefined;
 const abs = (p: string) => new URL(p, Astro.site).href;
 // Search result extras: a small thumbnail and the kicker line.
-const thumb = meta ? (await getImage({ src: meta, width: 240, format: 'webp', quality: 70 })).src : undefined;
 const kickerText = [d.kind === 'News' && d.label && d.label !== 'None' ? d.label : null, d.league, d.kind, fmtDate(d.date)].filter(Boolean).join(' · ');
 const shareUrl = abs(articleUrl(article));
 const shareX = `https://x.com/intent/post?text=${encodeURIComponent(d.title)}&url=${encodeURIComponent(shareUrl)}&via=mkeggcom`;
@@ -70,7 +63,6 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
   <div class="article-main" data-reading>
     <article class="article" data-pagefind-body data-pagefind-meta={`kicker:${kickerText}`}>
       <header class="art-hero">
-        {thumb && <span hidden data-pagefind-meta={`image:${thumb}`}></span>}
         <Picture class="art-hero-img" focus={d.imageFocus} src={d.image} alt={d.imageAlt || d.title} note="Lead photo" ratio="auto" sizes="(max-width: 1100px) 100vw, 1040px" eager />
         <span class="art-hero-fade" aria-hidden="true"></span>
         {d.imageCredit && <p class="art-hero-credit" data-pagefind-ignore>Photo: {d.imageCredit}</p>}
@@ -98,7 +90,7 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
       </header>
       {warnings.length > 0 && <div class="preview-warn" data-pagefind-ignore><b>Before publishing</b>{warnings.map((w) => <span>{w}</span>)}</div>}
       <details class="toc" data-toc hidden data-pagefind-ignore><summary>In this article</summary><ol></ol></details>
-      <ArticleBody rosters={d.rosters}><Content /></ArticleBody>
+      <ArticleBody rosters={d.rosters}><PortableText value={article.content} /></ArticleBody>
       <footer class="art-end">
         {d.correction && (
           <aside class="correction" aria-label="Correction" data-pagefind-ignore>

@@ -1,18 +1,23 @@
 // @ts-check
+// M/KE runs on Cloudflare Workers with EmDash as the CMS (content in D1, media in R2).
+// Two Workers from one repo: preprod (preprod.mkegg.com, default) and production (mkegg.com).
+import cloudflare from '@astrojs/cloudflare';
+import react from '@astrojs/react';
+import { d1, r2 } from '@emdash-cms/cloudflare';
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
-
-// The same source builds two sites:
-//  - production: https://mkegg.com (no base path)
-//  - preview:    https://davidrimoczi.github.io/mkegg-preview (base /mkegg-preview, hidden from search engines)
-// The GitHub Actions workflow sets SITE_URL and BASE_PATH for each.
-const site = process.env.SITE_URL || 'https://mkegg.com';
-const base = process.env.BASE_PATH || '/';
+import emdash from 'emdash/astro';
 
 export default defineConfig({
-  site,
-  base,
-  trailingSlash: 'always',
-  build: { format: 'directory' },
-  integrations: [sitemap()],
+  site: process.env.SITE_URL || 'https://mkegg.com',
+  output: 'server',
+  adapter: cloudflare(),
+  trailingSlash: 'ignore',
+  integrations: [
+    react(),
+    emdash({
+      database: d1({ binding: 'DB', session: 'auto', coalesce: true }),
+      storage: r2({ binding: 'MEDIA' }),
+    }),
+  ],
+  devToolbar: { enabled: false },
 });
