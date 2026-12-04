@@ -1,4 +1,4 @@
-import { getEmDashCollection, type PortableTextBlock } from 'emdash';
+import { getEmDashCollection, getEmDashEntry, type PortableTextBlock } from 'emdash';
 import type { RosterCard } from './roster';
 import { imageUrl, focus, type EmImage } from './emdash-media';
 
@@ -111,8 +111,10 @@ export async function articles(): Promise<Article[]> {
   return list;
 }
 
-/** One article by slug (or undefined). */
-export async function articleBySlug(slug: string) {
+/** One article by slug (or undefined). With a valid preview link (?_preview=…) this also returns drafts. */
+export async function articleBySlug(slug: string): Promise<Article | undefined> {
+  const res: any = await getEmDashEntry('articles' as any, slug);
+  if (res?.entry) return toArticle(res.entry);
   return (await articles()).find((a) => a.id === slug);
 }
 

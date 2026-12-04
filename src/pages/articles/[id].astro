@@ -6,12 +6,12 @@ import Picture from '../../components/Picture.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
 import { PortableText } from 'emdash/ui';
 import Kicker from '../../components/Kicker.astro';
-import { articles, articleUrl, url, fmtDate, tagUrl, tagLabel, IS_PREVIEW, type Article } from '../../lib/site';
+import { articles, articleBySlug, articleUrl, url, fmtDate, tagUrl, tagLabel, IS_PREVIEW, type Article } from '../../lib/site';
 import { leagueByName } from '../../data/leagues';
 import { authorByName } from '../../data/authors';
 
 const all = await articles();
-const article = all.find((a) => a.id === Astro.params.id) as Article | undefined;
+const article = (await articleBySlug(Astro.params.id!)) as Article | undefined;
 if (!article) return Astro.rewrite('/404');
 const d = article.data;
 const sameLeague = all.filter((a) => a.id !== article.id && a.data.league === d.league).slice(0, 4);
