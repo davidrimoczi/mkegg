@@ -4,6 +4,7 @@ import StoryLabel from '../components/StoryLabel.astro';
 import Picture from '../components/Picture.astro';
 import When from '../components/When.astro';
 import Kicker from '../components/Kicker.astro';
+import NextUp from '../components/NextUp.astro';
 import { LEAGUES } from '../data/leagues';
 import { articles, articleUrl, url, ago, fmtDate } from '../lib/site';
 
@@ -63,20 +64,7 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
           </a>
         )) : <p class="when">More stories soon.</p>}
         {more.length > 0 && <a class="see-all more-latest" href="#explore">See all stories <span aria-hidden="true">↓</span></a>}
-        {lec && (
-          <a class="next-up" href={url('/lec/')}>
-            <span class="eyebrow">Next up</span>
-            <span class="nu-head">{lec.logo && <img src={url(lec.logo)} alt="" width="26" height="26" class={lec.mono ? 'mono' : undefined} />}<b>{lec.name} Winter</b><span>{lec.start ? lec.start.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Budapest' }) : 'Date TBA'}</span></span>
-            {lec.schedule.length > 0 ? (
-              <span class="nu-games">{lec.schedule.slice(0, 3).map((m) => <span class="nu-game"><span>{m.day}</span><b>{m.a} <i>vs</i> {m.b}</b><span>{m.time}</span></span>)}</span>
-            ) : (
-              <span class="tick-cd nu-cd" data-countdown={lec.start?.toISOString()} data-done={`${lec.name} is live`}>
-                <span data-cd-label>Starts in</span>
-                <span class="mini"><b data-u="d">00</b>d</span><span class="mini"><b data-u="h">00</b>h</span><span class="mini"><b data-u="m">00</b>m</span>
-              </span>
-            )}
-          </a>
-        )}
+        {lec && <NextUp league={lec} compact />}
       </aside>
     </section>
 

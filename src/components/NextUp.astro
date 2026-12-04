@@ -1,0 +1,106 @@
+---
+// "Next up" for a league: before the season, the opening date and a countdown; once the schedule
+// is in, always the next matchday (countdown to its first match and that day's games); a red
+// "Live now" while a match is on. Picks the matchday in the browser, so it stays right between builds.
+import type { League } from '../data/leagues';
+import { url } from '../lib/site';
+interface Props { league: League; compact?: boolean }
+const { league, compact = false } = Astro.props;
+const TZ = 'Europe/Budapest';
+const fmtDay = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ });
+const fmtTime = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
+const title = `${league.edition ?? league.name}${league.season ? ` ${league.season}` : ''}`;
+const matches = [...league.schedule].sort((x, y) => x.at.localeCompare(y.at));
+// Build-time guess at the next matchday (the browser refines it).
+const now = Date.now();
+const upcoming = matches.filter((m) => new Date(m.at).valueOf() + 3 * 3600e3 > now);
+const firstDay = upcoming[0] ? fmtDay(new Date(upcoming[0].at)) : null;
+const dayGames = firstDay ? upcoming.filter((m) => fmtDay(new Date(m.at)) === firstDay) : [];
+const target = upcoming[0]?.at ?? league.start?.toISOString() ?? '';
+const where = league.venue ?? league.location;
+const data = matches.map((m) => ({ ...m, day: fmtDay(new Date(m.at)), time: fmtTime(new Date(m.at)) }));
+const logo = (p?: string) => (p ? url(p) : null);
+---
+<a class:list={['nu', { 'nu-compact': compact }]} href={url(`/${league.slug}/schedule/`)} data-nu data-target={target}>
+  <span class="nu-top">
+    <span class="eyebrow" data-nu-label>{firstDay ? 'Next matchday' : 'Next up'}</span>
+    <span class="nu-live" data-nu-live hidden>Live now</span>
+    <span class="nu-date" data-nu-day>{firstDay ?? (league.start ? fmtDay(league.start) : 'Dates TBA')}</span>
+  </span>
+  <span class="nu-title">
+    {league.logo && <img src={url(league.logo)} alt="" width="30" height="30" class={league.mono ? 'mono' : undefined} />}
+    <span><b>{title}</b>{where && <span>{where}</span>}</span>
+  </span>
+  {target ? (
+    <span class="nu-cd" data-nu-cd>
+      <span class="nu-cd-l" data-nu-cdl>{firstDay ? 'First match in' : 'Starts in'}</span>
+      <span class="nu-tiles"><span><b data-u="d">00</b>days</span><span><b data-u="h">00</b>hrs</span><span><b data-u="m">00</b>min</span></span>
+    </span>
+  ) : <span class="nu-note">Dates to be announced{league.location ? ` · ${league.location}` : ''}</span>}
+  <span class="nu-games" data-nu-games>
+    {dayGames.length ? dayGames.map((m) => (
+      <span class="nu-game"><span class="nu-t">{fmtTime(new Date(m.at))}</span><span class="nu-team">{logo(m.aLogo) && <img src={logo(m.aLogo)!} alt="" width="18" height="18" />}{m.a}</span><i>vs</i><span class="nu-team">{logo(m.bLogo) && <img src={logo(m.bLogo)!} alt="" width="18" height="18" />}{m.b}</span></span>
+    )) : (
+      <span class="nu-info">
+        {league.start && <span><span>Starts</span><b>{league.start.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ })}</b></span>}
+        {(league.arena ?? league.location) && <span><span>Where</span><b>{league.arena ?? league.location}</b></span>}
+        {league.watch && <span><span>Watch</span><b>{league.watch}</b></span>}
+        {(league.facts ?? []).length > 0 && <span><span>Format</span><b>{league.facts!.join(' · ')}</b></span>}
+        {league.start && <span class="nu-soon">The matchday schedule appears here as soon as Riot publishes it.</span>}
+      </span>
+    )}
+  </span>
+  <span class="nu-foot">Full schedule <span aria-hidden="true">→</span></span>
+  {data.length > 0 && <script type="application/json" data-nu-data set:html={JSON.stringify(data)} />}
+</a>
+
+<script>
+  type M = { at: string; a: string; b: string; day: string; time: string };
+  const pad = (n: number) => String(n).padStart(2, '0');
+  document.querySelectorAll<HTMLElement>('[data-nu]').forEach((el) => {
+    const raw = el.querySelector('[data-nu-data]')?.textContent;
+    const all: M[] = raw ? JSON.parse(raw) : [];
+    const cd = el.querySelector<HTMLElement>('[data-nu-cd]');
+    const live = el.querySelector<HTMLElement>('[data-nu-live]')!;
+    let target = el.dataset.target ? new Date(el.dataset.target).valueOf() : 0;
+
+    function pick() {
+      if (!all.length) return;
+      const now = Date.now();
+      // A match counts as on for 90 minutes after its start.
+      const on = all.some((m) => { const t = new Date(m.at).valueOf(); return now >= t && now < t + 90 * 60e3; });
+      live.hidden = !on;
+      const next = all.filter((m) => new Date(m.at).valueOf() > now);
+      const daySrc = on ? all.filter((m) => new Date(m.at).valueOf() + 90 * 60e3 > now) : next;
+      if (!daySrc.length) return;
+      const day = daySrc[0].day;
+      const games = daySrc.filter((m) => m.day === day);
+      el.querySelector('[data-nu-day]')!.textContent = day;
+      el.querySelector('[data-nu-label]')!.textContent = on ? 'Today' : 'Next matchday';
+      target = next[0] ? new Date(next[0].at).valueOf() : 0;
+      const sameDay = next[0] && next[0].day === day;
+      el.querySelector('[data-nu-cdl]')!.textContent = sameDay ? 'Next match in' : 'Next matchday in';
+      const box = el.querySelector('[data-nu-games]')!;
+      const old = [...box.querySelectorAll('.nu-game')];
+      if (old.length !== games.length || old.some((g, i) => !g.textContent?.includes(games[i].a))) {
+        box.innerHTML = games.map((m) => `<span class="nu-game"><span class="nu-t">${m.time}</span><span class="nu-team">${m.a}</span><i>vs</i><span class="nu-team">${m.b}</span></span>`).join('');
+      }
+    }
+    function tick() {
+      pick();
+      if (cd) {
+        const ms = target - Date.now();
+        if (ms <= 0) { cd.hidden = true; }
+        else {
+          cd.hidden = false;
+          const s = Math.floor(ms / 1000);
+          cd.querySelector('[data-u="d"]')!.textContent = pad(Math.floor(s / 86400));
+          cd.querySelector('[data-u="h"]')!.textContent = pad(Math.floor((s % 86400) / 3600));
+          cd.querySelector('[data-u="m"]')!.textContent = pad(Math.floor((s % 3600) / 60));
+        }
+      }
+      setTimeout(tick, 30000);
+    }
+    tick();
+  });
+</script>

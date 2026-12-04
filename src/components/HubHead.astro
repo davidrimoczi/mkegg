@@ -1,0 +1,30 @@
+---
+// Top of every league page: logo, name, dates and place, then the News / Overview / Schedule tabs.
+import type { League } from '../data/leagues';
+import { url } from '../lib/site';
+interface Props { league: League; tab: 'news' | 'overview' | 'schedule' }
+const { league, tab } = Astro.props;
+const GLOW: Record<string, string> = { lec: '0, 228, 191', lck: '120, 190, 255', lpl: '230, 40, 40', lcs: '80, 140, 255', 'first-stand': '255, 120, 30', msi: '212, 175, 55', worlds: '190, 200, 215' };
+const TZ = 'Europe/Budapest';
+const when = league.start
+  ? `${league.season ? `${league.season} · ` : ''}from ${league.start.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: TZ })}`
+  : 'Dates TBA';
+const sub = [when, league.venue ?? league.location].filter(Boolean).join(' · ');
+const tabs = [
+  { id: 'news', label: 'News', href: `/${league.slug}/` },
+  { id: 'overview', label: 'Overview', href: `/${league.slug}/overview/` },
+  { id: 'schedule', label: 'Schedule', href: `/${league.slug}/schedule/` },
+];
+---
+<header class="hh" style={`--league-rgb:${GLOW[league.slug] ?? '212, 175, 55'}`}>
+  <div class="hh-id">
+    <span class="hh-logo">{league.logo ? <img src={url(league.logo)} alt="" width="34" height="34" class={league.mono ? 'mono' : undefined} /> : <b>{league.badge}</b>}</span>
+    <div>
+      <h1>{league.edition ?? league.name} <span class="hh-year">2027</span></h1>
+      <p class="hh-sub">{sub}</p>
+    </div>
+  </div>
+  <nav class="hh-tabs" aria-label={`${league.name} sections`}>
+    {tabs.map((t) => <a href={url(t.href)} aria-current={t.id === tab ? 'page' : undefined}>{t.label}</a>)}
+  </nav>
+</header>
