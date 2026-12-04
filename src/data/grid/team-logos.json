@@ -1,0 +1,212 @@
+{
+  "G2 Esports": {
+    "file": "teams/g2.png",
+    "grid": "G2 Esports",
+    "gridId": "47380"
+  },
+  "Fnatic": {
+    "file": "teams/fnc.png",
+    "grid": "Fnatic",
+    "gridId": "47376"
+  },
+  "Karmine Corp": {
+    "file": "teams/kc.png",
+    "grid": "Karmine Corp",
+    "gridId": "53165"
+  },
+  "Movistar KOI": {
+    "file": "teams/mkoi.png",
+    "grid": "Movistar KOI",
+    "gridId": "47619"
+  },
+  "GIANTX": {
+    "file": "teams/gx.png",
+    "grid": "GIANTX",
+    "gridId": "53168"
+  },
+  "Team Vitality": {
+    "file": "teams/vit.png",
+    "grid": "Team Vitality",
+    "gridId": "47370"
+  },
+  "Team Heretics": {
+    "file": "teams/th.png",
+    "grid": "Team Heretics",
+    "gridId": "47435"
+  },
+  "SK Gaming": {
+    "file": "teams/sk.png",
+    "grid": "SK Gaming",
+    "gridId": "353"
+  },
+  "Natus Vincere": {
+    "file": "teams/navi.png",
+    "grid": "Natus Vincere",
+    "gridId": "55749"
+  },
+  "Shifters": {
+    "file": "teams/shft.png",
+    "grid": "Shifters",
+    "gridId": "52661"
+  },
+  "T1": {
+    "file": "teams/t1.png",
+    "grid": "T1",
+    "gridId": "47494"
+  },
+  "Gen.G": {
+    "file": "teams/gen.png",
+    "grid": "Gen.G Esports",
+    "gridId": "47558"
+  },
+  "Hanwha Life Esports": {
+    "file": "teams/hle.png",
+    "grid": "Hanwha Life Esports",
+    "gridId": "406"
+  },
+  "Dplus KIA": {
+    "file": "teams/dk.png",
+    "grid": "Dplus KIA",
+    "gridId": "48179"
+  },
+  "KT Rolster": {
+    "file": "teams/kt.png",
+    "grid": "KT Rolster",
+    "gridId": "407"
+  },
+  "Nongshim RedForce": {
+    "file": "teams/ns.png",
+    "grid": "Nongshim RedForce Challengers",
+    "gridId": "4065"
+  },
+  "BNK FEARX": {
+    "file": "teams/bfx.png",
+    "grid": "BNK FearX",
+    "gridId": "4035"
+  },
+  "DN SOOPers": {
+    "file": "teams/dns.png",
+    "grid": "DN SOOPers",
+    "gridId": "3483"
+  },
+  "Kiwoom DRX": {
+    "file": "teams/drx.png",
+    "grid": "KIWOOM DRX",
+    "gridId": "47961"
+  },
+  "HANJIN BRION": {
+    "file": "teams/bro.png",
+    "grid": "HANJIN BRION",
+    "gridId": "52817"
+  },
+  "Anyone's Legend": {
+    "file": "teams/al.png",
+    "grid": "Anyone's Legend",
+    "gridId": "20483"
+  },
+  "Bilibili Gaming": {
+    "file": "teams/blg.png",
+    "grid": "BILIBILI GAMING",
+    "gridId": "356"
+  },
+  "Edward Gaming": {
+    "file": "teams/edg.png",
+    "grid": "EDWARD GAMING",
+    "gridId": "47509"
+  },
+  "Invictus Gaming": {
+    "file": "teams/ig.png",
+    "grid": "Invictus Gaming",
+    "gridId": "47472"
+  },
+  "JD Gaming": {
+    "file": "teams/jdg.png",
+    "grid": "JD Gaming",
+    "gridId": "364"
+  },
+  "LGD Gaming": {
+    "file": "teams/lgd.png",
+    "grid": "LGD GAMING",
+    "gridId": "368"
+  },
+  "LNG Esports": {
+    "file": "teams/lng.png",
+    "grid": "LNG Esports",
+    "gridId": "366"
+  },
+  "Ninjas in Pyjamas": {
+    "file": "teams/nip.png",
+    "grid": "Shenzhen NINJAS IN PYJAMAS",
+    "gridId": "52905"
+  },
+  "Oh My God": {
+    "file": "teams/omg.png",
+    "grid": "Oh My God",
+    "gridId": "369"
+  },
+  "Team WE": {
+    "file": "teams/we.png",
+    "grid": "Team WE",
+    "gridId": "373"
+  },
+  "ThunderTalk Gaming": {
+    "file": "teams/tt.png",
+    "grid": "ThunderTalk Gaming",
+    "gridId": "1887"
+  },
+  "Top Esports": {
+    "file": "teams/tes.png",
+    "grid": "TOP ESPORTS",
+    "gridId": "375"
+  },
+  "Ultra Prime": {
+    "file": "teams/up.png",
+    "grid": "Ultra Prime",
+    "gridId": "3113"
+  },
+  "Weibo Gaming": {
+    "file": "teams/wbg.png",
+    "grid": "  Weibo Gaming",
+    "gridId": "3726"
+  },
+  "Cloud9": {
+    "file": "teams/c9.png",
+    "grid": "Cloud9 Challengers",
+    "gridId": "46189"
+  },
+  "Disguised": {
+    "file": "teams/dsg.png",
+    "grid": "Disguised",
+    "gridId": "52416"
+  },
+  "FlyQuest": {
+    "file": "teams/fly.png",
+    "grid": "FlyQuest",
+    "gridId": "340"
+  },
+  "LYON": {
+    "file": "teams/lyon.png",
+    "grid": "LYON",
+    "gridId": "54198"
+  },
+  "OpTic Gaming": {
+    "file": "teams/opt.png",
+    "grid": "OpTic Gaming",
+    "gridId": "52711"
+  },
+  "Sentinels": {
+    "file": "teams/sen.png",
+    "grid": "Sentinels",
+    "gridId": "56389"
+  },
+  "Shopify Rebellion": {
+    "file": "teams/sr.png",
+    "grid": "Shopify Rebellion",
+    "gridId": "53073"
+  },
+  "Team Liquid": {
+    "file": "teams/tl.png",
+    "grid": "Team Liquid",
+    "gridId": "53080"
+  }
+}
