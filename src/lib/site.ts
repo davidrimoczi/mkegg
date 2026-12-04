@@ -38,6 +38,8 @@ export const url = (path = '/') => {
 };
 
 export const IS_PREVIEW = import.meta.env.PUBLIC_PREVIEW === 'true';
+/** The public site's hostnames. Anything else (preprod, cms, workers.dev) is kept out of search engines. */
+export const isPublicHost = (host: string) => host === 'mkegg.com' || host === 'www.mkegg.com';
 
 export const LAUNCH = new Date('2027-01-03T23:00:00Z'); // 4 Jan 2027, 00:00 CET
 export const LEC_WINTER_START = new Date('2027-01-15T00:00:00+01:00');
