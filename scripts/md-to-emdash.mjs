@@ -56,7 +56,7 @@ function toPortableText(md) {
 const posts = [];
 const tags = new Map();
 for (const f of readdirSync(ARTICLES).filter((x) => x.endsWith('.md')).sort()) {
-  const raw = readFileSync(join(ARTICLES, f), 'utf8');
+  const raw = readFileSync(join(ARTICLES, f), 'utf8').replace(/\r\n/g, '\n'); // Windows line endings
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   const fm = parseYaml(m[1]) ?? {};
   const slug = basename(f, '.md');
