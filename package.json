@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
-    "deploy:production": "astro build && wrangler deploy --env production",
+    "deploy:production": "CLOUDFLARE_ENV=production astro build && wrangler deploy",
     "grid": "node scripts/grid-fetch.mjs"
   },
   "dependencies": {
