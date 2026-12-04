@@ -1,6 +1,6 @@
 ---
 // Schedule column of a league page: matches grouped by matchday, titled "LEC Winter · Week 1 Day 1"
-// (weeks counted from the first match; days numbered within each week). Times in CET.
+// (a new week starts after a day without matches; days numbered within each week). Times in CET.
 import type { League } from '../data/leagues';
 import { url } from '../lib/site';
 import { teamLogo } from '../lib/grid';
@@ -12,14 +12,14 @@ const dayKey = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { time
 const matches = [...league.schedule].sort((x, y) => x.at.localeCompare(y.at));
 const days = new Map<string, typeof matches>();
 for (const m of matches) days.set(dayKey(m.at), [...(days.get(dayKey(m.at)) ?? []), m]);
-// Week = Monday-based weeks since the first match; Day = order of the matchday within its week.
-const monday = (key: string) => { const d = new Date(`${key}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.valueOf(); };
-const first = matches[0] ? monday(dayKey(matches[0].at)) : 0;
-const perWeek = new Map<number, number>();
+// Week = a run of back-to-back matchdays (LEC weeks run Fri–Mon or Thu–Mon); a day or more
+// without matches starts the next week. Day = order of the matchday within its week.
+const dayNum = (key: string) => Math.round(new Date(`${key}T12:00:00Z`).valueOf() / 864e5);
+let week = 0, day = 0, prev = -Infinity;
 const groups = [...days].map(([key, games]) => {
-  const week = Math.round((monday(key) - first) / (7 * 864e5)) + 1;
-  const day = (perWeek.get(week) ?? 0) + 1;
-  perWeek.set(week, day);
+  const n = dayNum(key);
+  if (n - prev > 1) { week++; day = 0; }
+  day++; prev = n;
   const date = new Date(`${key}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
   return { title: `${name} · Week ${week} Day ${day}`, date, games };
 });
