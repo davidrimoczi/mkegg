@@ -21,16 +21,41 @@ const groups = [...days].map(([key, games]) => {
   if (n - prev > 1) { week++; day = 0; }
   day++; prev = n;
   const date = new Date(`${key}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-  return { title: `${name} · Week ${week} Day ${day}`, date, games };
+  return { week, title: `${name} · Week ${week} Day ${day}`, date, games };
 });
+// Weeks for the picker: "Week 1 · 15–18 Jan". The page opens on the week of the next matchday.
+const short = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: TZ });
+const weeks = [...new Set(groups.map((g) => g.week))].map((w) => {
+  const gs = groups.filter((g) => g.week === w);
+  const a = short(gs[0].games[0].at), b = short(gs[gs.length - 1].games[0].at);
+  const [ad, am] = a.split(' '), [bd, bm] = b.split(' ');
+  return { week: w, range: a === b ? a : am === bm ? `${ad}–${bd} ${bm}` : `${a} – ${b}`, end: gs[gs.length - 1].games.at(-1)!.at };
+});
+const current = weeks.find((w) => new Date(w.end).valueOf() + 3 * 3600e3 > Date.now())?.week ?? weeks.at(-1)?.week ?? 1;
 const time = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
 const logo = (custom: string | undefined, team: string) => (custom ? url(custom) : teamLogo(team));
 const startText = league.start?.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ });
 ---
 <section class="sch" aria-labelledby={`sch-h-${league.slug}`}>
   <h2 class="sr-only" id={`sch-h-${league.slug}`}>Schedule</h2>
+  {weeks.length > 1 && (
+    <div class="sch-pick" data-sch-pick>
+      <button type="button" class="sch-pick-btn" aria-haspopup="listbox" aria-expanded="false" data-sch-btn>
+        <span data-sch-label>Week {current}</span>
+        <span class="sch-pick-range" data-sch-range>{weeks.find((w) => w.week === current)?.range}</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="sch-pick-menu" role="listbox" aria-label="Choose a week" hidden data-sch-menu>
+        {weeks.map((w) => (
+          <li role="option" tabindex="-1" aria-selected={w.week === current ? 'true' : 'false'} data-week={w.week} data-range={w.range}>
+            <b>Week {w.week}</b><span>{w.range}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
   {groups.length ? groups.map((g) => (
-    <div class="sch-day">
+    <div class="sch-day" data-week={g.week} hidden={g.week !== current}>
       <div class="sch-head"><h3>{g.title}</h3><span>{g.date}</span></div>
       {g.games.map((m) => (
         <div class="sch-row">
@@ -51,3 +76,36 @@ const startText = league.start?.toLocaleDateString('en-GB', { weekday: 'long', d
   )}
   {groups.length > 0 && <p class="sch-tz">All times CET.</p>}
 </section>
+
+<script>
+  // Week picker: show one week of the schedule at a time.
+  document.querySelectorAll<HTMLElement>('[data-sch-pick]').forEach((pick) => {
+    const sch = pick.closest('.sch')!;
+    const btn = pick.querySelector<HTMLButtonElement>('[data-sch-btn]')!;
+    const menu = pick.querySelector<HTMLElement>('[data-sch-menu]')!;
+    const opts = [...menu.querySelectorAll<HTMLElement>('[role="option"]')];
+    const open = (on: boolean) => {
+      menu.hidden = !on; btn.setAttribute('aria-expanded', String(on));
+      if (on) (opts.find((o) => o.getAttribute('aria-selected') === 'true') ?? opts[0]).focus();
+    };
+    const choose = (o: HTMLElement) => {
+      const w = o.dataset.week!;
+      opts.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
+      pick.querySelector('[data-sch-label]')!.textContent = `Week ${w}`;
+      pick.querySelector('[data-sch-range]')!.textContent = o.dataset.range ?? '';
+      sch.querySelectorAll<HTMLElement>('.sch-day[data-week]').forEach((d) => (d.hidden = d.dataset.week !== w));
+      open(false); btn.focus();
+    };
+    btn.addEventListener('click', () => open(menu.hidden));
+    opts.forEach((o, i) => {
+      o.addEventListener('click', () => choose(o));
+      o.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(o); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(i + 1, opts.length - 1)].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(i - 1, 0)].focus(); }
+        else if (e.key === 'Escape') { open(false); btn.focus(); }
+      });
+    });
+    document.addEventListener('click', (e) => { if (!pick.contains(e.target as Node)) open(false); });
+  });
+</script>

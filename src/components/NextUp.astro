@@ -4,6 +4,7 @@
 // "Live now" while a match is on. Picks the matchday in the browser, so it stays right between builds.
 import type { League } from '../data/leagues';
 import { url } from '../lib/site';
+import { teamLogo } from '../lib/grid';
 interface Props { league: League; compact?: boolean }
 const { league, compact = false } = Astro.props;
 const TZ = 'Europe/Budapest';
@@ -18,8 +19,8 @@ const firstDay = upcoming[0] ? fmtDay(new Date(upcoming[0].at)) : null;
 const dayGames = firstDay ? upcoming.filter((m) => fmtDay(new Date(m.at)) === firstDay) : [];
 const target = upcoming[0]?.at ?? league.start?.toISOString() ?? '';
 const where = league.venue ?? league.location;
-const data = matches.map((m) => ({ ...m, day: fmtDay(new Date(m.at)), time: fmtTime(new Date(m.at)) }));
-const logo = (p?: string) => (p ? url(p) : null);
+const logoOf = (custom: string | undefined, team: string) => (custom ? url(custom) : teamLogo(team));
+const data = matches.map((m) => ({ ...m, day: fmtDay(new Date(m.at)), time: fmtTime(new Date(m.at)), aSrc: logoOf(m.aLogo, m.a), bSrc: logoOf(m.bLogo, m.b) }));
 ---
 <a class:list={['nu', { 'nu-compact': compact }]} href={url(`/${league.slug}/#tables`)} data-nu data-target={target}>
   <span class="nu-top">
@@ -39,7 +40,7 @@ const logo = (p?: string) => (p ? url(p) : null);
   ) : <span class="nu-note">Dates to be announced{league.location ? ` · ${league.location}` : ''}</span>}
   <span class="nu-games" data-nu-games>
     {dayGames.length ? dayGames.map((m) => (
-      <span class="nu-game"><span class="nu-t">{fmtTime(new Date(m.at))}</span><span class="nu-team">{logo(m.aLogo) && <img src={logo(m.aLogo)!} alt="" width="18" height="18" />}{m.a}</span><i>vs</i><span class="nu-team">{logo(m.bLogo) && <img src={logo(m.bLogo)!} alt="" width="18" height="18" />}{m.b}</span></span>
+      <span class="nu-game"><span class="nu-t">{fmtTime(new Date(m.at))}</span><span class="nu-team">{m.a}{logoOf(m.aLogo, m.a) && <img src={logoOf(m.aLogo, m.a)!} alt="" width="18" height="18" />}</span><i>vs</i><span class="nu-team">{logoOf(m.bLogo, m.b) && <img src={logoOf(m.bLogo, m.b)!} alt="" width="18" height="18" />}{m.b}</span></span>
     )) : (
       <span class="nu-info">
         {league.start && <span><span>Starts</span><b>{league.start.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ })}</b></span>}
@@ -55,7 +56,8 @@ const logo = (p?: string) => (p ? url(p) : null);
 </a>
 
 <script>
-  type M = { at: string; a: string; b: string; day: string; time: string };
+  type M = { at: string; a: string; b: string; day: string; time: string; aSrc: string | null; bSrc: string | null };
+  const img = (src: string | null) => (src ? `<img src="${src}" alt="" width="18" height="18" />` : '');
   const pad = (n: number) => String(n).padStart(2, '0');
   document.querySelectorAll<HTMLElement>('[data-nu]').forEach((el) => {
     const raw = el.querySelector('[data-nu-data]')?.textContent;
@@ -83,7 +85,7 @@ const logo = (p?: string) => (p ? url(p) : null);
       const box = el.querySelector('[data-nu-games]')!;
       const old = [...box.querySelectorAll('.nu-game')];
       if (old.length !== games.length || old.some((g, i) => !g.textContent?.includes(games[i].a))) {
-        box.innerHTML = games.map((m) => `<span class="nu-game"><span class="nu-t">${m.time}</span><span class="nu-team">${m.a}</span><i>vs</i><span class="nu-team">${m.b}</span></span>`).join('');
+        box.innerHTML = games.map((m) => `<span class="nu-game"><span class="nu-t">${m.time}</span><span class="nu-team">${m.a}${img(m.aSrc)}</span><i>vs</i><span class="nu-team">${img(m.bSrc)}${m.b}</span></span>`).join('');
       }
     }
     function tick() {

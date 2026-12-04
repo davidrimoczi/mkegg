@@ -981,7 +981,7 @@ main { overflow-x: clip; }
 .sch-empty .st-note { border-top: 0; }
 .st-logo { width: 26px; height: 26px; object-fit: contain; flex: none; }
 /* Team logos are made for dark backgrounds: in light mode they sit on a small dark tile */
-[data-theme='light'] .st-logo, [data-theme='light'] .sch-team img { padding: 3px; border-radius: 6px; background: #1a1a1a; box-sizing: border-box; }
+[data-theme='light'] .st-logo, [data-theme='light'] .sch-team img, [data-theme='light'] .nu-team img { padding: 3px; border-radius: 6px; background: #1a1a1a; box-sizing: border-box; }
 [data-theme='light'] .st-logo { width: 28px; height: 28px; }
 [data-theme='light'] .sch-team img { width: 24px; height: 24px; }
 
@@ -992,3 +992,22 @@ main { overflow-x: clip; }
 .hh-tabs.ink-ready .hh-ink { transition: transform .35s cubic-bezier(.2, .7, .2, 1), width .35s cubic-bezier(.2, .7, .2, 1); }
 .hh-tabs a { transition: color .25s; }
 @media (prefers-reduced-motion: reduce) { .hh-tabs.ink-ready .hh-ink { transition: none; } }
+
+/* Schedule week picker */
+.sch-pick { position: relative; align-self: flex-start; z-index: 5; }
+.sch-pick-btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); color: var(--ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.sch-pick-btn:hover, .sch-pick-btn[aria-expanded='true'] { border-color: var(--gold); background-color: rgba(212, 175, 55, .12); }
+.sch-pick-btn svg { color: var(--ink-muted); transition: transform .15s; }
+.sch-pick-btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+.sch-pick-range { font-weight: 600; color: var(--ink-muted); }
+.sch-pick-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); box-shadow: 0 12px 32px rgba(0, 0, 0, .35); }
+.sch-pick-menu li { display: flex; justify-content: space-between; gap: 18px; padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.sch-pick-menu li span { color: var(--ink-muted); }
+.sch-pick-menu li:hover, .sch-pick-menu li:focus-visible { background: rgba(212, 175, 55, .12); outline: none; }
+.sch-pick-menu li[aria-selected='true'] b { color: var(--accent-text); }
+.sch-day[hidden] { display: none; }
+
+/* Matchups: "vs" sits exactly in the middle (an empty column mirrors the time column) */
+.nu-game { grid-template-columns: 52px minmax(0, 1fr) 28px minmax(0, 1fr) 52px; }
+.nu-game i { text-align: center; }
+.sch-row { grid-template-columns: 60px minmax(0, 1fr) 28px minmax(0, 1fr) 60px; }
