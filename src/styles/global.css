@@ -16,10 +16,11 @@
 
 /* Dark is the brand default */
 :root, [data-theme='dark'] {
-  --surface: var(--obsidian); --surface-raised: #181611; --surface-sunk: #111;
-  --ink: var(--bone); --ink-body: #c4bfb5; --ink-muted: #a8a398; --ink-faint: #817c72;
+  /* Page background: a touch lighter than Obsidian, same warm-neutral family */
+  --surface: #141414; --surface-raised: #1e1c17; --surface-sunk: #191919;
+  --ink: var(--bone); --ink-body: #c4bfb5; --ink-muted: #aaa59a; --ink-faint: #8a857b;
   --accent-text: var(--gold); --line: rgba(245, 241, 230, .16); --line-gold: rgba(212, 175, 55, .35);
-  --ph: #1a1813; --ph-line: rgba(212, 175, 55, .07);
+  --ph: #221f19; --ph-line: rgba(212, 175, 55, .07);
   color-scheme: dark;
 }
 [data-theme='light'] {
