@@ -1,8 +1,8 @@
 ---
-// Top of every league page: logo, name, dates and place, then the News / Overview / Schedule tabs.
+// Top of every league page: logo, name, dates and place, then the News / Standings / Schedule tabs.
 import type { League } from '../data/leagues';
 import { url } from '../lib/site';
-interface Props { league: League; tab: 'news' | 'overview' | 'schedule' }
+interface Props { league: League; tab: 'news' | 'standings' | 'schedule' }
 const { league, tab } = Astro.props;
 const GLOW: Record<string, string> = { lec: '0, 228, 191', lck: '120, 190, 255', lpl: '230, 40, 40', lcs: '80, 140, 255', 'first-stand': '255, 120, 30', msi: '212, 175, 55', worlds: '190, 200, 215' };
 const TZ = 'Europe/Budapest';
@@ -12,7 +12,7 @@ const when = league.start
 const sub = [when, league.venue ?? league.location].filter(Boolean).join(' · ');
 const tabs = [
   { id: 'news', label: 'News', href: `/${league.slug}/` },
-  { id: 'overview', label: 'Overview', href: `/${league.slug}/overview/` },
+  { id: 'standings', label: 'Standings', href: `/${league.slug}/standings/` },
   { id: 'schedule', label: 'Schedule', href: `/${league.slug}/schedule/` },
 ];
 ---
