@@ -1,5 +1,5 @@
 ---
-// The league row under the header: one pill per competition (logo + name).
+// The league row under the header: "All leagues" (home), then one pill per competition (logo + name).
 import { LEAGUES } from '../data/leagues';
 import { url } from '../lib/site';
 interface Props { current?: string }
@@ -8,6 +8,7 @@ const { current } = Astro.props;
 <nav class="league-bar" aria-label="Leagues">
   <div class="wrap">
     <ul>
+      <li><a class="lb-all" href={url('/')} aria-current={current === 'all' ? 'page' : undefined}>All leagues</a></li>
       {LEAGUES.map((l) => (
         <li>
           <a href={url(`/${l.slug}/`)} aria-current={current === l.slug ? 'page' : undefined}>

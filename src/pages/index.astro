@@ -13,8 +13,8 @@ const lead = all.find((a) => a.data.featured) ?? all[0];
 const used = new Set(lead ? [lead.id] : []);
 const take = (list: typeof all, n: number) => { const out = list.filter((a) => !used.has(a.id)).slice(0, n); out.forEach((a) => used.add(a.id)); return out; };
 const latest = take(all, 4);
-const news = take(all.filter((a) => a.data.kind === 'News'), 4);
-const interviews = take(all.filter((a) => a.data.kind === 'Interview'), 4);
+const news = take(all.filter((a) => a.data.kind === 'News'), 3);
+const interviews = take(all.filter((a) => a.data.kind === 'Interview'), 2);
 const [longRead] = take(all.filter((a) => ['Feature', 'Analysis', 'Opinion'].includes(a.data.kind)), 1);
 const more = all.filter((a) => !used.has(a.id));
 const lec = LEAGUES.find((l) => l.slug === 'lec');
@@ -41,10 +41,11 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
             <span class="lead-tags">
               {lead.data.featured && <span class="feat-tag">Featured</span>}
               <StoryLabel label={lead.data.label} kind={lead.data.kind} />
+              <span class="lead-meta">{lead.data.league} · {lead.data.kind} · <When date={lead.data.date} />{lead.data.readTime ? ` · ${lead.data.readTime} min read` : ''}</span>
             </span>
             <h1 class={lead.data.title.length > 70 ? 'long' : undefined}><span class="uline">{lead.data.title}</span></h1>
             <span class="standfirst">{lead.data.standfirst}</span>
-            <span class="lead-meta"><span>{lead.data.league} · {lead.data.kind} · <When date={lead.data.date} />{lead.data.readTime ? ` · ${lead.data.readTime} min read` : ''}</span><span class="go">Read the story →</span></span>
+            <span class="lead-by">By {lead.data.author}</span>
           </span>
         </a>
       ) : (
@@ -55,11 +56,11 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
         </div>
       )}
       <aside class="latest" aria-labelledby="latest-h">
-        <h2 id="latest-h" class="eyebrow">Latest</h2>
+        <div class="latest-head"><h2 id="latest-h" class="eyebrow">Latest</h2>{latest[0] && <span class="upd">Updated <When date={latest[0].data.date} /></span>}</div>
         {latest.length ? latest.map((a) => (
           <a href={articleUrl(a)}>
-            <span class="t">{a.data.title}</span>
             <Kicker a={a} league={false} />
+            <span class="t">{a.data.title}</span>
           </a>
         )) : <p class="when">More stories soon.</p>}
         {more.length > 0 && <a class="see-all more-latest" href="#explore">See all stories <span aria-hidden="true">↓</span></a>}
@@ -86,11 +87,16 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
           <div><h2 id="news-h">News</h2><p class="sec-intro">The latest from the LEC and beyond, as it happens.</p></div>
           <a class="see-all" href={url('/news/')}>All news<svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>
         </div>
-        <div class="compact">
+        <div class="ncards">
           {news.map((a) => (
-            <a href={articleUrl(a)}>
-              <Picture src={a.data.image} focus={a.data.imageFocus} alt="" ratio="3 / 2" sizes="(max-width: 600px) 100vw, 300px" />
-              <span><Kicker a={a} kind={false} /><span class="t">{a.data.title}</span><span class="d">{a.data.standfirst}</span></span>
+            <a class="ncard" href={articleUrl(a)}>
+              <Picture src={a.data.image} focus={a.data.imageFocus} alt="" ratio="16 / 9" sizes="(max-width: 700px) 100vw, 420px" />
+              <span class="nc-body">
+                <Kicker a={a} kind={false} />
+                <span class="t">{a.data.title}</span>
+                <span class="d">{a.data.standfirst}</span>
+                <span class="nc-foot"><span>By {a.data.author}</span>{a.data.readTime && <span>{a.data.readTime} min read</span>}</span>
+              </span>
             </a>
           ))}
         </div>
@@ -103,12 +109,16 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
           <div><h2 id="int-h">Interviews</h2><p class="sec-intro">Players, coaches and creators, in their own words.</p></div>
           <a class="see-all" href={url('/interviews/')}>All interviews<svg class="arr" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>
         </div>
-        <div class="cards cards-4">
+        <div class="icards">
           {interviews.map((a) => (
-            <a class="card" href={articleUrl(a)}>
-              <Picture src={a.data.image} focus={a.data.imageFocus} alt="" ratio="4 / 5" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px" />
-              <Kicker a={a} />
-              <span class="t">{a.data.title}</span>
+            <a class="icard" href={articleUrl(a)}>
+              <Picture src={a.data.image} focus={a.data.imageFocus} alt="" ratio="4 / 5" sizes="(max-width: 700px) 100vw, 260px" />
+              <span class="ic-body">
+                <Kicker a={a} kind={false} />
+                <span class="t">{a.data.title}</span>
+                <span class="d">{a.data.standfirst}</span>
+                <span class="nc-foot"><span>Interview{a.data.readTime ? ` · ${a.data.readTime} min read` : ''}</span><span class="go" aria-hidden="true">→</span></span>
+              </span>
             </a>
           ))}
         </div>
