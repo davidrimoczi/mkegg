@@ -45,7 +45,6 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
             </span>
             <h1 class={lead.data.title.length > 70 ? 'long' : undefined}><span class="uline">{lead.data.title}</span></h1>
             <span class="standfirst">{lead.data.standfirst}</span>
-            <span class="lead-by">By {lead.data.author}</span>
           </span>
         </a>
       ) : (
