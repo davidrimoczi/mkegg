@@ -12,7 +12,7 @@ const lead = all.find((a) => a.data.featured) ?? all[0];
 // Each story appears once on the homepage: lead, then Latest, then the sections below take what's left.
 const used = new Set(lead ? [lead.id] : []);
 const take = (list: typeof all, n: number) => { const out = list.filter((a) => !used.has(a.id)).slice(0, n); out.forEach((a) => used.add(a.id)); return out; };
-const latest = take(all, 4);
+const latest = take(all, 5);
 const news = take(all.filter((a) => a.data.kind === 'News'), 3);
 const interviews = take(all.filter((a) => a.data.kind === 'Interview'), 2);
 const [longRead] = take(all.filter((a) => ['Feature', 'Analysis', 'Opinion'].includes(a.data.kind)), 1);
@@ -62,7 +62,6 @@ const group = (k: string) => (k === 'News' ? 'news' : k === 'Interview' ? 'inter
             <span class="t">{a.data.title}</span>
           </a>
         )) : <p class="when">More stories soon.</p>}
-        {more.length > 0 && <a class="see-all more-latest" href="#explore">See all stories <span aria-hidden="true">↓</span></a>}
       </aside>
     </section>
 
