@@ -782,7 +782,6 @@ main { overflow-x: clip; }
 .league-bar ul { padding: 10px 0; gap: 8px; }
 .league-bar a { height: 32px; gap: 7px; padding: 0 13px 0 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .league-bar a:hover { border-color: var(--gold); color: var(--accent-text); background: rgba(212, 175, 55, .08); }
-.league-bar a.lb-all { padding: 0 14px; }
 .league-bar img { width: 16px; height: 16px; }
 .league-bar a[aria-current='page'], .league-bar a[aria-current='page']:hover { border-color: var(--gold); background: var(--gold); color: #0b0b0b; }
 @media (max-width: 760px) { .league-bar a { height: 36px; } }
