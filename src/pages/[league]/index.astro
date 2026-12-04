@@ -120,6 +120,9 @@ const others = stories.length < 3 ? everything.filter((a) => a.data.league !== l
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
       }
+      // Slide the gold underline to the chosen tab.
+      const ink = list.querySelector<HTMLElement>('[data-hub-ink]');
+      if (ink) { ink.style.width = `${tab.offsetWidth - 28}px`; ink.style.transform = `translateX(${tab.offsetLeft + 14}px)`; }
       dispatchEvent(new Event('resize')); // redraw bracket lines in a newly shown panel
       if (push) history.replaceState(null, '', tab.getAttribute('aria-controls') === 'news' ? location.pathname : `#${tab.getAttribute('aria-controls')}`);
     };
@@ -135,6 +138,8 @@ const others = stories.length < 3 ? everything.filter((a) => a.data.league !== l
     });
     const fromHash = () => show(location.hash.replace('#', '') || 'news');
     fromHash();
+    requestAnimationFrame(() => list.classList.add('ink-ready')); // no slide on first paint
+    document.fonts?.ready.then(fromHash);
     addEventListener('hashchange', fromHash);
   }
 </script>

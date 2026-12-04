@@ -984,3 +984,11 @@ main { overflow-x: clip; }
 [data-theme='light'] .st-logo, [data-theme='light'] .sch-team img { padding: 3px; border-radius: 6px; background: #1a1a1a; box-sizing: border-box; }
 [data-theme='light'] .st-logo { width: 28px; height: 28px; }
 [data-theme='light'] .sch-team img { width: 24px; height: 24px; }
+
+/* League tabs: one gold underline that slides between tabs */
+.hh-tabs { position: relative; }
+.hh-tabs a[aria-selected='true']::after { content: none; }
+.hh-ink { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; border-radius: 2px; background: var(--accent-text); pointer-events: none; }
+.hh-tabs.ink-ready .hh-ink { transition: transform .35s cubic-bezier(.2, .7, .2, 1), width .35s cubic-bezier(.2, .7, .2, 1); }
+.hh-tabs a { transition: color .25s; }
+@media (prefers-reduced-motion: reduce) { .hh-tabs.ink-ready .hh-ink { transition: none; } }

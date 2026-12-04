@@ -26,5 +26,6 @@ const tabs = [
   </div>
   <div class="hh-tabs" role="tablist" aria-label={`${league.name} sections`} data-hub-tabs>
     {tabs.map((t, i) => <a href={`#${t.id}`} role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</a>)}
+    <span class="hh-ink" aria-hidden="true" data-hub-ink></span>
   </div>
 </header>
