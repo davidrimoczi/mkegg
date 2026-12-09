@@ -60,6 +60,6 @@ M/KE (pronounced "Mike") is an independent, English-language esports media brand
 - December: move hosting to Cloudflare Pages (test on a pages.dev copy first) and make both repos private. Pages CMS stays the editor.
 - December: standings for LEC, LCK, LPL and LCS from GRID Open Access (Riot's official data; key in the `GRID_API_KEY` repo secret, never in code). No live scores. Scheduled GitHub Action; keep last good data on failure; manual edits win. The lolesports feed fills in the schedule.
 - After launch: team pages and player profiles from GRID (photos and bios from the editor).
-- Launch switch (16 December): merge `site-v2` into `mkegg` `main` with the real articles and photos from the preview, point mkegg.com at the new site, delete the [bracketed] sample drafts.
+- Launch switch (16 December): point mkegg.com and www at the `mkegg` Worker (website records only, never the email ones), keep `email-logo.png` at the site root, submit the sitemap in Search Console. Real articles are written straight into production (cms.mkegg.com); the samples live only on preprod.
 
 Business strategy, the decisions log and the backlog live outside these repos (claude.ai Project "M/KE" and the Notion "M/KE HQ").
