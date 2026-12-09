@@ -254,7 +254,7 @@ footer a:hover{color:var(--gold)}
     <div class="rule"></div>
     <div class="subline rise" style="--d:2.3s">The next chapter starts here.</div>
     <div class="countdown rise" style="--d:2.4s" id="countdown" role="timer" aria-live="off">
-      <div class="cd-label"><span class="live-dot"></span><span>Launching <b>04.01.2027</b></span></div>
+      <div class="cd-label"><span class="live-dot"></span><span>Launching <b>16.12.2026</b></span></div>
       <div class="cd-units">
         <div class="cd-unit"><span class="cd-num" data-u="d">--</span><span class="cd-cap">Days</span></div>
         <i aria-hidden="true">/</i>
@@ -316,10 +316,10 @@ footer a:hover{color:var(--gold)}
     });
   }
 
-  /* Launch countdown: Monday 4 January 2027, 00:00 Budapest time (CET, UTC+1) */
+  /* Launch countdown: Wednesday 16 December 2026, 00:00 Budapest time (CET, UTC+1) */
   var cd=document.getElementById('countdown');
   if(cd){
-    var target=Date.UTC(2027,0,3,23,0,0);
+    var target=Date.UTC(2026,11,15,23,0,0);
     var els={};cd.querySelectorAll('[data-u]').forEach(function(n){els[n.getAttribute('data-u')]=n});
     var pad=function(n){return n<10?'0'+n:''+n};
     var tick=function(){
