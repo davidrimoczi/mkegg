@@ -27,7 +27,9 @@ const nav = [
   { href: '/interviews/', label: 'Interviews', key: 'interviews' },
 ];
 // Only mkegg.com itself may be indexed; preprod and cms stay out of search engines.
-const noindex = IS_PREVIEW || !isPublicHost(Astro.url.hostname);
+// X's card bot gets no noindex tag, in case it skips cards for noindexed pages; robots.txt still keeps search engines out.
+const isCardBot = /Twitterbot/i.test(Astro.request.headers.get('user-agent') ?? '');
+const noindex = (IS_PREVIEW || !isPublicHost(Astro.url.hostname)) && !isCardBot;
 const showPreviewFlag = IS_PREVIEW || Astro.url.hostname.startsWith('preprod.');
 ---
 <!doctype html>
