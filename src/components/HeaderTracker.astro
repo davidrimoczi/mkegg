@@ -1,0 +1,170 @@
+---
+// "Next up" tracker in the header (left on desktop, a strip under the header on phones).
+// Follows one regional league (LEC by default). The arrow opens a list of LEC, LCK, LPL and LCS;
+// the pick is remembered in the browser. Shows a countdown, then "Today", then a red "Live"
+// for 90 minutes after a match starts. Everything is worked out in the browser, so it stays
+// right between deploys; the server renders the LEC state as a starting point.
+import { LEAGUES } from '../data/leagues';
+import { url } from '../lib/site';
+import { teamLogo } from '../lib/grid';
+
+const TZ = 'Europe/Budapest';
+const logoOf = (custom: string | undefined, team: string) => (custom ? url(custom) : teamLogo(team));
+const data = ['lec', 'lck', 'lpl', 'lcs']
+  .map((slug) => LEAGUES.find((l) => l.slug === slug))
+  .filter((l): l is NonNullable<typeof l> => !!l)
+  .map((l) => ({
+    slug: l.slug,
+    name: l.name,
+    logo: url(l.logo!),
+    mono: !!l.mono,
+    href: url(`/${l.slug}/#tables`),
+    start: l.start ? l.start.toISOString() : null,
+    matches: [...l.schedule]
+      .sort((x, y) => x.at.localeCompare(y.at))
+      .map((m) => ({ at: m.at, a: m.a, b: m.b, aSrc: logoOf(m.aLogo, m.a), bSrc: logoOf(m.bLogo, m.b) })),
+  }));
+
+// First paint (the browser takes over straight away): LEC's next match, if any.
+const lec = data[0];
+const now = Date.now();
+const next = lec.matches.find((m) => new Date(m.at).valueOf() + 90 * 60e3 > now);
+const fmt = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
+---
+<div class="trk-wrap" data-trk data-tz={TZ}>
+  <div class="trk-box">
+    <a class="trk" href={lec.href} data-trk-link>
+      <span class="trk-tile"><img src={lec.logo} alt="" width="22" height="22" class={lec.mono ? 'mono' : undefined} data-trk-logo /></span>
+      <span class="trk-info">
+        <span class="trk-eye" data-trk-eye><span class="trk-dot" aria-hidden="true"></span><span data-trk-eyetext>Next up · {lec.name}</span></span>
+        <span class="trk-match" data-trk-match>
+          {next ? (
+            <>
+              <span>{next.a}</span>{next.aSrc && <img src={next.aSrc} alt="" width="18" height="18" />}
+              <i>vs</i>
+              {next.bSrc && <img src={next.bSrc} alt="" width="18" height="18" />}<span>{next.b}</span>
+            </>
+          ) : 'Schedule TBA'}
+        </span>
+      </span>
+      <span class="trk-when" data-trk-when hidden={!next}>
+        <span class="trk-wl" data-trk-wl>Starts</span>
+        <span class="trk-wv" data-trk-wv>{next ? fmt(next.at) : ''}</span>
+      </span>
+    </a>
+    <button class="trk-chev" type="button" aria-label="Choose a league" aria-haspopup="listbox" aria-expanded="false" aria-controls="trk-list" data-trk-chev>
+      <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+  <div class="trk-list" id="trk-list" role="listbox" aria-label="Next up in each league" hidden data-trk-list>
+    <span class="trk-list-h" aria-hidden="true">Next up in</span>
+    {data.map((l) => (
+      <button class="trk-opt" type="button" role="option" aria-selected={l.slug === 'lec' ? 'true' : 'false'} data-slug={l.slug}>
+        <span class="trk-tile"><img src={l.logo} alt="" width="20" height="20" class={l.mono ? 'mono' : undefined} /></span>
+        <span class="trk-opt-t"><b>{l.name}</b><span data-sub>{l.matches.length ? '' : '2027 schedule not out yet'}</span></span>
+        <svg class="trk-tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7" /></svg>
+      </button>
+    ))}
+  </div>
+  <script type="application/json" data-trk-data set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+  type M = { at: string; a: string; b: string; aSrc: string | null; bSrc: string | null };
+  type L = { slug: string; name: string; logo: string; mono: boolean; href: string; start: string | null; matches: M[] };
+  const KEY = 'mke-tracker';
+  const LIVE_MS = 90 * 60e3;
+
+  document.querySelectorAll<HTMLElement>('[data-trk]').forEach((el) => {
+    const tz = el.dataset.tz || 'Europe/Budapest';
+    const leagues: L[] = JSON.parse(el.querySelector('[data-trk-data]')!.textContent || '[]');
+    const $ = <T extends Element = HTMLElement>(s: string) => el.querySelector(s) as T;
+    const link = $<HTMLAnchorElement>('[data-trk-link]');
+    const chev = $<HTMLButtonElement>('[data-trk-chev]');
+    const list = $('[data-trk-list]');
+    const opts = [...el.querySelectorAll<HTMLButtonElement>('.trk-opt')];
+    let sel = 'lec';
+    try { const s = localStorage.getItem(KEY); if (s && leagues.some((l) => l.slug === s)) sel = s; } catch (e) { /* storage blocked */ }
+
+    const dayKey = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: tz });
+    const time = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz });
+    const dayShort = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz });
+    const left = (ms: number) => {
+      const m = Math.max(1, Math.floor(ms / 6e4)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+      return d > 0 ? `${d}d ${h}h` : h > 0 ? `${h}h ${m % 60}m` : `${m}m`;
+    };
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const img = (src: string | null) => (src ? `<img src="${esc(src)}" alt="" width="18" height="18">` : '');
+
+    // The match to show: one that is live, else the next one to start.
+    function current(l: L, now: number) {
+      const live = l.matches.find((m) => { const t = new Date(m.at).valueOf(); return now >= t && now < t + LIVE_MS; });
+      if (live) return { m: live, state: 'live' as const };
+      const next = l.matches.find((m) => new Date(m.at).valueOf() > now);
+      if (!next) return null;
+      return { m: next, state: dayKey(new Date(next.at)) === dayKey(new Date(now)) ? ('today' as const) : ('next' as const) };
+    }
+
+    function render() {
+      const now = Date.now();
+      const l = leagues.find((x) => x.slug === sel) ?? leagues[0];
+      const c = current(l, now);
+      link.href = l.href;
+      const logo = $<HTMLImageElement>('[data-trk-logo]');
+      logo.src = l.logo; logo.classList.toggle('mono', l.mono);
+      el.classList.toggle('is-live', c?.state === 'live');
+      const eye = c?.state === 'live' ? 'Live' : c?.state === 'today' ? 'Today' : 'Next up';
+      $('[data-trk-eyetext]').textContent = `${eye} · ${l.name}`;
+      const when = $('[data-trk-when]');
+      if (c) {
+        const d = new Date(c.m.at);
+        $('[data-trk-match]').innerHTML = `<span>${esc(c.m.a)}</span>${img(c.m.aSrc)}<i>vs</i>${img(c.m.bSrc)}<span>${esc(c.m.b)}</span>`;
+        when.hidden = false;
+        $('[data-trk-wl]').textContent = c.state === 'live' ? 'Started' : c.state === 'today' ? 'Starts' : 'In';
+        $('[data-trk-wv]').textContent = c.state === 'next' ? left(d.valueOf() - now) : time(d);
+        link.setAttribute('aria-label', `${eye} in the ${l.name}: ${c.m.a} vs ${c.m.b}, ${c.state === 'next' ? `${dayShort(d)} at ${time(d)}` : c.state === 'today' ? `today at ${time(d)}` : `live now, started ${time(d)}`}. Open the schedule`);
+      } else {
+        const st = l.start ? new Date(l.start) : null;
+        const upcoming = st && st.valueOf() > now;
+        $('[data-trk-match]').textContent = upcoming ? `Starts ${dayShort(st!)}` : 'Schedule TBA';
+        when.hidden = true;
+        link.setAttribute('aria-label', `${l.name}: ${upcoming ? `starts ${dayShort(st!)}` : '2027 schedule not out yet'}. Open the league page`);
+      }
+      // The list: each league's next match, or why there isn't one.
+      opts.forEach((o) => {
+        const ol = leagues.find((x) => x.slug === o.dataset.slug)!;
+        const oc = current(ol, now);
+        const st = ol.start ? new Date(ol.start) : null;
+        o.querySelector('[data-sub]')!.textContent = oc
+          ? `${oc.m.a} vs ${oc.m.b} · ${oc.state === 'live' ? 'Live now' : oc.state === 'today' ? `Today, ${time(new Date(oc.m.at))}` : `${dayShort(new Date(oc.m.at))}, ${time(new Date(oc.m.at))}`}`
+          : st && st.valueOf() > now ? `Starts ${dayShort(st)}` : '2027 schedule not out yet';
+        o.setAttribute('aria-selected', String(o.dataset.slug === sel));
+      });
+    }
+
+    const open = (on: boolean, focus = true) => {
+      list.hidden = !on;
+      chev.setAttribute('aria-expanded', String(on));
+      el.classList.toggle('open', on);
+      if (on && focus) (opts.find((o) => o.dataset.slug === sel) ?? opts[0]).focus();
+    };
+    chev.addEventListener('click', () => open(list.hidden));
+    opts.forEach((o, i) => {
+      o.addEventListener('click', () => {
+        sel = o.dataset.slug!;
+        try { localStorage.setItem(KEY, sel); } catch (e) { /* storage blocked */ }
+        render(); open(false); chev.focus();
+      });
+      o.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(i + 1, opts.length - 1)].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(i - 1, 0)].focus(); }
+        else if (e.key === 'Escape') { open(false); chev.focus(); }
+      });
+    });
+    document.addEventListener('click', (e) => { if (!el.contains(e.target as Node)) open(false, false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { open(false); chev.focus(); } });
+
+    render();
+    setInterval(render, 30e3);
+  });
+</script>

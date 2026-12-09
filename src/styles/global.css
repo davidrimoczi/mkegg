@@ -1011,3 +1011,85 @@ main { overflow-x: clip; }
 .nu-game { grid-template-columns: 52px minmax(0, 1fr) 28px minmax(0, 1fr) 52px; }
 .nu-game i { text-align: center; }
 .sch-row { grid-template-columns: 60px minmax(0, 1fr) 28px minmax(0, 1fr) 60px; }
+
+/* ── Header: Next up tracker (left), wordmark (centre), search · theme · menu (right) ── */
+.site-header .wrap { grid-template-areas: "trk logo tools"; }
+.trk-wrap { grid-area: trk; justify-self: start; position: relative; }
+.trk-box { display: inline-flex; align-items: stretch; height: 52px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color .2s; }
+.trk-wrap.open .trk-box { border-color: var(--gold); }
+.trk { display: inline-flex; align-items: center; gap: 12px; padding: 0 12px 0 7px; color: var(--ink); white-space: nowrap; transition: background-color .2s; }
+.trk:hover, .trk-chev:hover { background-color: rgba(212, 175, 55, .12); color: var(--ink); }
+.trk-tile { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--surface-raised); }
+.trk-tile img { width: 22px; height: 22px; object-fit: contain; }
+[data-theme='light'] .trk-tile { background: #1a1a1a; }
+.trk-info { display: flex; flex-direction: column; gap: 3px; }
+.trk-eye { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text); }
+.trk-dot { display: none; width: 6px; height: 6px; border-radius: 999px; background: var(--live); }
+.trk-wrap.is-live .trk-eye { color: var(--live); }
+.trk-wrap.is-live .trk-dot { display: inline-block; }
+.trk-match { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; }
+.trk-match img { width: 18px; height: 18px; object-fit: contain; }
+[data-theme='light'] .trk-match img { padding: 2px; border-radius: 5px; background: #1a1a1a; box-sizing: border-box; width: 20px; height: 20px; }
+.trk-match i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink-faint); }
+.trk-when { display: flex; flex-direction: column; gap: 3px; padding-left: 12px; border-left: 1px solid var(--line); align-self: center; }
+.trk-when[hidden] { display: none; }
+.trk-wl { font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+.trk-wv { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.trk-chev { width: 40px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid var(--line); background: none; color: var(--ink-muted); cursor: pointer; transition: background-color .2s, color .2s; }
+.trk-chev svg { transition: transform .15s; }
+.trk-wrap.open .trk-chev { color: var(--accent-text); background-color: rgba(212, 175, 55, .12); }
+.trk-wrap.open .trk-chev svg { transform: rotate(180deg); }
+.trk-list { position: absolute; top: calc(100% + 8px); left: 0; z-index: 70; width: 340px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 2px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 48px rgba(0, 0, 0, .45); }
+.trk-list[hidden] { display: none; }
+.trk-list-h, .sm-h { padding: 10px 10px 6px; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+.trk-opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.trk-opt:hover, .trk-opt:focus-visible { background: rgba(212, 175, 55, .12); outline: none; }
+.trk-opt[aria-selected='true'] { background: rgba(212, 175, 55, .10); }
+.trk-opt .trk-tile { width: 32px; height: 32px; background: var(--surface); }
+[data-theme='light'] .trk-opt .trk-tile { background: #1a1a1a; }
+.trk-opt .trk-tile img { width: 20px; height: 20px; }
+.trk-opt-t { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.trk-opt-t b { font-size: 15px; font-weight: 800; }
+.trk-opt-t span { font-size: 13px; color: var(--ink-muted); }
+.trk-tick { color: var(--accent-text); visibility: hidden; }
+.trk-opt[aria-selected='true'] .trk-tick { visibility: visible; }
+/* League logos that are white-only stay white: they always sit on a dark tile. */
+[data-theme='light'] .trk-tile img.mono { filter: none; }
+
+/* Menu (☰): every screen size */
+.menu-btn { display: grid; }
+.menu-btn .icon-close, .menu-btn[aria-expanded='true'] .icon-burger { display: none; }
+.menu-btn[aria-expanded='true'] .icon-close { display: block; }
+.menu-btn[aria-expanded='true'] { border-color: var(--gold); background-color: rgba(212, 175, 55, .12); }
+.site-menu { position: absolute; top: calc(100% + 8px); right: calc(max(0px, (100% - var(--max)) / 2) + var(--pad)); z-index: 70; }
+.site-menu[hidden] { display: none; }
+.sm-panel { width: 340px; box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; gap: 4px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 48px rgba(0, 0, 0, .45); }
+.sm-big { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.sm-big span { color: var(--accent-text); font-size: 16px; }
+.sm-big[aria-current='page'] { color: var(--accent-text); }
+.sm-small { padding: 10px 12px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--ink-body); }
+.sm-big:hover, .sm-small:hover { background: rgba(212, 175, 55, .12); color: var(--ink); }
+.sm-rule { height: 1px; margin: 6px 12px; background: var(--line); }
+
+@media (max-width: 760px) {
+  .site-header .wrap { grid-template-columns: 1fr auto; grid-template-areas: "logo tools" "trk trk"; }
+  /* The tracker becomes a full-width strip under the header */
+  .trk-wrap { justify-self: stretch; margin: 8px calc(-1 * var(--pad)) -8px; border-top: 1px solid var(--line); }
+  .trk-box { display: flex; width: 100%; height: 52px; border: 0; border-radius: 0; background: var(--surface-raised); }
+  .trk-wrap.open .trk-box { border-color: transparent; }
+  .trk { flex: 1; min-width: 0; gap: 10px; padding: 0 12px 0 var(--pad); }
+  .trk-tile { width: 28px; height: 28px; background: none; }
+  [data-theme='light'] .trk-tile { background: #1a1a1a; }
+  .trk-info { flex-direction: row; align-items: center; gap: 10px; }
+  .trk-when { margin-left: auto; padding-left: 10px; }
+  .trk-chev { width: 48px; }
+  .trk-list { left: 0; right: 0; width: auto; top: 100%; border-radius: 0; border-inline: 0; }
+  .site-menu { position: fixed; top: var(--menu-top, 64px); left: 0; right: 0; bottom: 0; overflow-y: auto; background: var(--surface); }
+  .sm-panel { width: auto; padding: 12px var(--pad) 24px; border: 0; border-radius: 0; box-shadow: none; background: none; }
+  .sm-big { font-size: 28px; font-weight: 850; letter-spacing: -.035em; padding: 14px 4px; }
+  .sm-small { font-size: 17px; padding: 12px 4px; }
+  .sm-h { padding-inline: 4px; }
+  html.menu-lock { overflow: hidden; }
+}
+@media (max-width: 400px) { .trk-when .trk-wl { display: none; } }
+@media (max-width: 760px) { .site-header.menu-open .wrap { grid-template-areas: "logo tools" "trk trk"; } }
