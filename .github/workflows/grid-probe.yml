@@ -9,11 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: node scripts/grid-lec-probe.mjs
-        env:
-          GRID_API_KEY: ${{ secrets.GRID_API_KEY }}
+      - name: Check what X's card bot sees on preprod
+        run: |
+          UA="Twitterbot/1.0"
+          U="https://preprod.mkegg.com/articles/sample-feature-1/"
+          {
+          echo "== robots.txt"; curl -sS -A "$UA" https://preprod.mkegg.com/robots.txt
+          echo; echo "== page status/headers"; curl -sS -A "$UA" -o page.html -D - "$U" | head -25
+          echo "== meta tags"; grep -o '<meta[^>]*\(og:\|twitter:\)[^>]*>' page.html
+          IMG=$(grep -o 'property="og:image" content="[^"]*"' page.html | sed 's/.*content="//;s/"$//')
+          echo "== image: $IMG"; curl -sS -A "$UA" -o img.bin -D - "$IMG" | head -20; ls -l img.bin; file img.bin
+          } > probe-card.txt 2>&1 || true
+          cat probe-card.txt
       - run: |
           git config user.name "grid-probe"; git config user.email "actions@users.noreply.github.com"
-          git add probe-lec.json && git commit -m "GRID LEC 2027 probe result" && git push
+          git add probe-card.txt && git commit -m "Card probe" && git push
