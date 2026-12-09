@@ -33,7 +33,7 @@ export function rosterHtml(c: RosterCard, logoSrc?: string, photos: (string | un
     ? `<div class="roster-foot">${c.footLabel ? `<span>${esc(c.footLabel)}</span>` : ''}<b>${esc(c.footText || 'TBA')}</b></div>` : '';
   return `<figure class="roster" aria-label="${esc(c.team + (c.subtitle ? ', ' + c.subtitle : ''))}">`
     + `<div class="roster-head">${badge}<span class="roster-title"><b>${esc(c.team)}</b>${c.subtitle ? ` <span>${esc(c.subtitle)}</span>` : ''}</span></div>`
-    + (tiles ? `<ul class="roster-list" style="--n:${Math.min(Math.max(c.players.length, 1), 6)}">${tiles}</ul>` : '')
+    + (tiles ? `<ul class="roster-list" tabindex="0" aria-label="Players" style="--n:${Math.min(Math.max(c.players.length, 1), 6)}">${tiles}</ul>` : '')
     + foot
     + `</figure>`;
 }

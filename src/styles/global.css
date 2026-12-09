@@ -1093,3 +1093,8 @@ main { overflow-x: clip; }
 }
 @media (max-width: 400px) { .trk-when .trk-wl { display: none; } }
 @media (max-width: 760px) { .site-header.menu-open .wrap { grid-template-areas: "logo tools" "trk trk"; } }
+
+@media (max-width: 760px) { .trk-when { margin-left: auto; padding-left: 12px; } .trk-info { min-width: 0; } .trk-when { flex: none; } .trk { gap: 12px; } }
+@media (max-width: 430px) { .trk-eye-lg { display: none; } }
+@media (max-width: 375px) { .trk-match i { display: none; } .trk, .trk-info { gap: 8px; } }
+@media (max-width: 340px) { .trk-wrap:not(.is-live) .trk-eye { display: none; } }

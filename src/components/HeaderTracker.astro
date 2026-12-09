@@ -36,7 +36,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '
     <a class="trk" href={lec.href} data-trk-link>
       <span class="trk-tile"><img src={lec.logo} alt="" width="22" height="22" class={lec.mono ? 'mono' : undefined} data-trk-logo /></span>
       <span class="trk-info">
-        <span class="trk-eye" data-trk-eye><span class="trk-dot" aria-hidden="true"></span><span data-trk-eyetext>Next up · {lec.name}</span></span>
+        <span class="trk-eye" data-trk-eye><span class="trk-dot" aria-hidden="true"></span><span data-trk-eyetext>Next up<span class="trk-eye-lg"> · {lec.name}</span></span></span>
         <span class="trk-match" data-trk-match>
           {next ? (
             <>
@@ -114,7 +114,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '
       logo.src = l.logo; logo.classList.toggle('mono', l.mono);
       el.classList.toggle('is-live', c?.state === 'live');
       const eye = c?.state === 'live' ? 'Live' : c?.state === 'today' ? 'Today' : 'Next up';
-      $('[data-trk-eyetext]').textContent = `${eye} · ${l.name}`;
+      $('[data-trk-eyetext]').innerHTML = `${esc(eye)}<span class="trk-eye-lg"> · ${esc(l.name)}</span>`;
       const when = $('[data-trk-when]');
       if (c) {
         const d = new Date(c.m.at);
