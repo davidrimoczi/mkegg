@@ -1,0 +1,53 @@
+== robots.txt
+User-agent: Twitterbot
+Allow: /
+
+User-agent: *
+Disallow: /
+
+== page status/headers
+HTTP/2 200 
+date: Wed, 09 Dec 2026 18:02:50 GMT
+content-type: text/html
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+server-timing: rt;dur=0;desc="Runtime init", render;dur=480;desc="Page render", mw;dur=480;desc="Total middleware", db.total;dur=746;desc="DB total", db.count;dur=3;desc="Query count", db.first;dur=0;desc="First query at", db.last;dur=480;desc="Last query at", cache.hit;dur=0;desc="Cache hits", cache.miss;dur=2;desc="Cache misses"
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=AYdGsRg%2Ftm%2BDkwThxF9hDAmfK6%2B5IjuXntNsmHMXPk6Y5DK4MX8oexuS4YtLxXuXGT7AF5QQVp1Xeb0eR9YLOYuhGhahwvDtz80Dg8WAmNuoewx6Srzm3qHEDLpvqVcBWF%2BVvw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a675ec4add0abd20-ATL
+alt-svc: h3=":443"; ma=86400
+
+== meta tags
+<meta property="og:site_name" content="M/KE">
+<meta property="og:title" content="[Sample feature: the story of an off-season] · M/KE">
+<meta property="og:description" content="[Sample article. Why this story matters, in two sentences.]">
+<meta property="og:image" content="https://preprod.mkegg.com/_emdash/api/media/file/01M90WMSZ33HPT3X67JZKFWPHQ.jpg">
+<meta property="og:url" content="https://preprod.mkegg.com/articles/sample-feature-1/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mkeggcom">
+== image: https://preprod.mkegg.com/_emdash/api/media/file/01M90WMSZ33HPT3X67JZKFWPHQ.jpg
+HTTP/2 200 
+date: Wed, 09 Dec 2026 18:02:51 GMT
+content-type: image/jpeg
+content-length: 536474
+accept-ranges: bytes
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline
+etag: W/"536474-1796400114238"
+last-modified: Fri, 04 Dec 2026 16:01:54 GMT
+content-security-policy: sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=poJwRRdh57nGdeAcZ9Bn9TmXAzh1G9PxTwWgNxPvuIY9XNjuAFkyH3wutWJxdGgwoeJIxKDGfyhYmzizL5w1DS0BKtnFnyI7ceWN1oh1dDcIQ16EILr9LSmfqAbgCeItgo%2BhZw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a675ec512ad92f72-ARN
+alt-svc: h3=":443"; ma=86400
+
+-rw-r--r-- 1 runner runner 536474 Dec  9 18:02 img.bin
+img.bin: JPEG image data, Exif standard: [TIFF image data, big-endian, direntries=3], baseline, precision 8, 2048x1365, components 3
