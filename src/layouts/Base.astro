@@ -20,7 +20,8 @@ const {
 const fullTitle = title ? `${title} · M/KE` : 'M/KE · Beyond the game.';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // `image` is a path that already includes the site base (e.g. from lib/media socialImage)
-const ogImage = new URL(image ?? url('/brand/og-default.png'), Astro.site);
+// Built on the address the page was asked for, so previews work on preprod and cms too.
+const ogImage = new URL(image ?? url('/brand/og-default.png'), Astro.url.origin);
 const nav = [
   { href: '/news/', label: 'News', key: 'news' },
   { href: '/interviews/', label: 'Interviews', key: 'interviews' },
