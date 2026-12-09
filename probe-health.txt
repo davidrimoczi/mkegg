@@ -1,0 +1,65 @@
+===== preprod.mkegg.com
+/  run1  status=200  ttfb=1.069990s  total=1.070706s  size=45938B
+/  run2  status=200  ttfb=0.128491s  total=0.129421s  size=45938B
+      1 Preview · not live
+      1 noindex
+<title>M/KE · Beyond the game.
+/lec/  run1  status=200  ttfb=1.329752s  total=1.330431s  size=62534B
+/lec/  run2  status=200  ttfb=0.097784s  total=0.099321s  size=62534B
+/news/  run1  status=200  ttfb=0.086023s  total=0.086888s  size=38189B
+/news/  run2  status=200  ttfb=0.114753s  total=0.114945s  size=38189B
+/articles/lec-2027-ten-questions/  run1  status=200  ttfb=0.292576s  total=0.293074s  size=43336B
+/articles/lec-2027-ten-questions/  run2  status=200  ttfb=0.351378s  total=0.353823s  size=43336B
+/articles/sample-feature-1/  run1  status=200  ttfb=0.250117s  total=0.251076s  size=42388B
+/articles/sample-feature-1/  run2  status=200  ttfb=0.262714s  total=0.263614s  size=42388B
+/about/  run1  status=200  ttfb=0.154793s  total=0.157495s  size=32308B
+/about/  run2  status=200  ttfb=0.071561s  total=0.072136s  size=32308B
+/privacy/  run1  status=200  ttfb=0.110910s  total=0.111410s  size=33998B
+/privacy/  run2  status=200  ttfb=0.124437s  total=0.124957s  size=33998B
+/sitemap.xml  run1  status=200  ttfb=0.633591s  total=0.633740s  size=256B
+/sitemap.xml  run2  status=200  ttfb=0.648482s  total=0.648610s  size=256B
+/rss.xml  run1  status=200  ttfb=0.129184s  total=0.129374s  size=8377B
+/rss.xml  run2  status=200  ttfb=0.279028s  total=0.279192s  size=8377B
+/robots.txt  run1  status=200  ttfb=0.119744s  total=0.119872s  size=59B
+/robots.txt  run2  status=200  ttfb=0.072960s  total=0.073067s  size=59B
+/nope-404/  run1  status=404  ttfb=0.117796s  total=0.119220s  size=33226B
+/nope-404/  run2  status=404  ttfb=0.085296s  total=0.085766s  size=33226B
+-- homepage assets
+/_astro/Base.Bb6zZ5xs.css 72793B text/css
+/_astro/InterTight-var-latin.DX-nOvPD.woff2 44872B font/woff2
+-- compression
+content-encoding: br
+===== cms.mkegg.com
+/  run1  status=200  ttfb=1.213334s  total=1.213541s  size=28693B
+/  run2  status=200  ttfb=0.053815s  total=0.054245s  size=28693B
+      1 noindex
+<title>M/KE · Beyond the game.
+/lec/  run1  status=200  ttfb=1.120615s  total=1.121644s  size=52595B
+/lec/  run2  status=200  ttfb=0.091702s  total=0.092473s  size=52595B
+/news/  run1  status=200  ttfb=0.075026s  total=0.075310s  size=28173B
+/news/  run2  status=200  ttfb=0.041798s  total=0.042186s  size=28173B
+/articles/lec-2027-ten-questions/  run1  status=404  ttfb=0.282612s  total=0.282945s  size=27578B
+/articles/lec-2027-ten-questions/  run2  status=404  ttfb=0.347643s  total=0.348019s  size=27578B
+/articles/sample-feature-1/  run1  status=404  ttfb=0.248337s  total=0.248528s  size=27578B
+/articles/sample-feature-1/  run2  status=404  ttfb=0.330046s  total=0.330367s  size=27578B
+/about/  run1  status=200  ttfb=0.073445s  total=0.073837s  size=27900B
+/about/  run2  status=200  ttfb=0.077498s  total=0.078123s  size=27900B
+/privacy/  run1  status=200  ttfb=0.207554s  total=0.208038s  size=29590B
+/privacy/  run2  status=200  ttfb=0.065191s  total=0.065638s  size=29590B
+/sitemap.xml  run1  status=200  ttfb=0.823838s  total=0.823975s  size=121B
+/sitemap.xml  run2  status=200  ttfb=0.800133s  total=0.800278s  size=121B
+/rss.xml  run1  status=200  ttfb=0.233650s  total=0.233787s  size=252B
+/rss.xml  run2  status=200  ttfb=0.079477s  total=0.079585s  size=252B
+/robots.txt  run1  status=200  ttfb=0.059057s  total=0.059171s  size=59B
+/robots.txt  run2  status=200  ttfb=0.056943s  total=0.057089s  size=59B
+/nope-404/  run1  status=404  ttfb=0.067899s  total=0.068344s  size=27578B
+/nope-404/  run2  status=404  ttfb=0.062157s  total=0.062587s  size=27578B
+-- homepage assets
+/_astro/Base.Bb6zZ5xs.css 72793B text/css
+/_astro/InterTight-var-latin.DX-nOvPD.woff2 44872B font/woff2
+-- compression
+content-encoding: br
+===== mkegg.com (live coming soon)
+status=200 ttfb=0.166641
+www status=301 -> https://mkegg.com/
+email-logo 200 16745B
