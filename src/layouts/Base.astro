@@ -183,5 +183,9 @@ const showPreviewFlag = IS_PREVIEW || Astro.url.hostname.startsWith('preprod.');
       });
     });
   </script>
+  {/* Cloudflare Web Analytics: cookie-free visit counts, on mkegg.com only (never preprod or cms). The token is public. */}
+  {isPublicHost(Astro.url.hostname) && (
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c0cfde95b3bf4c0f9af507a543df3e99"}'></script>
+  )}
 </body>
 </html>
