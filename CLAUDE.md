@@ -49,7 +49,8 @@ M/KE (pronounced "Mike") is an independent, English-language esports media brand
 
 ## Working rules
 
-- **The site is frozen for fine-tuning until launch (4 January 2027).** Before any non-essential change, ask David whether it's worth doing now or can wait. Exceptions: anything broken, and the launch blockers (lolesports data feed, launch switch, Search Console).
+- **Launch is Wednesday 16 December 2026** (moved forward from 4 January 2027 for visibility before the LEC starts on 15 January). Launch checklist: the "M/KE launch tracker" Sheet in claude.ai.
+- **The site is frozen for fine-tuning until launch.** Before any non-essential change, ask David whether it's worth doing now or can wait. Exceptions: anything broken, and the launch blockers (lolesports data feed, launch switch, Search Console).
 - **Never touch DNS records for Google Workspace email** (MX, SPF, DKIM, DMARC) when changing hosting.
 - Keep `email-logo.png` at the site root of mkegg.com; email signatures load it from there.
 - These repos are public: don't commit secrets, private notes or business plans.
@@ -59,6 +60,6 @@ M/KE (pronounced "Mike") is an independent, English-language esports media brand
 - December: move hosting to Cloudflare Pages (test on a pages.dev copy first) and make both repos private. Pages CMS stays the editor.
 - December: standings for LEC, LCK, LPL and LCS from GRID Open Access (Riot's official data; key in the `GRID_API_KEY` repo secret, never in code). No live scores. Scheduled GitHub Action; keep last good data on failure; manual edits win. The lolesports feed fills in the schedule.
 - After launch: team pages and player profiles from GRID (photos and bios from the editor).
-- Launch switch (around 4 January): merge `site-v2` into `mkegg` `main` with the real articles and photos from the preview, point mkegg.com at the new site, delete the [bracketed] sample drafts.
+- Launch switch (16 December): merge `site-v2` into `mkegg` `main` with the real articles and photos from the preview, point mkegg.com at the new site, delete the [bracketed] sample drafts.
 
 Business strategy, the decisions log and the backlog live outside these repos (claude.ai Project "M/KE" and the Notion "M/KE HQ").
