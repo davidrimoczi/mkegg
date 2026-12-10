@@ -656,8 +656,14 @@ main { overflow-x: clip; }
 .prose .roster-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; }
 .prose .roster-list li { margin: 0; position: relative; height: 220px; border-radius: 14px; overflow: hidden; background: #26231d; isolation: isolate; min-width: 0; }
 .roster-photo { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
-/* Photo a little smaller than the tile so the face is not too close; its top and bottom edges fade into the tile. */
-.roster-photo img { position: absolute; left: -15%; top: 6%; width: 130%; height: 82%; object-fit: cover; object-position: center top; -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 72%, transparent 96%); mask-image: linear-gradient(transparent, #000 20%, #000 72%, transparent 96%); }
+/* Any photo shape: the whole photo is scaled to fit (never zoomed in), centred, near the top of the card.
+   Edges fade into the card so a photo's own background never shows as a box. */
+.prose .roster-photo { align-items: flex-start; padding-top: 6%; }
+.prose .roster-photo img { position: static; flex: none; width: auto; height: auto; max-width: 130%; max-height: 82%; margin: 0; border-radius: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 18%, #000 72%, transparent 97%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 18%, #000 72%, transparent 97%);
+  mask-composite: intersect; }
 .roster-photo svg { width: 70%; height: 80%; color: rgba(245, 241, 230, .12); }
 /* Taller than the tile, so the dark part of the scrim reaches higher behind the name. */
 .roster-scrim { position: absolute; inset: -25% 0 0; background: var(--grad-scrim); }
