@@ -5,6 +5,8 @@ import { rosterHtml, type RosterCard } from '../lib/roster';
 import { url } from '../lib/site';
 interface Props { rosters: RosterCard[] }
 let html = await Astro.slots.render('default');
+// The page title is the only <h1>; a "Heading 1" in the editor becomes a section heading.
+html = html.replace(/<(\/?)h1(\s|>)/gi, '<$1h2$2');
 const abs = (p?: string | null) => (p ? (p.startsWith('http') ? p : url(p)) : undefined);
 // Logos and player photos come from EmDash's media library (Cloudflare R2).
 const cards = Astro.props.rosters.map((c) => rosterHtml(c, abs(c.logo), c.players.map((p) => abs(p.photo))));
