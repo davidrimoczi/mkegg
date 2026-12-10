@@ -38,7 +38,7 @@ const startText = league.start?.toLocaleDateString('en-GB', { weekday: 'long', d
 ---
 <section class="sch" aria-labelledby={`sch-h-${league.slug}`}>
   <h2 class="sr-only" id={`sch-h-${league.slug}`}>Schedule</h2>
-  {weeks.length > 1 && (
+  {groups.length > 0 && <div class="sch-top">{weeks.length > 1 && (
     <div class="sch-pick" data-sch-pick>
       <button type="button" class="sch-pick-btn" aria-haspopup="listbox" aria-expanded="false" data-sch-btn>
         <span data-sch-label>Week {current}</span>
@@ -53,7 +53,7 @@ const startText = league.start?.toLocaleDateString('en-GB', { weekday: 'long', d
         ))}
       </ul>
     </div>
-  )}
+  )}<p class="sch-tz">All times CET</p></div>}
   {groups.length ? groups.map((g) => (
     <div class="sch-day" data-week={g.week} hidden={g.week !== current}>
       <div class="sch-head"><h3>{g.title}</h3><span>{g.date}</span></div>
@@ -74,7 +74,6 @@ const startText = league.start?.toLocaleDateString('en-GB', { weekday: 'long', d
         : 'The schedule goes up here as soon as Riot announces the dates.'}</p>
     </div>
   )}
-  {groups.length > 0 && <p class="sch-tz">All times CET.</p>}
 </section>
 
 <script>
