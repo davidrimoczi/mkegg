@@ -13,27 +13,23 @@ const SIL = '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria
 export function rosterHtml(c: RosterCard, logoSrc?: string, photos: (string | undefined)[] = []): string {
   const initials = c.team.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase();
   const badge = logoSrc
-    ? `<img class="roster-logo${c.logoWhite ? ' white' : ''}" src="${esc(logoSrc)}" alt="" width="28" height="28" loading="lazy" decoding="async">`
+    ? `<span class="roster-logo-tile"><img class="roster-logo${c.logoWhite ? ' white' : ''}" src="${esc(logoSrc)}" alt="" width="26" height="26" loading="lazy" decoding="async"></span>`
     : `<span class="roster-badge" aria-hidden="true">${esc(initials)}</span>`;
-  const anyPhoto = photos.some(Boolean);
   const tiles = c.players.map((p, i) => {
     const tba = /^(tba|tbd|\?)$/i.test(p.name.trim());
-    const photo = anyPhoto
-      ? `<span class="roster-photo">${photos[i] ? `<img src="${esc(photos[i]!)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : SIL}</span>`
-      : '';
-    // Tag chip, one line: "New · from T1" shows as NEW (gold) / FROM T1.
+    const photo = `<span class="roster-photo">${photos[i] ? `<img src="${esc(photos[i]!)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : SIL}</span>`;
+    // Tag "New · from SHFT" with the gold tick: only a NEW badge, top right (the rest of the tag is not shown).
     const parts = (p.tag ?? '').split(/\s+[·\/–-]\s+|\s*·\s*/).map((x) => x.trim()).filter(Boolean);
-    const tag = parts.length
-      ? `<span class="roster-tag${p.gold ? ' is-new' : ''}">${parts.map((x, k) => `<span class="${k === 0 ? 'rt-a' : 'rt-b'}">${esc(x)}</span>`).join('<span class="rt-sep" aria-hidden="true">/</span>')}</span>`
-      : '';
+    const badgeNew = p.gold && parts.length ? `<span class="roster-new">${esc(parts[0])}</span>` : '';
+    const sub = '';
     const role = p.role ? `<span class="roster-role">${esc(p.role)}</span>` : '';
-    return `<li${tba ? ' class="tba"' : ''}${p.realName ? ` title="${esc(p.realName)}"` : ''}>${role}${photo}<b class="roster-name">${esc(p.name)}</b>${tag}</li>`;
+    return `<li${tba ? ' class="tba"' : ''}${p.realName ? ` title="${esc(p.realName)}"` : ''}>${photo}<span class="roster-scrim" aria-hidden="true"></span>${badgeNew}`
+      + `<span class="roster-text">${role}<b class="roster-name">${esc(p.name)}</b>${sub ? `<span class="roster-sub">${esc(sub)}</span>` : ''}</span></li>`;
   }).join('');
   const foot = c.footLabel || c.footText
-    ? `<div class="roster-foot">${c.footLabel ? `<span>${esc(c.footLabel)}</span>` : ''}<b>${esc(c.footText || 'TBA')}</b></div>` : '';
+    ? `<span class="roster-foot">${c.footLabel ? `${esc(c.footLabel)} ` : ''}<b>${esc(c.footText || 'TBA')}</b></span>` : '';
   return `<figure class="roster" aria-label="${esc(c.team + (c.subtitle ? ', ' + c.subtitle : ''))}">`
-    + `<div class="roster-head">${badge}<span class="roster-title"><b>${esc(c.team)}</b>${c.subtitle ? ` <span>${esc(c.subtitle)}</span>` : ''}</span></div>`
+    + `<div class="roster-head">${badge}<span class="roster-title"><b>${esc(c.team)}</b>${c.subtitle ? `<span>${esc(c.subtitle)}</span>` : ''}</span>${foot}</div>`
     + (tiles ? `<ul class="roster-list" tabindex="0" aria-label="Players" style="--n:${Math.min(Math.max(c.players.length, 1), 6)}">${tiles}</ul>` : '')
-    + foot
     + `</figure>`;
 }

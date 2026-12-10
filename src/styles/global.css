@@ -638,42 +638,34 @@ main { overflow-x: clip; }
 .latest .next-up:hover, .latest .next-up:hover:last-child, .latest .next-up:focus-visible { background-position: 0 0, 0 0; }
 [data-theme='light'] .latest .next-up:hover, [data-theme='light'] .latest .next-up:hover:last-child { border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .latest .next-up { transition: none; } }
-/* Roster tag chip: slanted, one line, never wraps ("NEW / FROM T1") */
-.roster-tag { --c: 6px; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 4px; padding: 4px 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2; background: #2a2620; color: #f5f1e6; clip-path: polygon(var(--c) 0, 100% 0, calc(100% - var(--c)) 100%, 0 100%); }
-.roster-tag > span { flex: none; }
-.roster-tag .rt-b:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.roster-tag .rt-sep { color: rgba(245,241,230,.45); font-weight: 600; }
-.roster-tag .rt-a { color: #c4bfb5; }
-.roster-tag.is-new .rt-a { color: var(--gold); }
-[data-theme='light'] .roster-tag { background: #e6dfcf; color: #0b0b0b; }
-[data-theme='light'] .roster-tag .rt-a { color: #3d3a33; }
-[data-theme='light'] .roster-tag.is-new .rt-a { color: #6b5524; }
-[data-theme='light'] .roster-tag .rt-sep { color: rgba(11,11,11,.4); }
-/* Fit the chip on narrow tiles: tighter spacing, and the text shrinks a little before it ever cuts off */
-.roster-tag { gap: 4px; padding: 4px 8px; letter-spacing: .02em; font-size: clamp(10px, 9.4cqi, 12px); }
-/* Roster card: compact, fits the text column; on phones the tiles scroll sideways */
-.prose .roster { margin: 2em 0; padding: 0; background: var(--surface-raised); border: 1px solid var(--line); color: var(--ink); font-size: 14px; line-height: 1.25; min-width: 0; max-width: 100%; overflow: hidden; }
-.roster-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.roster-badge { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); font-size: 12px; font-weight: 900; flex: none; }
-.roster-logo { width: 28px; height: 28px; object-fit: contain; flex: none; }
-:root:not([data-theme='light']) .roster-logo.white { filter: brightness(0) invert(1); }
-.roster-title { min-width: 0; font-size: 17px; line-height: 1.25; }
-.roster-title b { font-weight: 800; letter-spacing: -.02em; }
-.roster-title span { color: var(--ink-muted); font-weight: 600; }
-.prose .roster-list { list-style: none; margin: 0; padding: 10px; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 6px; }
-.prose .roster-list li { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 8px 4px 10px; border: 1px solid var(--line); background: var(--surface); min-width: 0; container-type: inline-size; }
-.roster-role { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
-.roster-photo { width: 100%; aspect-ratio: 1; background: var(--surface-raised); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+/* Roster card: photo cards with the name over the photo, no box; fits the text column, scrolls sideways on phones */
+.prose .roster { margin: 2.2em 0; padding: 0; color: var(--ink); font-size: 14px; line-height: 1.25; min-width: 0; max-width: 100%; }
+.roster-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.roster-badge { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: #0b0b0b; color: #f5f1e6; font-size: 12px; font-weight: 900; flex: none; }
+.roster-logo-tile { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: #0b0b0b; flex: none; }
+.roster-logo { width: 26px; height: 26px; object-fit: contain; }
+.roster-logo.white { filter: brightness(0) invert(1); }
+.roster-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.roster-title b { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.roster-title span { font-size: 13px; color: var(--ink-muted); }
+.roster-foot { margin-left: auto; font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
+.roster-foot b { color: var(--ink); font-weight: 800; }
+.prose .roster-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; }
+.prose .roster-list li { margin: 0; position: relative; height: 220px; border-radius: 14px; overflow: hidden; background: #26231d; isolation: isolate; min-width: 0; }
+.roster-photo { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
 .roster-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.roster-photo svg { width: 70%; height: 80%; color: var(--line); }
-.roster-name { font-size: 15px; font-weight: 800; letter-spacing: -.01em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.roster-list li.tba .roster-name { color: var(--ink-faint); }
-.roster-tag { margin-top: 0; }
-.roster-foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 14px; }
-.roster-foot > span { color: var(--ink-muted); }
-.roster-foot b { font-weight: 800; }
+.roster-photo svg { width: 70%; height: 80%; color: rgba(245, 241, 230, .12); }
+.roster-scrim { position: absolute; inset: 0; background: var(--grad-scrim); }
+.roster-new { position: absolute; top: 10px; right: 10px; padding: 4px 9px; border-radius: 999px; background: var(--gold); color: #0b0b0b; font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.roster-text { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 3px; color: #f5f1e6; }
+.roster-role { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.roster-name { font-size: 17px; font-weight: 800; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.roster-sub { font-size: 12px; color: #c4bfb5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.roster-list li.tba .roster-name { color: #a8a398; }
 @media (max-width: 700px) {
-  .prose .roster-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 140px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: var(--grad-scroll-fade); mask-image: var(--grad-scroll-fade); padding-right: 48px; }
+  .roster-head { flex-wrap: wrap; }
+  .roster-foot { margin-left: 52px; width: 100%; }
+  .prose .roster-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 150px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: var(--grad-scroll-fade); mask-image: var(--grad-scroll-fade); padding-right: 48px; }
   .prose .roster-list li { scroll-snap-align: start; }
 }
 .article > .prose, .article > * { min-width: 0; max-width: 100%; }
@@ -770,7 +762,7 @@ main { overflow-x: clip; }
 }
 /* Photos: slightly rounded corners everywhere */
 :root { --r-img: 6px; }
-.ph, .lead-hero, .art-hero, .roster-photo, .sx-thumb { border-radius: var(--r-img); isolation: isolate; }
+.ph, .lead-hero, .art-hero, .sx-thumb { border-radius: var(--r-img); isolation: isolate; }
 @media (max-width: 640px) { .article > .art-hero { border-radius: 0; } }
 
 /* ===== Homepage layout v3 (David's mock-up, 4 Dec) ===== */
