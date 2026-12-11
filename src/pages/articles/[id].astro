@@ -89,7 +89,13 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
         </div>
       </header>
       {warnings.length > 0 && <div class="preview-warn" data-pagefind-ignore><b>Before publishing</b>{warnings.map((w) => <span>{w}</span>)}</div>}
-      <details class="toc" data-toc hidden data-pagefind-ignore><summary>In this article</summary><ol></ol></details>
+      <nav class="toc" data-toc hidden aria-label="In this article" data-pagefind-ignore>
+        <div class="toc-rail"><p class="toc-h">In this article</p><ol data-toc-list></ol></div>
+        <div class="toc-pill" data-toc-pill>
+          <div class="toc-panel" id="toc-panel" hidden data-toc-panel><p class="toc-h">In this article</p><ol data-toc-list></ol></div>
+          <button type="button" class="toc-btn" aria-expanded="false" aria-controls="toc-panel" data-toc-btn><span class="toc-pos" data-toc-pos></span><span class="toc-now" data-toc-now></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </nav>
       <ArticleBody rosters={d.rosters}><PortableText value={article.content} /></ArticleBody>
       <footer class="art-end">
         {d.correction && (
@@ -141,18 +147,44 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
           if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done); else { prompt('Copy this link', b.dataset.copy); }
         });
       });
-      // Jump list for long articles (4+ section headings)
-      var hs = document.querySelectorAll('.article .prose h2');
+      // Jump list for long articles (4+ section headings): a side rail on wide screens, a floating pill elsewhere
+      var hs = Array.prototype.slice.call(document.querySelectorAll('.article .prose h2'));
       var toc = document.querySelector('[data-toc]');
       if (toc && hs.length >= 4) {
-        var ol = toc.querySelector('ol');
-        hs.forEach(function (h, i) {
-          if (!h.id) h.id = 's' + (i + 1);
-          var li = document.createElement('li'); var a = document.createElement('a');
-          a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li);
+        // The list numbers the headings itself, so a number the writer typed ("1.", "/ 01 /") is left off here.
+        var label = function (h) { return h.textContent.replace(/^[\s\/]*\d{1,2}\s*[.):\/]?\s*\/?\s*/, '').replace(/^[\s\/]+/, '').trim() || h.textContent.trim(); };
+        var links = [];
+        toc.querySelectorAll('[data-toc-list]').forEach(function (ol) {
+          hs.forEach(function (h, i) {
+            if (!h.id) h.id = 's' + (i + 1);
+            var li = document.createElement('li'); var a = document.createElement('a');
+            a.href = '#' + h.id; a.textContent = label(h); a.dataset.i = i; li.appendChild(a); ol.appendChild(li); links.push(a);
+          });
         });
         toc.hidden = false;
-        
+        var pill = toc.querySelector('[data-toc-pill]'), btn = toc.querySelector('[data-toc-btn]'), panel = toc.querySelector('[data-toc-panel]');
+        var pos = toc.querySelector('[data-toc-pos]'), now = toc.querySelector('[data-toc-now]');
+        var cur = -1;
+        var setOpen = function (o) { panel.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+        btn.addEventListener('click', function () { setOpen(panel.hidden); });
+        panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+        document.addEventListener('click', function (e) { if (!pill.contains(e.target)) setOpen(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+        var track = function () {
+          var i = -1;
+          hs.forEach(function (h, k) { if (h.getBoundingClientRect().top < 160) i = k; });
+          var shown = i >= 0 || hs[0].getBoundingClientRect().top < window.innerHeight * 0.6;
+          var end = document.querySelector('.art-end');
+          if (end && end.getBoundingClientRect().top < window.innerHeight * 0.5) shown = false;
+          pill.classList.toggle('on', shown);
+          if (!shown) setOpen(false);
+          if (i === cur) return; cur = i;
+          links.forEach(function (a) { var on = +a.dataset.i === i; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+          var k = Math.max(i, 0);
+          pos.textContent = (k + 1) + '/' + hs.length;
+          now.textContent = label(hs[k]);
+        };
+        window.addEventListener('scroll', track, { passive: true }); window.addEventListener('resize', track); track();
       }
       // Reading progress
       var bar = document.createElement('div'); bar.className = 'read-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
