@@ -25,10 +25,13 @@ for (const slug of ['match']) {
   const def = seed.blockTypes.find((b) => b.slug === slug);
   const fields = def.versions.find((v) => v.version === def.currentVersion).fields;
   const got = await api('GET', `/schema/block-types/${slug}`);
-  if (got.status === 404 || got.json?.error?.code === 'BLOCK_TYPE_NOT_FOUND') {
+  // A token with only "Schema: write" can't read: then just try to create it (an existing one is reported, not changed).
+  const cantRead = got.json?.error?.code === 'INSUFFICIENT_SCOPE';
+  if (cantRead || got.status === 404 || got.json?.error?.code === 'BLOCK_TYPE_NOT_FOUND') {
     const r = await api('POST', '/schema/block-types', { slug, label: def.label, description: def.description, icon: def.icon, fields });
-    console.log(r.ok ? `Created block type "${slug}"` : `Create "${slug}" failed: ${r.status} ${JSON.stringify(r.json)}`);
-    if (!r.ok) process.exit(1);
+    const exists = !r.ok && /exist|conflict|duplicate|unique/i.test(JSON.stringify(r.json));
+    console.log(r.ok ? `Created block type "${slug}"` : exists ? `Block type "${slug}" already exists (left as it is)` : `Create "${slug}" failed: ${r.status} ${JSON.stringify(r.json)}`);
+    if (!r.ok && !exists) process.exit(1);
   } else if (got.ok) {
     const item = got.json.data.item;
     const active = item.versions.find((v) => v.active) ?? item.versions[item.versions.length - 1];
@@ -45,11 +48,11 @@ for (const slug of ['match']) {
 // 2. Articles field
 const want = seed.collections.find((c) => c.slug === 'articles').fields.find((f) => f.slug === 'matches');
 const list = await api('GET', '/schema/collections/articles/fields');
-if (!list.ok) { console.error(`Could not read article fields: ${list.status} ${JSON.stringify(list.json)}`); process.exit(1); }
-const items = list.json.data?.items ?? list.json.data ?? [];
+const items = list.ok ? (list.json.data?.items ?? list.json.data ?? []) : [];
 if (items.some((f) => f.slug === 'matches')) console.log('Field "matches" already on articles');
 else {
   const r = await api('POST', '/schema/collections/articles/fields', { slug: want.slug, label: want.label, type: want.type, validation: want.validation });
-  console.log(r.ok ? 'Added field "matches" to articles' : `Add field failed: ${r.status} ${JSON.stringify(r.json)}`);
-  if (!r.ok) process.exit(1);
+  const exists = !r.ok && /exist|conflict|duplicate|unique/i.test(JSON.stringify(r.json));
+  console.log(r.ok ? 'Added field "matches" to articles' : exists ? 'Field "matches" already on articles' : `Add field failed: ${r.status} ${JSON.stringify(r.json)}`);
+  if (!r.ok && !exists) process.exit(1);
 }
