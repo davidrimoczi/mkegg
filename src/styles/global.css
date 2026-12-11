@@ -651,6 +651,10 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .toc ol a.on::before { color: var(--accent-text); }
 .toc-rail { position: absolute; top: 0; right: calc(100% + 56px); width: 230px; max-height: calc(100vh - 140px); overflow: auto; }
 .toc-rail ol { border-top: 1px solid var(--line); padding-top: 6px; }
+.toc-toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0; background: none; border: 0; cursor: pointer; font-family: inherit; text-align: left; }
+.toc-toggle svg { margin-left: auto; flex: none; transition: transform .15s ease; }
+.toc-toggle[aria-expanded='false'] svg { transform: rotate(-90deg); }
+.toc-toggle:hover { color: var(--ink); }
 .toc-pill { display: none; }
 @media (max-width: 1439px) {
   .toc-rail { display: none; }

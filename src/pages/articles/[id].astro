@@ -90,7 +90,7 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
       </header>
       {warnings.length > 0 && <div class="preview-warn" data-pagefind-ignore><b>Before publishing</b>{warnings.map((w) => <span>{w}</span>)}</div>}
       <nav class="toc" data-toc hidden aria-label="In this article" data-pagefind-ignore>
-        <div class="toc-rail"><p class="toc-h">In this article</p><ol data-toc-list></ol></div>
+        <div class="toc-rail"><button type="button" class="toc-h toc-toggle" aria-expanded="true" aria-controls="toc-rail-list" data-toc-toggle>In this article<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ol id="toc-rail-list" data-toc-list></ol></div>
         <div class="toc-pill" data-toc-pill>
           <div class="toc-panel" id="toc-panel" hidden data-toc-panel><p class="toc-h">In this article</p><ol data-toc-list></ol></div>
           <button type="button" class="toc-btn" aria-expanded="false" aria-controls="toc-panel" data-toc-btn><span class="toc-pos" data-toc-pos></span><span class="toc-now" data-toc-now></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -178,6 +178,11 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
           });
         });
         toc.hidden = false;
+        // The side list opens and closes; the reader's choice is remembered on this device
+        var tg = toc.querySelector('[data-toc-toggle]'), rl = document.getElementById('toc-rail-list');
+        var setRail = function (o) { tg.setAttribute('aria-expanded', o ? 'true' : 'false'); rl.hidden = !o; try { localStorage.setItem('mke-toc', o ? '1' : '0'); } catch (e) {} };
+        try { if (localStorage.getItem('mke-toc') === '0') setRail(false); } catch (e) {}
+        tg.addEventListener('click', function () { setRail(rl.hidden); });
         var pill = toc.querySelector('[data-toc-pill]'), btn = toc.querySelector('[data-toc-btn]'), panel = toc.querySelector('[data-toc-panel]');
         var pos = toc.querySelector('[data-toc-pos]'), now = toc.querySelector('[data-toc-now]');
         var cur = -1;
