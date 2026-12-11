@@ -437,8 +437,9 @@ body:has(.article-main) .site-footer { margin-top: 0; }
 .mt-team-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .mt-team-text b { font-size: 18px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
 .mt-rec { font-size: 13px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.mt-when { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
-.mt-date { font-size: 12px; color: var(--ink-muted); }
+.mt-when { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* The date sits above the time without pushing it: the time lines up with the middle of the logos. */
+.mt-date { position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); white-space: nowrap; font-size: 12px; color: var(--ink-muted); }
 .mt-time { font-size: 28px; line-height: 1.05; font-weight: 900; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .mt.is-live .mt-time { color: var(--live, #e5484d); }
 @media (max-width: 600px) {
