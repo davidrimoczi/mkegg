@@ -29,8 +29,6 @@ const hub = leagueByName(d.league);
 const author = authorByName(d.author);
 const authorUrl = author ? url(`/authors/${author.slug}/`) : undefined;
 const authorName = author?.name ?? d.author;
-// New article top (photo, then a headline card overlapping it): preprod only until David approves it for cms.
-const cardHero = /^(preprod\.|localhost|127\.)/.test(Astro.url.hostname);
 const og = d.image ? (d.image.startsWith('http') ? d.image : url(d.image)) : undefined;
 const abs = (p: string) => new URL(p, Astro.site).href;
 // Search result extras: a small thumbnail and the kicker line.
@@ -64,7 +62,7 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
   </Fragment>
   <div class="article-main" data-reading>
     <article class="article" data-pagefind-body data-pagefind-meta={`kicker:${kickerText}`}>
-      <header class:list={["art-hero", cardHero && "art-hero-card"]}>
+      <header class="art-hero art-hero-card">
         <Picture class="art-hero-img" focus={d.imageFocus} src={d.image} alt={d.imageAlt || d.title} note="Lead photo" ratio="auto" sizes="(max-width: 1100px) 100vw, 1040px" eager />
         <span class="art-hero-fade" aria-hidden="true"></span>
         {d.imageCredit && <p class="art-hero-credit" data-pagefind-ignore>Photo: {d.imageCredit}</p>}
