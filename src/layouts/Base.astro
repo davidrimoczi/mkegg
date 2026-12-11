@@ -124,6 +124,15 @@ const showPreviewFlag = IS_PREVIEW || Astro.url.hostname.startsWith('preprod.');
   </footer>
   {showPreviewFlag && <div class="preview-flag">Preview · not live</div>}
   <script is:inline>
+    // Keep the centred header logo on whole pixels (centring can leave it half a pixel off, which blurs its edges)
+    (function () {
+      var logo = document.querySelector('.site-header .logo');
+      if (!logo) return;
+      var snap = function () { logo.style.transform = ''; var x = logo.getBoundingClientRect().left % 1; if (x) logo.style.transform = 'translateX(' + (x > .5 ? 1 - x : -x) + 'px)'; };
+      snap(); window.addEventListener('resize', snap);
+    })();
+  </script>
+  <script is:inline>
     document.querySelectorAll('[data-countdown]:not([data-countdown=""])').forEach(function (el) {
       var target = new Date(el.dataset.countdown).valueOf();
       var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
