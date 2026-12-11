@@ -96,7 +96,7 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
           <button type="button" class="toc-btn" aria-expanded="false" aria-controls="toc-panel" data-toc-btn><span class="toc-pos" data-toc-pos></span><span class="toc-now" data-toc-now></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </nav>
-      <ArticleBody rosters={d.rosters}><PortableText value={article.content} /></ArticleBody>
+      <ArticleBody rosters={d.rosters} matches={d.matches}><PortableText value={article.content} /></ArticleBody>
       <footer class="art-end">
         {d.correction && (
           <aside class="correction" aria-label="Correction" data-pagefind-ignore>
@@ -146,6 +146,22 @@ const section = { News: 'news', Feature: 'features', Interview: 'interviews', An
           var done = function () { var t = b.getAttribute('aria-label') || b.textContent; b.dataset.was = t; b.classList.add('copied'); if (!b.querySelector('svg')) b.textContent = 'Link copied'; setTimeout(function () { b.classList.remove('copied'); if (!b.querySelector('svg')) b.textContent = 'Copy link'; }, 1800); };
           if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done); else { prompt('Copy this link', b.dataset.copy); }
         });
+      });
+      // Match trackers: the reader's own date and time, and Upcoming / Live now (90 min) / Final
+      document.querySelectorAll('[data-mt][data-at]').forEach(function (el) {
+        var t = new Date(el.dataset.at).valueOf();
+        if (isNaN(t)) return;
+        var d = new Date(t);
+        var dEl = el.querySelector('[data-mt-date]'), tEl = el.querySelector('[data-mt-time]'), st = el.querySelector('[data-mt-state]');
+        if (dEl) dEl.textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        if (tEl) tEl.textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+        var set = function () {
+          var now = Date.now(), k = now < t ? 'up' : now < t + 90 * 60e3 ? 'live' : 'final';
+          st.hidden = false; st.className = 'mt-state ' + k;
+          st.textContent = k === 'up' ? 'Upcoming' : k === 'live' ? 'Live now' : 'Final';
+          el.classList.toggle('is-live', k === 'live');
+        };
+        set(); setInterval(set, 30000);
       });
       // Jump list for long articles (4+ section headings): a side rail on wide screens, a floating pill elsewhere
       var hs = Array.prototype.slice.call(document.querySelectorAll('.article .prose h2'));

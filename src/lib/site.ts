@@ -1,5 +1,6 @@
 import { getEmDashCollection, getEmDashEntry, type PortableTextBlock } from 'emdash';
 import type { RosterCard } from './roster';
+import type { MatchBlock } from './match';
 import { imageUrl, focus, type EmImage } from './emdash-media';
 
 // Articles come from EmDash (the CMS). They're mapped to the same shape the pages used
@@ -27,6 +28,7 @@ export type Article = {
     tags: string[];
     featured: boolean;
     rosters: RosterCard[];
+    matches: MatchBlock[];
     draft: boolean;
   };
 };
@@ -62,6 +64,9 @@ function toArticle(e: any): Article {
         footLabel: v.foot_label ?? null, footText: v.foot_text ?? null,
       };
     });
+  const matches: MatchBlock[] = (Array.isArray(d.matches) ? d.matches : [])
+    .filter((b: any) => (b._type ?? b.type ?? 'match') === 'match')
+    .map((b: any) => { const v = b.data ?? b; return { league: v.league ?? null, teamA: v.team_a ?? null, teamB: v.team_b ?? null, label: v.label ?? null, when: v.when ?? null }; });
   return {
     id: e.id,
     entryId: d.id ?? e.id,
@@ -85,6 +90,7 @@ function toArticle(e: any): Article {
       tags: (d.terms?.tag ?? []).map((t: any) => t.label ?? t.slug),
       featured: !!d.featured,
       rosters,
+      matches,
       draft: e.status === 'draft' || d.status === 'draft',
     },
   };

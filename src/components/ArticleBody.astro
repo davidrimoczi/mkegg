@@ -1,29 +1,34 @@
 ---
 // Renders the article text and places roster cards in it:
-// at each "[roster]" line, in order, or else after the second paragraph.
+// at each "[roster]" line, in order, or else after the second paragraph. Match trackers the same way with "[match]".
 import { rosterHtml, type RosterCard } from '../lib/roster';
+import { matchHtml, type MatchBlock } from '../lib/match';
 import { url } from '../lib/site';
-interface Props { rosters: RosterCard[] }
+interface Props { rosters: RosterCard[]; matches?: MatchBlock[] }
 let html = await Astro.slots.render('default');
 // The page title is the only <h1>; a "Heading 1" in the editor becomes a section heading.
 html = html.replace(/<(\/?)h1(\s|>)/gi, '<$1h2$2');
 const abs = (p?: string | null) => (p ? (p.startsWith('http') ? p : url(p)) : undefined);
 // Logos and player photos come from EmDash's media library (Cloudflare R2).
 const cards = Astro.props.rosters.map((c) => rosterHtml(c, abs(c.logo), c.players.map((p) => abs(p.photo))));
-// A line holding only [roster] (or [roster 2] for a specific card). Tolerates spaces, a non-breaking
-// space, a line break or bold/italic around it, which the editor sometimes adds.
+// A line holding only [roster] or [match] (or [roster 2] / [match 2] for a specific one). Tolerates spaces,
+// a non-breaking space, a line break or bold/italic around it, which the editor sometimes adds.
 const pad = '(?:\\s|&nbsp;|&#160;|\u00a0|<br\\s*/?>|</?(?:strong|em|b|i|u|span)[^>]*>)*';
-const marker = new RegExp(`<p[^>]*>${pad}\\\\?\\[\\s*roster(?:\\s*#?(\\d+))?\\s*\\\\?\\]${pad}</p>`, 'gi');
-const used = new Set<number>();
-let next = 0;
-html = html.replace(marker, (_m, num?: string) => {
-  let i = num ? Number(num) - 1 : -1;
-  if (i < 0 || i >= cards.length || used.has(i)) { while (used.has(next)) next++; i = next; }
-  if (i >= cards.length) return '';
-  used.add(i);
-  return cards[i];
-});
-const rest = cards.filter((_c, i) => !used.has(i));
+function place(word: string, items: string[]): string[] {
+  const marker = new RegExp(`<p[^>]*>${pad}\\\\?\\[\\s*${word}(?:\\s*#?(\\d+))?\\s*\\\\?\\]${pad}</p>`, 'gi');
+  const used = new Set<number>();
+  let next = 0;
+  html = html.replace(marker, (_m, num?: string) => {
+    let i = num ? Number(num) - 1 : -1;
+    if (i < 0 || i >= items.length || used.has(i)) { while (used.has(next)) next++; i = next; }
+    if (i >= items.length) return '';
+    used.add(i);
+    return items[i];
+  });
+  return items.filter((_c, i) => !used.has(i));
+}
+const matchCards = (Astro.props.matches ?? []).map((m) => matchHtml(m, (p) => (p.startsWith('http') ? p : url(p))));
+const rest = [...place('match', matchCards), ...place('roster', cards)];
 if (rest.length) {
   let n = 0;
   const at = html.replace(/<\/p>/g, (m) => (++n === 2 ? m + '\u0000' : m));
